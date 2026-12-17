@@ -28,7 +28,7 @@ def slides(page, out, prefix):
     page.keyboard.press(" ")  # pause autoplay
     n = page.locator(".slide").count()
     for i in range(n):
-        page.wait_for_timeout(1500)
+        page.wait_for_timeout(2800)  # slower reveals (up to ~2.4 s)
         if page.locator(".slide.on #card-prev").count():
             page.wait_for_selector(".slide.on #card-prev canvas")
             page.wait_for_timeout(300)
@@ -52,7 +52,7 @@ def main():
             page.goto(base); page.wait_for_selector("#go:not([disabled])")
             page.screenshot(path=out / "0_home.png"); page.click("#go")
             page.screenshot(path=out / "1_line.png"); page.click('#choices button[data-v="12"]')
-            page.screenshot(path=out / "2_dir.png"); page.click('#choices button[data-v="1"]')
+            page.wait_for_function("document.getElementById('pick-title').textContent.startsWith('W którą') && !document.querySelector('.burst')"); page.screenshot(path=out / "2_dir.png"); page.click('#choices button[data-v="1"]')
             page.screenshot(path=out / "3_stop.png")
             page.fill("#filter", "Piotrkowska"); page.click('#choices button[data-v="Piotrkowska Centrum"]')
             page.wait_for_selector('#choices button[data-v="07:55"]')
@@ -66,7 +66,7 @@ def main():
             page.click('#choices button[data-v="07:55"]')
             page.screenshot(path=out / "5_back_stop.png")
             page.fill("#filter", "Piotrkowska"); page.locator("#choices button[data-v]").first.click()
-            page.wait_for_selector("#choices button[data-v]")
+            page.wait_for_function("document.getElementById('pick-title').textContent.startsWith('O której') && !document.querySelector('.burst')"); page.wait_for_selector("#choices button[data-v]")
             pm = [t for t in page.locator("#choices button[data-v]:not(.dim)").all_inner_texts() if t >= "16:00"]
             page.screenshot(path=out / "6_back_time.png"); page.click(f'#choices button[data-v="{pm[0]}"]')
             print(vp, "12 both:", slides(page, out, "both"), "slides")
@@ -74,11 +74,12 @@ def main():
             # line 86 dir 1, a visible afternoon slot; 55A with the longest stop name
             for line in ("86", "55A"):
                 page.goto(base); page.wait_for_selector("#go:not([disabled])"); page.click("#go")
-                page.click(f'#choices button[data-v="{line}"]'); page.click('#choices button[data-v="1"]')
+                page.click(f'#choices button[data-v="{line}"]'); page.wait_for_function("document.getElementById('pick-title').textContent.startsWith('W którą') && !document.querySelector('.burst')"); page.click('#choices button[data-v="1"]')
+                page.wait_for_function("document.getElementById('pick-title').textContent.startsWith('Gdzie') && !document.querySelector('.burst')")
                 names = page.locator("#choices button[data-v]").all_inner_texts()
                 k = max(range(len(names)), key=lambda i: len(names[i])) if line == "55A" else int(len(names) * 0.5)
                 page.locator("#choices button[data-v]").nth(k).click()
-                page.wait_for_selector("#choices button[data-v]")
+                page.wait_for_function("document.getElementById('pick-title').textContent.startsWith('O której') && !document.querySelector('.burst')"); page.wait_for_selector("#choices button[data-v]")
                 times = page.locator("#choices button[data-v]:not(.dim)").all_inner_texts() or page.locator("#choices button[data-v]").all_inner_texts()
                 pm = [t for t in times if "15:30" <= t <= "17:00"] or times
                 if line == "86": page.screenshot(path=out / "86_time.png")

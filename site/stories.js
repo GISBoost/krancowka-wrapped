@@ -46,7 +46,7 @@ const WD_IN = ["w poniedziałki", "we wtorki", "w środy", "w czwartki", "w pią
 
 const foot = `<footer class="sfoot"><span>KRAŃCÓWKA WRAPPED</span><span>Otwarte Dane Łódź</span></footer>`;
 const OUTER = "M-10 30H280a90 90 0 0 1 0 180H-10";
-const loopSvg = (cls) => `<svg class="${cls}" viewBox="0 0 400 240" aria-hidden="true"><path pathLength="1" d="${OUTER}" stroke="#EFE8D8"/><path pathLength="1" d="M-10 62H280a58 58 0 0 1 0 116H-10" stroke="#EAB141"/><path pathLength="1" d="M-10 94H280a26 26 0 0 1 0 52H-10" stroke="#1E1D26"/>${reduced ? "" : `<rect class="veh" x="-16" y="-9" width="32" height="18" rx="5"><animateMotion dur="5s" begin="1.4s" repeatCount="indefinite" rotate="auto" path="${OUTER}"/></rect>`}</svg>`;
+const loopSvg = (cls) => `<svg class="${cls}" viewBox="0 0 400 240" aria-hidden="true"><path pathLength="1" d="${OUTER}" stroke="#EFE8D8"/><path pathLength="1" d="M-10 62H280a58 58 0 0 1 0 116H-10" stroke="#EAB141"/><path pathLength="1" d="M-10 94H280a26 26 0 0 1 0 52H-10" stroke="#1E1D26"/>${reduced ? "" : `<rect class="veh" x="-16" y="-9" width="32" height="18" rx="5"><animateMotion dur="9s" begin="2s" repeatCount="indefinite" rotate="auto" path="${OUTER}"/></rect>`}</svg>`;
 
 function calendar(P) {
   const { all: obs, meta } = P;
@@ -195,14 +195,14 @@ function splitWords(h) {
 
 // ---- player ----
 let state = null;
-const DUR = 7000;
+const DUR = 8000;
 
 function countUp(el) {
   const to = +el.dataset.count, fmt = el.dataset.fmt === "pct" ? pct : hours;
   if (reduced) return;
-  const t0 = performance.now(), T = 1100;
+  const t0 = performance.now() + 450, T = 1600; // starts once the number has risen in
   const tick = (t) => {
-    const k = Math.min(1, (t - t0) / T), e = 1 - (1 - k) ** 3;
+    const k = Math.min(1, Math.max(0, (t - t0) / T)), e = 1 - (1 - k) ** 4;
     el.textContent = fmt(to * e);
     if (k < 1 && el.isConnected) requestAnimationFrame(tick);
     else el.classList.add("pop");
@@ -210,16 +210,30 @@ function countUp(el) {
   requestAnimationFrame(tick);
 }
 
-function go(i) {
+// next slide opens as a circle from the tap point; going back wipes in from the left (as in Claude Wrapped)
+function go(i, origin) {
   const st = state;
   if (i < 0) i = 0;
-  if (i >= st.list.length) return;
-  st.i = i; st.t = 0; st.held = false;
-  st.els.forEach((el, k) => el.classList.toggle("on", k === i));
+  if (i >= st.list.length || i === st.i && st.started) return;
+  const prev = st.started ? st.els[st.i] : null, back = i < st.i;
+  st.i = i; st.t = 0; st.held = false; st.started = true;
+  st.els.forEach((x, k) => { if (k !== i && x !== prev) x.classList.remove("on", "leaving", "entering", "back"); });
+  prev?.classList.remove("entering", "back");
+  const el = st.els[i];
+  el.classList.remove("entering", "back", "leaving"); void el.offsetWidth;
+  el.classList.add("on");
+  if (prev && !reduced) {
+    prev.classList.add("on", "leaving");
+    el.style.setProperty("--ox", `${origin?.x ?? 72}%`); el.style.setProperty("--oy", `${origin?.y ?? 62}%`);
+    el.classList.add("entering"); if (back) el.classList.add("back");
+    const tok = (st.tok = (st.tok || 0) + 1); // a later go() owns the classes; stale timers must not touch them
+    const done = () => { if (st.tok !== tok) return; prev.classList.remove("on", "leaving"); el.classList.remove("entering", "back"); };
+    el.addEventListener("animationend", (e) => e.target === el && done(), { once: true });
+    setTimeout(done, 1200);
+  } else prev?.classList.remove("on", "leaving");
   st.bars.forEach((b, k) => (b.style.width = k < i ? "100%" : "0"));
   const light = ["t-paper", "t-mustard"].includes(st.list[i].theme);
   $("bars").classList.toggle("on-light", light); $("close").classList.toggle("on-light", light);
-  const el = st.els[i];
   el.querySelectorAll(".pop").forEach((x) => x.classList.remove("pop"));
   el.querySelectorAll("[data-count]").forEach(countUp);
   el.querySelectorAll(".wk b").forEach((b) => requestAnimationFrame(() => (b.style.width = b.style.getPropertyValue("--w"))));
@@ -281,7 +295,10 @@ function onUp(e) {
   const dx = e.clientX - down.x, dy = e.clientY - down.y, dt = performance.now() - down.t;
   state.paused = false;
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(state.i + (dx < 0 ? 1 : -1));
-  else if (dt < 300) go(state.i + (down.side === "tap-l" ? -1 : 1));
+  else if (dt < 300) {
+    const r = $("deck").getBoundingClientRect();
+    go(state.i + (down.side === "tap-l" ? -1 : 1), { x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
+  }
   down = null;
 }
 for (const id of ["tap-l", "tap-r"]) {

@@ -13,6 +13,28 @@ let ui, meta, city, verified;
 // sel.legs[k] = {d, name, ids, s, t}; one leg = one direction
 const sel = { l: null, legs: [], k: 0 };
 const show = (id) => ["home", "pick", "stories"].forEach((s) => ($(s).hidden = s !== id));
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// a circle in `color` grows from the tapped point over the screen, `fn` swaps the content, the circle fades
+let busy = false;
+function burst(ev, color, fn) {
+  if (reduced || !ev?.clientX || busy) return busy ? undefined : fn();
+  busy = true;
+  const ph = $("phone"), r = ph.getBoundingClientRect(), o = document.createElement("div");
+  o.className = "burst"; o.style.background = color;
+  o.style.setProperty("--ox", `${ev.clientX - r.left}px`); o.style.setProperty("--oy", `${ev.clientY - r.top}px`);
+  ph.append(o);
+  o.addEventListener("animationend", async () => {
+    try { await fn(); } finally { busy = false; o.classList.add("out"); setTimeout(() => o.remove(), 500); }
+  }, { once: true });
+}
+
+// staggered entrance of the picker list and title (not on filter typing)
+function enter() {
+  const ch = $("choices");
+  [...ch.children].forEach((c, i) => c.style.setProperty("--i", Math.min(i, 24)));
+  for (const el of [ch, $("pick-title"), $("pick-step")]) { el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); }
+}
 
 async function getJSON(path) {
   const r = await fetch(DATA + path);
@@ -98,16 +120,21 @@ function render() {
       if (!times.length) ch.innerHTML = `<p class="fine">Na tym przystanku żadna godzina nie ma jeszcze 20 dni roboczych z danymi. Spróbuj sąsiedniego przystanku.</p>`;
       if (cur.length) ch.insertAdjacentHTML("beforeend", `<div class="sect">Aktualny rozkład, dni robocze</div>` + cur.map(btn).join(""));
       if (old.length) ch.insertAdjacentHTML("beforeend", `<div class="sect">Wcześniejsze godziny (sprzed zmian rozkładu)</div>` + old.map(btn).join(""));
+      enter();
       note.innerHTML = `Tylko godziny z co najmniej 20 dniami roboczymi z danymi (${fmtRange(meta.days[0], meta.days.at(-1))}). <a href="metodyka.html#brak">Nie ma Twojej godziny?</a>`;
     }).catch(fail);
   }
 }
 
-function go(s) { step = s; $("filter").value = ""; show("pick"); render(); $("choices").scrollTop = 0; }
+function go(s) { step = s; $("filter").value = ""; show("pick"); render(); $("choices").scrollTop = 0; enter(); }
 
 $("choices").addEventListener("click", (ev) => {
   const b = ev.target.closest("button[data-v]"); if (!b) return;
   const v = b.dataset.v;
+  const col = step === "time" ? "var(--red)" : ui[sel.l && step !== "line" ? sel.l : v]?.type === "tram" ? "var(--red)" : "var(--petrol)";
+  burst(ev, col, () => choose(v));
+});
+function choose(v) {
   if (step === "line") {
     sel.l = v; sel.k = 0;
     const ds = Object.keys(ui[v].dirs);
@@ -121,9 +148,9 @@ $("choices").addEventListener("click", (ev) => {
   } else if (step === "time") {
     const x = leg().times.find((y) => y.t === v);
     Object.assign(leg(), { t: v, s: x.s });
-    if (sel.k + 1 < sel.legs.length) { sel.k++; go("stop"); } else start(true);
+    if (sel.k + 1 < sel.legs.length) { sel.k++; go("stop"); } else return start(true);
   }
-});
+}
 $("filter").addEventListener("input", render);
 $("back").addEventListener("click", () => {
   if (step === "time") return go("stop");
@@ -180,7 +207,7 @@ function fail(e) {
 async function init() {
   [ui, meta, city, verified] = await Promise.all(["ui.json", "meta.json", "city.json", "verified.json"].map(getJSON));
   $("go").disabled = false; $("go").textContent = "Sprawdź swój kurs →";
-  $("go").addEventListener("click", () => go("line"));
+  $("go").addEventListener("click", (e) => burst(e, "var(--paper)", () => go("line")));
   $("home-range").textContent = `Dane z nagrań GTFS-RT: ${city.n_days} dni, ${fmtRange(city.first, city.last)}.`;
   let last = null;
   try { last = JSON.parse(localStorage.getItem(LS)); } catch {}

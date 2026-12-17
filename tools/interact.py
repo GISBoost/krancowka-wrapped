@@ -8,7 +8,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Q, directory=str(SITE)))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{srv.server_address[1]}/"
-idx = lambda pg: pg.evaluate("[...document.querySelectorAll('.slide')].findIndex(s => s.classList.contains('on'))")
+idx = lambda pg: pg.evaluate("[...document.querySelectorAll('.slide')].findIndex(s => s.classList.contains('on') && !s.classList.contains('leaving'))")
 with sync_playwright() as p:
     b = p.chromium.launch(); ctx = b.new_context(viewport={"width": 390, "height": 844}, has_touch=True, accept_downloads=True)
     pg = ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -19,7 +19,7 @@ with sync_playwright() as p:
     pg.mouse.move(300, 400); pg.mouse.down(); pg.mouse.move(60, 410, steps=5); pg.mouse.up(); assert idx(pg) == 1, "swipe left -> next"
     pg.mouse.move(300, 400); pg.mouse.down(); pg.wait_for_timeout(8000); assert idx(pg) == 1, "hold pauses"; pg.mouse.up()
     pg.wait_for_timeout(100); assert idx(pg) == 1, "long press does not navigate"
-    pg.wait_for_timeout(7500); assert idx(pg) == 2, "autoplay advances"
+    pg.wait_for_timeout(8500); assert idx(pg) == 2, "autoplay advances"
     pg.click("#cal button[data-v]"); info = pg.inner_text("#cal-info"); assert "min" in info, info
     pg.wait_for_timeout(11000); assert idx(pg) == 2, "reading the calendar holds the slide"
     for _ in range(10): pg.keyboard.press("ArrowRight")
