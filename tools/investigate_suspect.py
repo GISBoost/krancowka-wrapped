@@ -62,7 +62,7 @@ LEFT JOIN run r USING (d, trip_id, seq)""")
 
 modes = json.load(open(out / "ui.json", encoding="utf-8")) if (out / "ui.json").exists() else {}
 con.execute("CREATE OR REPLACE TABLE mode (line VARCHAR, mode VARCHAR)")
-con.executemany("INSERT INTO mode VALUES (?, ?)", [(k, v["type"]) for k, v in modes.items()])
+if modes: con.executemany("INSERT INTO mode VALUES (?, ?)", [(k, v["type"]) for k, v in modes.items()])
 
 def show(title, q):
     print(f"\n## {title}"); con.sql(q).show(max_width=200)
