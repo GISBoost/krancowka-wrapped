@@ -6,7 +6,7 @@ Per line: tram/bus (static GTFS route_type), per direction: stops grouped by nam
 one pickable departure (same rules as stats.js), current-network stops first in route order, then stops served
 only by the old timetable. Uses out.duckdb for stop order.
 """
-import argparse, array, base64, csv, gzip, io, json, sys, urllib.request, zipfile
+import argparse, array, base64, csv, gzip, io, json, re, sys, urllib.request, zipfile
 from collections import defaultdict
 from pathlib import Path
 import duckdb
@@ -44,6 +44,24 @@ def pickable(path, meta, recent_from, ok=()):
     return res
 
 
+def name_fixer(names):
+    """GTFS stop_name is cut at 40 characters ("... (Konstantyn"). Complete the last word from words of full
+    names (inside brackets: from bracketed words) when the completion is unique, then close the bracket."""
+    full = [n for n in names if len(n) < 40]
+    words = {w for n in full for w in re.findall(r"[\w.]+", n)}
+    inner = {w for n in full for br in re.findall(r"\(([^)]*)\)", n) for w in re.findall(r"[\w.]+", br)}
+
+    def fix(n):
+        if len(n) < 40: return n
+        m = re.search(r"[\w.]+$", n)
+        if m:
+            pool = inner if n.count("(") > n.count(")") else words  # an open bracket: a place name
+            c = {w for w in pool if w.startswith(m.group()) and w != m.group()}
+            if len(c) == 1: n = n[: m.start()] + c.pop()
+        return n + ")" if n.count("(") > n.count(")") else n
+    return fix
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--manifest", required=True); ap.add_argument("--out", default="out")
     a = ap.parse_args(); out = Path(a.out)
@@ -69,6 +87,7 @@ def main():
                median(seq) FILTER (WHERE m.h IS NULL OR headsign = m.h OR NOT (headsign ILIKE '%zajezdni%' OR headsign ILIKE '%zjazd%'))
         FROM f LEFT JOIN m USING (line, dir) GROUP BY ALL""").fetchall()}
 
+    fix = name_fixer({n for dirs in idx.values() for e in dirs.values() for _, n, _ in e["stops"]})
     ui, n_stops = {}, 0
     for line, dirs in idx.items():
         ld = {}
@@ -77,7 +96,7 @@ def main():
             for sid, name, path in e["stops"]:
                 if depot(stop_head[(line, d, sid)]) and not depot(heads.get((line, d), e["headsign"])): continue
                 times = pickable(out / path, meta, recent_from, verified.get(f"{line}/{d}_{sid}", ()))
-                if times: by_name[name].append((sid, times))
+                if times: by_name[fix(name)].append((sid, times))
             stops = []
             for name, ids in by_name.items():
                 cur = any(c for _, ts in ids for _, c in ts.values())

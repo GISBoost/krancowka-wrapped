@@ -1,6 +1,6 @@
 // Data loading, picker (line -> direction(s) -> stop -> time, once per direction), deep links, last choice.
 import { decodeSlot, workObs, slotStats, listTimes } from "./stats.js";
-import { openStories, fmtRange } from "./stories.js";
+import { openStories, closeStories, fmtRange } from "./stories.js";
 
 const DATA = "data/";
 const $ = (id) => document.getElementById(id);
@@ -43,13 +43,18 @@ async function getJSON(path) {
   return JSON.parse(new TextDecoder().decode(b));
 }
 const fileCache = new Map();
-const ver = (l, d, s) => verified[`${l}/${d}_${s}`] || [];
+const own = (o, k) => o != null && Object.hasOwn(o, k); // never resolve "constructor" & co. from a link
+const ver = (l, d, s) => (own(verified, `${l}/${d}_${s}`) ? verified[`${l}/${d}_${s}`] : []);
 const stopFile = (l, d, s) => {
   const p = `s/${safe(l)}/${d}_${safe(s)}.json.gz`;
-  if (!fileCache.has(p)) fileCache.set(p, getJSON(p));
+  if (!fileCache.has(p)) fileCache.set(p, getJSON(p).catch((e) => { fileCache.delete(p); throw e; })); // a failed fetch is retried next time
   return fileCache.get(p);
 };
-const dirOf = (l, d) => ui[l]?.dirs[d];
+const dirOf = (l, d) => (own(ui, l) && own(ui[l].dirs, d) ? ui[l].dirs[d] : undefined);
+// search without Polish letters: "pilsudskiego" finds "Piłsudskiego", "-" matches a space
+const norm = (s) => s.toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[-–/]/g, " ").replace(/\s+/g, " ").trim();
+let flash = ""; // one-off message shown above the next list
+const msg = (html) => `<div class="msg">${html}</div>`;
 const stopByName = (l, d, name) => dirOf(l, d)?.stops.find((x) => x[0] === name);
 const stopById = (l, d, id) => dirOf(l, d)?.stops.find((x) => x[1].includes(id));
 
@@ -67,6 +72,7 @@ async function stopTimes(l, d, ids) {
 
 // ---- picker ----
 let step = "line";
+const lineOld = (l) => Object.values(ui[l].dirs).every((e) => e.stops.every((s) => !s[2]));
 const leg = () => sel.legs[sel.k];
 function head(stepTitle) {
   const parts = [];
@@ -79,16 +85,21 @@ function head(stepTitle) {
 
 function render() {
   const ch = $("choices"), f = $("filter"), note = $("pick-note");
-  ch.className = "choices"; ch.innerHTML = ""; note.innerHTML = "";
+  const fl = flash ? msg(flash) : ""; flash = "";
+  ch.className = "choices"; ch.innerHTML = fl; note.innerHTML = "";
   f.hidden = !(step === "line" || step === "stop");
   if (step === "line") {
     head("Którą linią jeździsz najczęściej?");
     f.placeholder = "Szukaj linii, np. 12 albo 86";
     const q = f.value.trim().toUpperCase(), lines = Object.keys(ui).sort(natural).filter((l) => l.toUpperCase().includes(q));
+    const btn = (l) => `<button class="choice line ${ui[l].type}${lineOld(l) ? " dim" : ""}" data-v="${esc(l)}">${esc(l)}</button>`;
     for (const [type, label] of [["tram", "Tramwaje"], ["bus", "Autobusy"]]) {
-      const ls = lines.filter((l) => ui[l].type === type);
-      if (ls.length) ch.insertAdjacentHTML("beforeend", `<div class="sect">${label}</div>` + ls.map((l) => `<button class="choice line ${type}" data-v="${esc(l)}">${esc(l)}</button>`).join(""));
+      const ls = lines.filter((l) => ui[l].type === type && !lineOld(l));
+      if (ls.length) ch.insertAdjacentHTML("beforeend", `<div class="sect">${label}</div>` + ls.map(btn).join(""));
     }
+    const old = lines.filter(lineOld);
+    if (old.length) ch.insertAdjacentHTML("beforeend", `<div class="sect">Nie ma ich w ostatnich danych</div>` + old.map(btn).join(""));
+    if (!lines.length) ch.insertAdjacentHTML("beforeend", msg("Nie ma takiej linii."));
     ch.classList.add("grid");
   } else if (step === "dir") {
     head("W którą stronę jeździsz?");
@@ -100,31 +111,52 @@ function render() {
   } else if (step === "stop") {
     head(sel.k === 0 ? "Gdzie wsiadasz?" : "Gdzie wsiadasz w drodze powrotnej?");
     f.placeholder = "Szukaj przystanku";
-    const q = f.value.trim().toLowerCase(), stops = dirOf(sel.l, leg().d).stops.filter((s) => s[0].toLowerCase().includes(q));
+    const q = norm(f.value), stops = dirOf(sel.l, leg().d).stops.filter((s) => norm(s[0]).includes(q));
     const btn = (s) => `<button class="choice" data-v="${esc(s[0])}">${esc(s[0])}</button>`;
     const cur = stops.filter((s) => s[2]), old = stops.filter((s) => !s[2]);
     if (cur.length) ch.insertAdjacentHTML("beforeend", cur.map(btn).join(""));
-    if (old.length) ch.insertAdjacentHTML("beforeend", `<div class="sect">Tylko w starym rozkładzie (do 4.10)</div>` + old.map(btn).join(""));
+    if (old.length) ch.insertAdjacentHTML("beforeend", `<div class="sect">Rzadziej w ostatnich danych</div>` + old.map(btn).join(""));
+    if (!stops.length) ch.insertAdjacentHTML("beforeend", msg("Nie ma takiego przystanku na tej linii."));
     note.innerHTML = `Kolejność jak na trasie. Nie ma pierwszego przystanku: tam opóźnienie nic nie mówi. <a href="metodyka.html#brak">Czemu czegoś nie widzę?</a>`;
   } else if (step === "time") {
     head("O której odjeżdża Twój kurs?");
-    ch.classList.add("times"); ch.innerHTML = `<p class="fine">Wczytuję godziny…</p>`;
+    ch.classList.add("times"); ch.innerHTML = fl + `<p class="fine">Wczytuję godziny…</p>`;
     const want = leg();
     stopTimes(sel.l, want.d, want.ids).then((times) => {
       if (step !== "time" || leg() !== want) return;
-      want.times = times; ch.innerHTML = "";
+      want.times = times; ch.innerHTML = fl;
       const cur = times.filter((x) => x.current), old = times.filter((x) => !x.current);
       const btn = (x) => `<button class="choice${x.current ? "" : " dim"}" data-v="${x.t}">${x.t}</button>`;
       if (!times.length) ch.innerHTML = `<p class="fine">Na tym przystanku żadna godzina nie ma jeszcze 20 dni roboczych z danymi. Spróbuj sąsiedniego przystanku.</p>`;
       if (cur.length) ch.insertAdjacentHTML("beforeend", `<div class="sect">Aktualny rozkład, dni robocze</div>` + cur.map(btn).join(""));
-      if (old.length) ch.insertAdjacentHTML("beforeend", `<div class="sect">Wcześniejsze godziny (sprzed zmian rozkładu)</div>` + old.map(btn).join(""));
+      if (old.length) ch.insertAdjacentHTML("beforeend", `<div class="sect">Rzadziej w ostatnich danych</div>` + old.map(btn).join(""));
       enter();
       note.innerHTML = `Tylko godziny z co najmniej 20 dniami roboczymi z danymi (${fmtRange(meta.days[0], meta.days.at(-1))}). <a href="metodyka.html#brak">Nie ma Twojej godziny?</a>`;
-    }).catch(fail);
+    }).catch((e) => { if (step === "time" && leg() === want) offline(e, render); });
   }
 }
 
-function go(s) { step = s; $("filter").value = ""; show("pick"); render(); $("choices").scrollTop = 0; enter(); }
+// history: one entry per picker step and one for the stories, so the system Back walks back through the steps.
+// state.n counts our own entries above the first one (0 = the next Back leaves the site).
+function nav(st, url, how) {
+  if (how === "none") return;
+  const n = history.state?.n ?? 0;
+  how === "push" ? history.pushState({ ...st, n: n + 1 }, "", url) : history.replaceState({ ...st, n }, "", url);
+}
+function go(s, how = "push") {
+  step = s; $("filter").value = ""; show("pick"); render(); $("choices").scrollTop = 0; enter();
+  nav({ step: s, k: sel.k }, location.pathname, how);
+}
+const goHome = (how) => { show("home"); nav({}, location.pathname, how); };
+
+// no network: message and retry on the screen the user is on
+function offline(e, retry) {
+  console.error(e);
+  show("pick"); $("filter").hidden = true; $("pick-note").innerHTML = "";
+  $("choices").className = "choices";
+  $("choices").innerHTML = msg(`Brak połączenia. Sprawdź internet i spróbuj jeszcze raz.<button class="btn btn-dark" id="retry">Spróbuj ponownie</button>`);
+  $("retry").addEventListener("click", retry, { once: true });
+}
 
 $("choices").addEventListener("click", (ev) => {
   const b = ev.target.closest("button[data-v]"); if (!b) return;
@@ -133,6 +165,7 @@ $("choices").addEventListener("click", (ev) => {
   burst(ev, col, () => choose(v));
 });
 function choose(v) {
+  if (!v) return;
   if (step === "line") {
     sel.l = v; sel.k = 0;
     const ds = Object.keys(ui[v].dirs);
@@ -146,16 +179,18 @@ function choose(v) {
   } else if (step === "time") {
     const x = leg().times.find((y) => y.t === v);
     Object.assign(leg(), { t: v, s: x.s });
-    if (sel.k + 1 < sel.legs.length) { sel.k++; go("stop"); } else return start(true);
+    if (sel.k + 1 < sel.legs.length) { sel.k++; go("stop"); } else return start("push");
   }
 }
 $("filter").addEventListener("input", render);
 $("back").addEventListener("click", () => {
-  if (step === "time") return go("stop");
-  if (step === "stop" && sel.k > 0) { sel.k--; return go("time"); }
-  if (step === "stop") return Object.keys(ui[sel.l].dirs).length > 1 ? go("dir") : go("line");
-  if (step === "dir") return go("line");
-  show("home");
+  if ((history.state?.n ?? 0) > 0) return history.back(); // popstate renders the previous step
+  // first entry (opened from a link): step back without leaving the site
+  if (step === "time") return go("stop", "replace");
+  if (step === "stop" && sel.k > 0) { sel.k--; return go("time", "replace"); }
+  if (step === "stop") return Object.keys(ui[sel.l].dirs).length > 1 ? go("dir", "replace") : go("line", "replace");
+  if (step === "dir") return go("line", "replace");
+  goHome("replace");
 });
 
 // ---- stories ----
@@ -167,51 +202,73 @@ async function legInfo(l, g) {
   return { line: l, dir: g.d, stopId: g.s, stopName: g.name, headsign: e.headsign, time: g.t, obs, stats: slotStats(obs.map((o) => o.v)) };
 }
 
-async function start(push) {
-  const legs = await Promise.all(sel.legs.map((g) => legInfo(sel.l, g)));
-  if (legs.some((x) => !x)) { sel.k = 0; return go("stop"); }
+// how: "push" from the picker, "replace" when opened from a link, "none" when the browser history brought us here
+async function start(how) {
+  let legs;
+  try { legs = await Promise.all(sel.legs.map((g) => legInfo(sel.l, g))); }
+  catch (e) { return offline(e, () => start(how)); }
+  const bad = legs.findIndex((x) => !x);
+  if (bad >= 0) { sel.k = bad; flash = "Nie znaleźliśmy tego kursu. Nie ma tej godziny w danych, wybierz ją jeszcze raz."; return go("time", how === "push" ? "push" : "replace"); }
   const q = "?l=" + encodeURIComponent(sel.l) + sel.legs.map((g, i) => {
     const n = i ? i + 1 : "";
     return `&d${n}=${g.d}&s${n}=${encodeURIComponent(g.s)}&t${n}=${g.t}`;
   }).join("");
   try { localStorage.setItem(LS, JSON.stringify({ q, label: `${sel.l} · ${sel.legs.map((g) => `${g.name} ${g.t}`).join(" ⇄ ")}` })); } catch {}
-  push ? history.pushState({ stories: 1 }, "", q) : history.replaceState({ stories: 1 }, "", q);
+  nav({ stories: 1, from: how === "push" ? "pick" : history.state?.from }, q, how);
   show("stories");
-  const back = (s) => () => { history.replaceState(null, "", location.pathname); s === "line" ? go("line") : (sel.k = sel.legs.length - 1, go("time")); };
-  openStories({ legs, meta, city }, { onClose: back("time"), onAgain: back("line") });
+  const onClose = () => { // ✕: back to the time step; from the picker that is simply the previous history entry
+    if (history.state?.from === "pick") return history.back();
+    sel.k = sel.legs.length - 1; go("time", "replace");
+  };
+  openStories({ legs, meta, city }, { onClose, onAgain: () => { sel.k = 0; go("line"); } });
 }
-addEventListener("popstate", () => { if (!$("stories").hidden) { sel.k = sel.legs.length - 1; go("time"); } });
+addEventListener("popstate", (e) => {
+  const st = e.state, p = new URLSearchParams(location.search);
+  if (p.has("l")) { if ($("stories").hidden) fromQuery(p, "none"); return; } // Forward into the stories
+  closeStories();
+  const g = sel.legs[st?.k ?? 0], ok = st?.step === "line" || (sel.l && (st?.step === "dir" || (st?.step === "stop" && g) || (st?.step === "time" && g?.ids)));
+  if (ok) { sel.k = st.k ?? 0; go(st.step, "none"); } else show("home");
+});
 
-function fromQuery(p) {
-  const l = p.get("l"); if (!l || !ui[l]) return false;
+// a shared link; anything it does not name exactly is said, not silently replaced by another screen
+function fromQuery(p, how = "replace") {
+  const raw = p.get("l"); if (raw == null) return false;
+  const l = Object.keys(ui).find((k) => k.toUpperCase() === raw.trim().toUpperCase()); // "55a" = "55A"
+  const lost = "Nie znaleźliśmy tego kursu.";
+  if (!l) { flash = `${lost} Nie ma linii „${esc(raw)}” w danych.`; go("line", how === "none" ? "replace" : how); return true; }
   sel.l = l; sel.legs = []; sel.k = 0;
+  const step = (s, why) => { flash = `${lost} ${why}`; go(s, how === "none" ? "replace" : how); return true; };
   for (const n of ["", "2"]) {
     const d = p.get("d" + n), s = p.get("s" + n), t = p.get("t" + n);
     if (d == null) break;
+    if (!dirOf(l, d)) return step(Object.keys(ui[l].dirs).length > 1 ? "dir" : "line", "Wybierz kierunek.");
     const st = stopById(l, d, s);
-    if (!dirOf(l, d)) { go("dir"); return true; }
-    if (!st || !t) { sel.legs.push({ d }); sel.k = sel.legs.length - 1; go("stop"); return true; }
-    sel.legs.push({ d, s, t, name: st[0], ids: st[1] });
+    sel.legs.push({ d }); sel.k = sel.legs.length - 1;
+    if (!st) return step("stop", "Wybierz przystanek.");
+    Object.assign(sel.legs[sel.k], { s, t, name: st[0], ids: st[1] });
+    if (!t) return step("time", "Wybierz godzinę.");
   }
-  if (!sel.legs.length) { go("dir"); return true; }
-  start(false); return true;
+  if (!sel.legs.length) { if (Object.keys(ui[l].dirs).length > 1) return step("dir", "Wybierz kierunek."); sel.legs = [{ d: Object.keys(ui[l].dirs)[0] }]; return step("stop", "Wybierz przystanek."); }
+  start(how); return true;
 }
 
 function fail(e) {
   console.error(e);
-  $("go").disabled = true; $("go").textContent = "Nie udało się wczytać danych";
+  $("go").disabled = false; $("go").textContent = "Brak połączenia. Spróbuj ponownie";
+  $("go").onclick = () => location.reload();
 }
 
 async function init() {
   [ui, meta, city, verified] = await Promise.all(["ui.json", "meta.json", "city.json", "verified.json"].map(getJSON));
   $("go").disabled = false; $("go").textContent = "Sprawdź swój kurs →";
   $("go").addEventListener("click", (e) => burst(e, "var(--paper)", () => go("line")));
+  history.replaceState({ n: history.state?.n ?? 0 }, "", location.href); // a reload keeps the old state; this page starts at home
   $("home-range").textContent = `Dane z nagrań GTFS-RT: ${city.n_days} dni, ${fmtRange(city.first, city.last)}.`;
   let last = null;
   try { last = JSON.parse(localStorage.getItem(LS)); } catch {}
   if (last?.q) {
     $("last").hidden = false; $("last").textContent = `Twój ostatni: ${last.label}`;
-    $("last").addEventListener("click", () => fromQuery(new URLSearchParams(last.q)));
+    $("last").addEventListener("click", () => fromQuery(new URLSearchParams(last.q), "push"));
   }
   fromQuery(new URLSearchParams(location.search));
 }

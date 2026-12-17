@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { join } from "node:path";
 import assert from "node:assert/strict";
-import { decodeSlot, workObs, slotStats, listTimes, delayClass, median, MIN_SLOT_DAYS } from "./stats.js";
+import { decodeSlot, workObs, slotStats, listTimes, delayClass, bestWorst, median, MIN_SLOT_DAYS } from "./stats.js";
 
 const out = process.argv[2] || "out";
 const json = (p) => JSON.parse(readFileSync(join(out, p), "utf-8"));
@@ -21,7 +21,10 @@ console.log("ok example", g.line, g.time, st);
 
 // small invariants
 assert.equal(median([1, 2, 3, 4]), 2.5);
-assert.deepEqual([60, 61, 180, 181, 360, 361, 600, 601].map(delayClass), [0, 1, 1, 2, 2, 3, 3, 4]);
+assert.deepEqual([-61, -60, 60, 61, 180, 181, 360, 361, 600, 601].map(delayClass), [5, 0, 0, 1, 1, 2, 2, 3, 3, 4]);
+assert.deepEqual(bestWorst([-186, 120, 30, 30, 200]), { best: [2, 3], worst: [4] }); // early -3.1 min is not "best"
+assert.equal(bestWorst([126, 126, 140, 126, 150]), null); // spread < 30 s
+
 
 // 2. over all files: suspect slots never listed, counts equal golden.counts (pass --all, ~1 min)
 if (process.argv.includes("--all")) {

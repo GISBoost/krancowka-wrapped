@@ -11,7 +11,7 @@
 
 ## 2026-12-17: drobne wybory implementacyjne (do zmiany jednym zdaniem)
 - Nie łączę godzin różniących się o ≤ 2 min (SPEC sekcja 5, opcjonalne). Skrypt wzorcowy też tego nie robi.
-- Lista godzin: „Aktualny rozkład” (≥ 4 obserwacje w ostatnich 7 dniach) i osobno „Wcześniejsze godziny”.
+- Lista godzin: „Aktualny rozkład” (≥ 4 obserwacje w ostatnich 7 dniach) i osobno „Rzadziej w ostatnich danych” (do 17.12 „Wcześniejsze godziny”, zmienione po audycie W5).
 - Kalendarz i karta kończą się na ostatniej obserwacji slotu (godzina wycofana z rozkładu nie ma potem „braku danych”).
 - Dzień roboczy odrzucony z całego okna (niepełne nagranie) pokazuję jako „brak danych”, nie ukrywam.
 - Typ pojazdu (tramwaj/autobus) nie jest w danych, więc slajdy mówią „linia”, nie „tramwaj”.
@@ -30,3 +30,10 @@
 - Osobne repo `GISBoost/krancowka-wrapped`, strona `gisboost.github.io/krancowka-wrapped/` (nowa ścieżka, nie rusza istniejących). Dane budowane w Actions, nie w gicie.
 - Niewylistowana: brak linków z moich stron, `noindex` na obu stronach. Lokalnie zostają: `PROMPT.md`, `SOCIAL.md`, `design/`, `docs/suspect_slots.csv`.
 - Alternatywy: wewnątrz `transit-index` (inny build, Astro) albo artefakt Claude (za mały limit na 80 MB danych).
+
+## 2026-12-17: poprawki po audycie przed premierą (`AUDYT.md`)
+- **B6, do potwierdzenia przez Michała:** najlepszy dzień tygodnia = mediana najbliżej 0 (|mediana|), najgorszy = najdalej, także przed czasem; różnica < 30 s → „Dni tygodnia są do siebie podobne”. SPEC (slajd 5: „mediana”) zostaje, zmienia się tylko kryterium. Alternatywa z audytu: najwyższy udział „o czasie” (wymagałby innych słupków).
+- Kalendarz i karta: osobna klasa „przed czasem” (< −1 min, fiolet `#8A6BB8`); „≤1 min” zostaje „±1 min”. Święta w dni powszednie widoczne jako osobne pole.
+- Tło slajdów `t-red` ciemniejsze (`#BA2F28` zamiast `#D2382F`) dla kontrastu: tekst 4,9:1, musztarda 3,1:1. Kolor marki w innych miejscach bez zmian.
+- Ucięte w GTFS (40 znaków) nazwy przystanków uzupełniane w `ui_index.py`, tylko gdy uzupełnienie ostatniego słowa jest jednoznaczne.
+- Historia przeglądarki: jeden wpis na krok wyboru i jeden na slajdy; ✕ wraca do wyboru godziny.

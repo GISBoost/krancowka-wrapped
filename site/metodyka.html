@@ -34,7 +34,7 @@
   <h2 id="brak">Dlaczego nie widzę swojej godziny albo przystanku?</h2>
   <ul>
     <li><b>Za mało danych.</b> Pokazujemy godzinę dopiero od 20 dni roboczych z pomiarem. Nowa sieć działa od 5 października, a nagrania mają przerwy, więc część godzin jeszcze tego progu nie ma.</li>
-    <li><b>Zmienił się rozkład.</b> Godziny sprzed zmian są w osobnej sekcji „Wcześniejsze godziny”. Jeśli odjazd przesunął się o minutę, to dla danych jest to inny kurs.</li>
+    <li><b>Zmienił się rozkład.</b> Godziny i przystanki, które w ostatnich 7 dniach danych pojawiają się rzadko (mniej niż 4 pomiary), są w osobnej sekcji „Rzadziej w ostatnich danych”. To nie musi znaczyć, że kurs zniknął z rozkładu. Jeśli odjazd przesunął się o minutę, to dla danych jest to inny kurs.</li>
     <li><b>Wynik jest podejrzany i nie dał się sprawdzić.</b> Gdy w 90% dni kurs miał ponad 10 min spóźnienia, sprawdzamy, skąd się to bierze. Jeśli opóźnienie narasta w trakcie jazdy, a pojazdy jadą wolniej, niż zakłada rozkład, pokazujemy kurs z dopiskiem. Jeśli kurs jest spóźniony już na pierwszych przystankach, ukrywamy go: bez numeru pojazdu nie odróżnimy spóźnionego poprzedniego kursu od błędu dopasowania. Ukrytych jest 151 z 1285 takich godzin (12%).</li>
     <li><b>Tylko dni robocze.</b> Kursy jeżdżące wyłącznie w weekendy i święta nie trafiają na listę.</li>
     <li><b>Godziny 6:00–22:00.</b> Poza nimi nagrań nie ma.</li>
@@ -49,6 +49,8 @@
     <li><b>Twój kurs</b>: linia, kierunek, przystanek i godzina z rozkładu. Liczymy tylko <b>dni robocze</b>; święta liczymy jak niedziele.</li>
     <li><b>Mediana</b>: środkowa wartość (przy parzystej liczbie dni: średnia dwóch środkowych). <b>Co dziesiąty dzień</b> (p90): wartość, której nie przekracza 90% dni.</li>
     <li><b>Czekanie ponad rozkład</b>: suma opóźnień z dni, gdy kurs był po czasie. Przyjazdy przed czasem liczymy jako 0.</li>
+    <li><b>Kalendarz</b>: kolor to opóźnienie danego dnia. Osobny kolor ma przyjazd ponad minutę przed czasem. Święta w dni powszednie są zaznaczone osobno.</li>
+    <li><b>Dzień tygodnia</b>: mediana opóźnienia w każdy dzień. Najlepszy jest dzień z medianą najbliżej rozkładu, najgorszy najdalej od niego, także gdy przed czasem. Gdy wszystkie dni różnią się o mniej niż 30 s, piszemy, że są do siebie podobne.</li>
     <li><b>Ranking linii</b>: udział przyjazdów o czasie na wszystkich przystankach i we wszystkie dni, tylko linie z co najmniej 50 000 pomiarów.</li>
   </ul>
 
