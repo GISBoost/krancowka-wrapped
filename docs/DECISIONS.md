@@ -30,3 +30,11 @@
 - Osobne repo `GISBoost/krancowka-wrapped`, strona `gisboost.github.io/krancowka-wrapped/` (nowa ścieżka, nie rusza istniejących). Dane budowane w Actions, nie w gicie.
 - Niewylistowana: brak linków z moich stron, `noindex` na obu stronach. Lokalnie zostają: `PROMPT.md`, `SOCIAL.md`, `design/`, `docs/suspect_slots.csv`.
 - Alternatywy: wewnątrz `transit-index` (inny build, Astro) albo artefakt Claude (za mały limit na 80 MB danych).
+
+## 2026-12-17: Miasto, przystanki Legionów wykluczone ręcznie
+- Decyzja Michała. Legionów-Cmentarna, -Żeligowskiego, -Artyleryjska NŻ (65A/65B, wrzesień–październik) to artefakt objazdu (`RAPORT_MIASTO_M1.md`, bramka 5). Wypadają z rankingów przystanków i trafiają do `stops_to_check` (`MANUAL_EXCLUDE` w `reference/build_city.py`).
+- Alternatywa odrzucona: filtr `seg_status = 'ok'` na odcinku dojazdowym (zmienia definicję dla wszystkich przystanków).
+
+## 2026-12-17: Miasto, golden zaktualizowany
+- Decyzja Michała. `reference/golden_miasto.json` = wynik `build_city.py` z obecnym `out/verified.json` (151 ukrytych slotów, jak apka pasażera) i `MANUAL_EXCLUDE`. Różnice względem golden z paczki: linia 99 (104 przyjazdy), `stops.latest`, `stops_to_check`.
+- Alternatywa odrzucona: odtworzyć starą wersję `verified.json` (153).

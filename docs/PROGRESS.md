@@ -21,3 +21,8 @@ Stan: 2026-12-17.
 ## Otwarte pytania
 - Licencja feedu GTFS-RT: potwierdzić mailem z UMŁ (SPEC sekcja 9).
 - Teksty typów pasażera (SPEC: do decyzji).
+
+## Miasto (druga część, `SPEC_MIASTO.md`)
+- **M0:** `reference/build_city.py` działa (2 min), wynik = golden poza 151/153 ukrytymi slotami (linia 99, inna wersja `verified.json`).
+- **M1:** bramki 2–5 w `docs/RAPORT_MIASTO_M1.md`. Legionów (65A/B, wrzesień–październik) to artefakt objazdu, nie spóźnienie.
+- Następny krok: decyzje z końca raportu, potem M2 (stories).

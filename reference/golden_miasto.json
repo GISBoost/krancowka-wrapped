@@ -1,0 +1,2212 @@
+{
+ "city": "lodz",
+ "first": "2026-07-14",
+ "last": "2026-12-15",
+ "n_days": 124,
+ "n_workdays": 88,
+ "hidden_departures": 151,
+ "total_all_days": {
+  "n": 20150731,
+  "ontime": 0.6678
+ },
+ "total_workdays": {
+  "n": 15556558,
+  "ontime": 0.6407,
+  "late": 0.3066,
+  "early": 0.0527
+ },
+ "hours_workdays": [
+  {
+   "hour": 6,
+   "ontime": 0.7523
+  },
+  {
+   "hour": 7,
+   "ontime": 0.6535
+  },
+  {
+   "hour": 8,
+   "ontime": 0.5993
+  },
+  {
+   "hour": 9,
+   "ontime": 0.6892
+  },
+  {
+   "hour": 10,
+   "ontime": 0.7134
+  },
+  {
+   "hour": 11,
+   "ontime": 0.7057
+  },
+  {
+   "hour": 12,
+   "ontime": 0.682
+  },
+  {
+   "hour": 13,
+   "ontime": 0.6507
+  },
+  {
+   "hour": 14,
+   "ontime": 0.581
+  },
+  {
+   "hour": 15,
+   "ontime": 0.4661
+  },
+  {
+   "hour": 16,
+   "ontime": 0.4204
+  },
+  {
+   "hour": 17,
+   "ontime": 0.5354
+  },
+  {
+   "hour": 18,
+   "ontime": 0.6422
+  },
+  {
+   "hour": 19,
+   "ontime": 0.7004
+  },
+  {
+   "hour": 20,
+   "ontime": 0.7554
+  },
+  {
+   "hour": 21,
+   "ontime": 0.7932
+  }
+ ],
+ "mode_speed": [
+  {
+   "mode": "bus",
+   "hour": 6,
+   "kmh": 19.7786
+  },
+  {
+   "mode": "bus",
+   "hour": 7,
+   "kmh": 17.6277
+  },
+  {
+   "mode": "bus",
+   "hour": 8,
+   "kmh": 17.7359
+  },
+  {
+   "mode": "bus",
+   "hour": 9,
+   "kmh": 18.1912
+  },
+  {
+   "mode": "bus",
+   "hour": 10,
+   "kmh": 18.05
+  },
+  {
+   "mode": "bus",
+   "hour": 11,
+   "kmh": 17.8718
+  },
+  {
+   "mode": "bus",
+   "hour": 12,
+   "kmh": 17.7296
+  },
+  {
+   "mode": "bus",
+   "hour": 13,
+   "kmh": 17.5588
+  },
+  {
+   "mode": "bus",
+   "hour": 14,
+   "kmh": 16.8784
+  },
+  {
+   "mode": "bus",
+   "hour": 15,
+   "kmh": 15.7605
+  },
+  {
+   "mode": "bus",
+   "hour": 16,
+   "kmh": 16.096
+  },
+  {
+   "mode": "bus",
+   "hour": 17,
+   "kmh": 18.0002
+  },
+  {
+   "mode": "bus",
+   "hour": 18,
+   "kmh": 18.6328
+  },
+  {
+   "mode": "bus",
+   "hour": 19,
+   "kmh": 19.588
+  },
+  {
+   "mode": "bus",
+   "hour": 20,
+   "kmh": 20.0684
+  },
+  {
+   "mode": "bus",
+   "hour": 21,
+   "kmh": 20.6083
+  },
+  {
+   "mode": "tram",
+   "hour": 6,
+   "kmh": 16.7551
+  },
+  {
+   "mode": "tram",
+   "hour": 7,
+   "kmh": 16.3364
+  },
+  {
+   "mode": "tram",
+   "hour": 8,
+   "kmh": 16.3965
+  },
+  {
+   "mode": "tram",
+   "hour": 9,
+   "kmh": 16.4713
+  },
+  {
+   "mode": "tram",
+   "hour": 10,
+   "kmh": 16.4865
+  },
+  {
+   "mode": "tram",
+   "hour": 11,
+   "kmh": 16.3934
+  },
+  {
+   "mode": "tram",
+   "hour": 12,
+   "kmh": 16.3506
+  },
+  {
+   "mode": "tram",
+   "hour": 13,
+   "kmh": 16.2929
+  },
+  {
+   "mode": "tram",
+   "hour": 14,
+   "kmh": 16.1092
+  },
+  {
+   "mode": "tram",
+   "hour": 15,
+   "kmh": 15.7596
+  },
+  {
+   "mode": "tram",
+   "hour": 16,
+   "kmh": 15.8039
+  },
+  {
+   "mode": "tram",
+   "hour": 17,
+   "kmh": 16.2118
+  },
+  {
+   "mode": "tram",
+   "hour": 18,
+   "kmh": 16.5367
+  },
+  {
+   "mode": "tram",
+   "hour": 19,
+   "kmh": 16.7281
+  },
+  {
+   "mode": "tram",
+   "hour": 20,
+   "kmh": 16.9791
+  },
+  {
+   "mode": "tram",
+   "hour": 21,
+   "kmh": 17.2699
+  }
+ ],
+ "worst_day": {
+  "date": "2026-10-30",
+  "ontime": 0.5247,
+  "n": 178623
+ },
+ "best_day": {
+  "date": "2026-09-06",
+  "ontime": 0.8163,
+  "n": 118124
+ },
+ "n_ranked_lines": 94,
+ "rankings": {
+  "fastest_tram": [
+   {
+    "line": "9",
+    "mode": "tram",
+    "value": 20.4189,
+    "n": 192948,
+    "days": 88
+   },
+   {
+    "line": "41",
+    "mode": "tram",
+    "value": 20.0789,
+    "n": 182700,
+    "days": 88
+   },
+   {
+    "line": "10B",
+    "mode": "tram",
+    "value": 19.9055,
+    "n": 378735,
+    "days": 88
+   },
+   {
+    "line": "43",
+    "mode": "tram",
+    "value": 19.5047,
+    "n": 112017,
+    "days": 78
+   },
+   {
+    "line": "10A",
+    "mode": "tram",
+    "value": 18.2759,
+    "n": 172937,
+    "days": 88
+   }
+  ],
+  "slowest_tram": [
+   {
+    "line": "1",
+    "mode": "tram",
+    "value": 12.2083,
+    "n": 110035,
+    "days": 88
+   },
+   {
+    "line": "3",
+    "mode": "tram",
+    "value": 14.2609,
+    "n": 232565,
+    "days": 88
+   },
+   {
+    "line": "7",
+    "mode": "tram",
+    "value": 14.267,
+    "n": 208998,
+    "days": 88
+   },
+   {
+    "line": "Z1",
+    "mode": "tram",
+    "value": 14.5253,
+    "n": 140758,
+    "days": 88
+   },
+   {
+    "line": "15",
+    "mode": "tram",
+    "value": 14.7513,
+    "n": 332835,
+    "days": 87
+   }
+  ],
+  "fastest_bus": [
+   {
+    "line": "66",
+    "mode": "bus",
+    "value": 29.485,
+    "n": 53747,
+    "days": 87
+   },
+   {
+    "line": "94",
+    "mode": "bus",
+    "value": 27.5904,
+    "n": 81994,
+    "days": 87
+   },
+   {
+    "line": "53B",
+    "mode": "bus",
+    "value": 25.8837,
+    "n": 95444,
+    "days": 88
+   },
+   {
+    "line": "91C",
+    "mode": "bus",
+    "value": 25.6991,
+    "n": 44522,
+    "days": 88
+   },
+   {
+    "line": "Z3",
+    "mode": "bus",
+    "value": 25.202,
+    "n": 40576,
+    "days": 88
+   }
+  ],
+  "slowest_bus": [
+   {
+    "line": "87A",
+    "mode": "bus",
+    "value": 13.127,
+    "n": 100347,
+    "days": 88
+   },
+   {
+    "line": "Z13",
+    "mode": "bus",
+    "value": 13.1909,
+    "n": 165850,
+    "days": 88
+   },
+   {
+    "line": "87B",
+    "mode": "bus",
+    "value": 13.7703,
+    "n": 102397,
+    "days": 87
+   },
+   {
+    "line": "57",
+    "mode": "bus",
+    "value": 13.8836,
+    "n": 274687,
+    "days": 88
+   },
+   {
+    "line": "86",
+    "mode": "bus",
+    "value": 14.287,
+    "n": 281986,
+    "days": 88
+   }
+  ],
+  "most_on_time": [
+   {
+    "line": "66",
+    "mode": "bus",
+    "value": 0.904,
+    "n": 53747,
+    "days": 87
+   },
+   {
+    "line": "Z3",
+    "mode": "bus",
+    "value": 0.9031,
+    "n": 40576,
+    "days": 88
+   },
+   {
+    "line": "84A",
+    "mode": "bus",
+    "value": 0.8262,
+    "n": 27191,
+    "days": 84
+   },
+   {
+    "line": "G1",
+    "mode": "bus",
+    "value": 0.8258,
+    "n": 54487,
+    "days": 88
+   },
+   {
+    "line": "41",
+    "mode": "tram",
+    "value": 0.8228,
+    "n": 182700,
+    "days": 88
+   }
+  ],
+  "least_on_time": [
+   {
+    "line": "99",
+    "mode": "bus",
+    "value": 0.4416,
+    "n": 322261,
+    "days": 88
+   },
+   {
+    "line": "73",
+    "mode": "bus",
+    "value": 0.4466,
+    "n": 127669,
+    "days": 88
+   },
+   {
+    "line": "70",
+    "mode": "bus",
+    "value": 0.5038,
+    "n": 356666,
+    "days": 88
+   },
+   {
+    "line": "2",
+    "mode": "tram",
+    "value": 0.5117,
+    "n": 291136,
+    "days": 88
+   },
+   {
+    "line": "55A",
+    "mode": "bus",
+    "value": 0.5159,
+    "n": 331705,
+    "days": 88
+   }
+  ],
+  "most_delayed": [
+   {
+    "line": "99",
+    "mode": "bus",
+    "value": 207.0,
+    "n": 322261,
+    "days": 88
+   },
+   {
+    "line": "73",
+    "mode": "bus",
+    "value": 202.0,
+    "n": 127669,
+    "days": 88
+   },
+   {
+    "line": "70",
+    "mode": "bus",
+    "value": 162.0,
+    "n": 356666,
+    "days": 88
+   },
+   {
+    "line": "2",
+    "mode": "tram",
+    "value": 148.0,
+    "n": 291136,
+    "days": 88
+   },
+   {
+    "line": "55A",
+    "mode": "bus",
+    "value": 148.0,
+    "n": 331705,
+    "days": 88
+   }
+  ],
+  "most_early": [
+   {
+    "line": "91B",
+    "mode": "bus",
+    "value": 0.0947,
+    "n": 21392,
+    "days": 88
+   },
+   {
+    "line": "5",
+    "mode": "tram",
+    "value": 0.0918,
+    "n": 278652,
+    "days": 88
+   },
+   {
+    "line": "58B",
+    "mode": "bus",
+    "value": 0.0846,
+    "n": 68717,
+    "days": 88
+   },
+   {
+    "line": "91A",
+    "mode": "bus",
+    "value": 0.0841,
+    "n": 41809,
+    "days": 88
+   },
+   {
+    "line": "89",
+    "mode": "bus",
+    "value": 0.084,
+    "n": 132364,
+    "days": 88
+   }
+  ],
+  "most_unpredictable": [
+   {
+    "line": "43",
+    "mode": "tram",
+    "value": 1058.0,
+    "n": 112017,
+    "days": 78
+   },
+   {
+    "line": "99",
+    "mode": "bus",
+    "value": 890.0,
+    "n": 322261,
+    "days": 88
+   },
+   {
+    "line": "73",
+    "mode": "bus",
+    "value": 882.0,
+    "n": 127669,
+    "days": 88
+   },
+   {
+    "line": "72B",
+    "mode": "bus",
+    "value": 798.0,
+    "n": 77598,
+    "days": 88
+   },
+   {
+    "line": "58A",
+    "mode": "bus",
+    "value": 791.0,
+    "n": 70056,
+    "days": 88
+   }
+  ],
+  "most_predictable": [
+   {
+    "line": "66",
+    "mode": "bus",
+    "value": 166.0,
+    "n": 53747,
+    "days": 87
+   },
+   {
+    "line": "Z3",
+    "mode": "bus",
+    "value": 173.0,
+    "n": 40576,
+    "days": 88
+   },
+   {
+    "line": "84A",
+    "mode": "bus",
+    "value": 229.0,
+    "n": 27191,
+    "days": 84
+   },
+   {
+    "line": "41",
+    "mode": "tram",
+    "value": 252.0,
+    "n": 182700,
+    "days": 88
+   },
+   {
+    "line": "W",
+    "mode": "bus",
+    "value": 259.0,
+    "n": 133681,
+    "days": 88
+   }
+  ],
+  "optimistic_timetable": [
+   {
+    "line": "G1",
+    "mode": "bus",
+    "value": 1.1681,
+    "n": 54487,
+    "days": 88
+   },
+   {
+    "line": "99",
+    "mode": "bus",
+    "value": 1.1315,
+    "n": 322261,
+    "days": 88
+   },
+   {
+    "line": "G2",
+    "mode": "bus",
+    "value": 1.1244,
+    "n": 30025,
+    "days": 88
+   },
+   {
+    "line": "73",
+    "mode": "bus",
+    "value": 1.1234,
+    "n": 127669,
+    "days": 88
+   },
+   {
+    "line": "53A",
+    "mode": "bus",
+    "value": 1.1206,
+    "n": 122318,
+    "days": 88
+   }
+  ],
+  "loses_en_route": [
+   {
+    "line": "99",
+    "mode": "bus",
+    "value": 287.0,
+    "n": 322261,
+    "days": 88
+   },
+   {
+    "line": "16",
+    "mode": "tram",
+    "value": 189.0,
+    "n": 276089,
+    "days": 88
+   },
+   {
+    "line": "70",
+    "mode": "bus",
+    "value": 188.0,
+    "n": 356666,
+    "days": 88
+   },
+   {
+    "line": "2",
+    "mode": "tram",
+    "value": 187.0,
+    "n": 291136,
+    "days": 88
+   },
+   {
+    "line": "80",
+    "mode": "bus",
+    "value": 181.0,
+    "n": 273001,
+    "days": 56
+   }
+  ],
+  "recovers_en_route": [
+   {
+    "line": "43",
+    "mode": "tram",
+    "value": -108.0,
+    "n": 112017,
+    "days": 78
+   },
+   {
+    "line": "84A",
+    "mode": "bus",
+    "value": -75.0,
+    "n": 27191,
+    "days": 84
+   },
+   {
+    "line": "1",
+    "mode": "tram",
+    "value": -48.0,
+    "n": 110035,
+    "days": 88
+   },
+   {
+    "line": "84B",
+    "mode": "bus",
+    "value": -38.0,
+    "n": 25783,
+    "days": 86
+   },
+   {
+    "line": "89",
+    "mode": "bus",
+    "value": -17.0,
+    "n": 132364,
+    "days": 88
+   }
+  ]
+ },
+ "stops": {
+  "latest": [
+   {
+    "name": "Kosynierów Gdyńskich-Trybunalska",
+    "value": 0.6026,
+    "n": 3863
+   },
+   {
+    "name": "Więckowskiego-Pogonowskiego",
+    "value": 0.4917,
+    "n": 4169
+   },
+   {
+    "name": "Żeromskiego-Mickiewicza NŻ",
+    "value": 0.4867,
+    "n": 4122
+   },
+   {
+    "name": "Retkińska-Dw. Łódź Retkinia",
+    "value": 0.4794,
+    "n": 4339
+   },
+   {
+    "name": "Retkinia Kusocińskiego",
+    "value": 0.4672,
+    "n": 3525
+   }
+  ],
+  "earliest": [
+   {
+    "name": "CH Tulipan",
+    "value": 0.2351,
+    "n": 11707
+   },
+   {
+    "name": "Pomorska-Rondo Solidarności",
+    "value": 0.2274,
+    "n": 3901
+   },
+   {
+    "name": "Pomorska-Dw. Łódź Stoki NŻ",
+    "value": 0.183,
+    "n": 5922
+   },
+   {
+    "name": "Pomorska-Lumumby (kampus UŁ)",
+    "value": 0.1815,
+    "n": 7910
+   },
+   {
+    "name": "Telefoniczna-Chmurna",
+    "value": 0.1773,
+    "n": 15136
+   }
+  ]
+ },
+ "stops_to_check": {
+  "latest": [
+   {
+    "name": "Legionów-Żeligowskiego",
+    "value": 0.695,
+    "spike": 0.0169
+   },
+   {
+    "name": "Legionów-Artyleryjska NŻ",
+    "value": 0.6783,
+    "spike": -0.0189
+   },
+   {
+    "name": "Legionów-Cmentarna",
+    "value": 0.6709,
+    "spike": 0.0013
+   },
+   {
+    "name": "Żwirki-Piotrkowska",
+    "value": 0.3652,
+    "spike": 0.1208
+   }
+  ],
+  "earliest": [
+   {
+    "name": "Rzgowska-Dąbrowskiego",
+    "value": 0.3303,
+    "spike": 0.1662
+   },
+   {
+    "name": "Okulickiego-Zgierska NŻ",
+    "value": 0.1829,
+    "spike": 0.1009
+   },
+   {
+    "name": "Legionów-Artyleryjska NŻ",
+    "value": 0.0621,
+    "spike": -0.034
+   },
+   {
+    "name": "Legionów-Cmentarna",
+    "value": 0.0322,
+    "spike": -0.0971
+   },
+   {
+    "name": "Legionów-Żeligowskiego",
+    "value": 0.0071,
+    "spike": -0.0549
+   }
+  ]
+ },
+ "sections": [
+  {
+   "from": "Kurczaki-Socjalna",
+   "to": "Rzgowska-Kurczaki",
+   "peak_s": 439.7417,
+   "evening_s": 96.4637,
+   "metres": 506.0755,
+   "n_peak": 1049,
+   "n_evening": 974
+  },
+  {
+   "from": "Czechosłowacka-Niciarniana",
+   "to": "Niciarniana-Dw. Łódź Niciarniana NŻ",
+   "peak_s": 404.2246,
+   "evening_s": 68.768,
+   "metres": 442.0228,
+   "n_peak": 891,
+   "n_evening": 776
+  },
+  {
+   "from": "Jana Pawła II-Łaska",
+   "to": "Włókniarzy-Mickiewicza (Dw. Ł. Kaliska)",
+   "peak_s": 436.1621,
+   "evening_s": 189.7875,
+   "metres": 882.4437,
+   "n_peak": 1436,
+   "n_evening": 1335
+  },
+  {
+   "from": "Kopcińskiego-Tuwima",
+   "to": "Piłsudskiego-Śmigłego-Rydza",
+   "peak_s": 366.6087,
+   "evening_s": 166.1278,
+   "metres": 792.4739,
+   "n_peak": 2435,
+   "n_evening": 1830
+  },
+  {
+   "from": "Obywatelska-Cieszkowskiego NŻ",
+   "to": "Obywatelska-Jana Pawła II",
+   "peak_s": 298.0515,
+   "evening_s": 106.1311,
+   "metres": 405.5892,
+   "n_peak": 1185,
+   "n_evening": 868
+  }
+ ],
+ "lines": [
+  {
+   "line": "1",
+   "n": 110035,
+   "n_days": 88,
+   "ontime": 0.6195,
+   "median_delay_s": 80.0,
+   "late5": 0.1582,
+   "early": 0.076,
+   "spread_s": 447.0,
+   "kmh": 12.2083,
+   "vs_plan": 1.0549,
+   "gain_s": -48.0,
+   "mode": "tram"
+  },
+  {
+   "line": "10A",
+   "n": 172937,
+   "n_days": 88,
+   "ontime": 0.7608,
+   "median_delay_s": 56.0,
+   "late5": 0.0665,
+   "early": 0.0481,
+   "spread_s": 296.0,
+   "kmh": 18.2759,
+   "vs_plan": 1.0771,
+   "gain_s": 143.0,
+   "mode": "tram"
+  },
+  {
+   "line": "10B",
+   "n": 378735,
+   "n_days": 88,
+   "ontime": 0.7502,
+   "median_delay_s": 51.0,
+   "late5": 0.0777,
+   "early": 0.055,
+   "spread_s": 312.0,
+   "kmh": 19.9055,
+   "vs_plan": 1.0681,
+   "gain_s": 168.0,
+   "mode": "tram"
+  },
+  {
+   "line": "11",
+   "n": 347610,
+   "n_days": 88,
+   "ontime": 0.6649,
+   "median_delay_s": 69.0,
+   "late5": 0.1477,
+   "early": 0.0564,
+   "spread_s": 421.0,
+   "kmh": 16.2419,
+   "vs_plan": 1.052,
+   "gain_s": 102.0,
+   "mode": "tram"
+  },
+  {
+   "line": "12",
+   "n": 277154,
+   "n_days": 88,
+   "ontime": 0.7016,
+   "median_delay_s": 67.0,
+   "late5": 0.1142,
+   "early": 0.055,
+   "spread_s": 368.0,
+   "kmh": 15.5865,
+   "vs_plan": 1.0717,
+   "gain_s": 162.0,
+   "mode": "tram"
+  },
+  {
+   "line": "13",
+   "n": 249138,
+   "n_days": 85,
+   "ontime": 0.6579,
+   "median_delay_s": 90.0,
+   "late5": 0.1317,
+   "early": 0.0582,
+   "spread_s": 389.0,
+   "kmh": 17.4679,
+   "vs_plan": 1.0674,
+   "gain_s": 151.0,
+   "mode": "tram"
+  },
+  {
+   "line": "14",
+   "n": 182810,
+   "n_days": 88,
+   "ontime": 0.738,
+   "median_delay_s": 60.0,
+   "late5": 0.0765,
+   "early": 0.0607,
+   "spread_s": 310.0,
+   "kmh": 16.5174,
+   "vs_plan": 1.0715,
+   "gain_s": 115.0,
+   "mode": "tram"
+  },
+  {
+   "line": "15",
+   "n": 332835,
+   "n_days": 87,
+   "ontime": 0.6673,
+   "median_delay_s": 58.0,
+   "late5": 0.1325,
+   "early": 0.0814,
+   "spread_s": 410.0,
+   "kmh": 14.7513,
+   "vs_plan": 1.051,
+   "gain_s": 92.0,
+   "mode": "tram"
+  },
+  {
+   "line": "16",
+   "n": 276089,
+   "n_days": 88,
+   "ontime": 0.6306,
+   "median_delay_s": 93.0,
+   "late5": 0.156,
+   "early": 0.0584,
+   "spread_s": 418.0,
+   "kmh": 17.2832,
+   "vs_plan": 1.0819,
+   "gain_s": 189.0,
+   "mode": "tram"
+  },
+  {
+   "line": "18",
+   "n": 186906,
+   "n_days": 66,
+   "ontime": 0.6502,
+   "median_delay_s": 95.0,
+   "late5": 0.1509,
+   "early": 0.037,
+   "spread_s": 408.0,
+   "kmh": 15.502,
+   "vs_plan": 1.0673,
+   "gain_s": 137.0,
+   "mode": "tram"
+  },
+  {
+   "line": "2",
+   "n": 291136,
+   "n_days": 88,
+   "ontime": 0.5117,
+   "median_delay_s": 148.0,
+   "late5": 0.2567,
+   "early": 0.0501,
+   "spread_s": 560.0,
+   "kmh": 14.8646,
+   "vs_plan": 1.0797,
+   "gain_s": 187.0,
+   "mode": "tram"
+  },
+  {
+   "line": "3",
+   "n": 232565,
+   "n_days": 88,
+   "ontime": 0.6032,
+   "median_delay_s": 90.0,
+   "late5": 0.1755,
+   "early": 0.0629,
+   "spread_s": 452.0,
+   "kmh": 14.2609,
+   "vs_plan": 1.0811,
+   "gain_s": 78.0,
+   "mode": "tram"
+  },
+  {
+   "line": "4",
+   "n": 233259,
+   "n_days": 88,
+   "ontime": 0.6591,
+   "median_delay_s": 74.0,
+   "late5": 0.1365,
+   "early": 0.0647,
+   "spread_s": 400.0,
+   "kmh": 15.3584,
+   "vs_plan": 1.0361,
+   "gain_s": 54.0,
+   "mode": "tram"
+  },
+  {
+   "line": "41",
+   "n": 182700,
+   "n_days": 88,
+   "ontime": 0.8228,
+   "median_delay_s": 60.0,
+   "late5": 0.0517,
+   "early": 0.0297,
+   "spread_s": 252.0,
+   "kmh": 20.0789,
+   "vs_plan": 1.0467,
+   "gain_s": 87.0,
+   "mode": "tram"
+  },
+  {
+   "line": "43",
+   "n": 112017,
+   "n_days": 78,
+   "ontime": 0.6045,
+   "median_delay_s": 79.0,
+   "late5": 0.2494,
+   "early": 0.0463,
+   "spread_s": 1058.0,
+   "kmh": 19.5047,
+   "vs_plan": 1.075,
+   "gain_s": -108.0,
+   "mode": "tram"
+  },
+  {
+   "line": "45",
+   "n": 267943,
+   "n_days": 88,
+   "ontime": 0.6459,
+   "median_delay_s": 74.0,
+   "late5": 0.1693,
+   "early": 0.0619,
+   "spread_s": 477.0,
+   "kmh": 16.6399,
+   "vs_plan": 1.0444,
+   "gain_s": 99.0,
+   "mode": "tram"
+  },
+  {
+   "line": "5",
+   "n": 278652,
+   "n_days": 88,
+   "ontime": 0.6244,
+   "median_delay_s": 70.0,
+   "late5": 0.1548,
+   "early": 0.0918,
+   "spread_s": 451.0,
+   "kmh": 15.0159,
+   "vs_plan": 1.0555,
+   "gain_s": 106.0,
+   "mode": "tram"
+  },
+  {
+   "line": "50A",
+   "n": 55053,
+   "n_days": 88,
+   "ontime": 0.7957,
+   "median_delay_s": 54.0,
+   "late5": 0.0829,
+   "early": 0.0303,
+   "spread_s": 299.0,
+   "kmh": 23.6713,
+   "vs_plan": 1.0465,
+   "gain_s": 46.0,
+   "mode": "bus"
+  },
+  {
+   "line": "51A",
+   "n": 53308,
+   "n_days": 88,
+   "ontime": 0.7209,
+   "median_delay_s": 69.0,
+   "late5": 0.1093,
+   "early": 0.0446,
+   "spread_s": 352.0,
+   "kmh": 19.3153,
+   "vs_plan": 1.0571,
+   "gain_s": 30.0,
+   "mode": "bus"
+  },
+  {
+   "line": "51B",
+   "n": 31448,
+   "n_days": 88,
+   "ontime": 0.6785,
+   "median_delay_s": 63.0,
+   "late5": 0.1383,
+   "early": 0.0629,
+   "spread_s": 415.0,
+   "kmh": 21.3227,
+   "vs_plan": 1.0569,
+   "gain_s": 58.0,
+   "mode": "bus"
+  },
+  {
+   "line": "52",
+   "n": 140582,
+   "n_days": 88,
+   "ontime": 0.6198,
+   "median_delay_s": 80.0,
+   "late5": 0.2242,
+   "early": 0.0524,
+   "spread_s": 678.0,
+   "kmh": 16.1813,
+   "vs_plan": 1.1097,
+   "gain_s": 108.0,
+   "mode": "bus"
+  },
+  {
+   "line": "53A",
+   "n": 122318,
+   "n_days": 88,
+   "ontime": 0.642,
+   "median_delay_s": 109.0,
+   "late5": 0.1686,
+   "early": 0.0238,
+   "spread_s": 422.0,
+   "kmh": 19.529,
+   "vs_plan": 1.1206,
+   "gain_s": 117.0,
+   "mode": "bus"
+  },
+  {
+   "line": "53B",
+   "n": 95444,
+   "n_days": 88,
+   "ontime": 0.5628,
+   "median_delay_s": 139.0,
+   "late5": 0.2606,
+   "early": 0.0199,
+   "spread_s": 599.0,
+   "kmh": 25.8837,
+   "vs_plan": 1.105,
+   "gain_s": 167.5,
+   "mode": "bus"
+  },
+  {
+   "line": "54B",
+   "n": 126270,
+   "n_days": 88,
+   "ontime": 0.6526,
+   "median_delay_s": 69.0,
+   "late5": 0.1945,
+   "early": 0.0488,
+   "spread_s": 613.0,
+   "kmh": 20.5018,
+   "vs_plan": 1.0755,
+   "gain_s": 79.0,
+   "mode": "bus"
+  },
+  {
+   "line": "55A",
+   "n": 331705,
+   "n_days": 88,
+   "ontime": 0.5159,
+   "median_delay_s": 148.0,
+   "late5": 0.2943,
+   "early": 0.0369,
+   "spread_s": 739.0,
+   "kmh": 15.5137,
+   "vs_plan": 1.0832,
+   "gain_s": 174.0,
+   "mode": "bus"
+  },
+  {
+   "line": "56",
+   "n": 63577,
+   "n_days": 88,
+   "ontime": 0.7829,
+   "median_delay_s": 47.0,
+   "late5": 0.0716,
+   "early": 0.0539,
+   "spread_s": 291.0,
+   "kmh": 22.6826,
+   "vs_plan": 1.043,
+   "gain_s": 43.0,
+   "mode": "bus"
+  },
+  {
+   "line": "57",
+   "n": 274687,
+   "n_days": 88,
+   "ontime": 0.6445,
+   "median_delay_s": 75.0,
+   "late5": 0.1806,
+   "early": 0.062,
+   "spread_s": 548.0,
+   "kmh": 13.8836,
+   "vs_plan": 1.075,
+   "gain_s": 126.0,
+   "mode": "bus"
+  },
+  {
+   "line": "58A",
+   "n": 70056,
+   "n_days": 88,
+   "ontime": 0.5702,
+   "median_delay_s": 85.0,
+   "late5": 0.2592,
+   "early": 0.0725,
+   "spread_s": 791.0,
+   "kmh": 17.5062,
+   "vs_plan": 1.068,
+   "gain_s": 45.0,
+   "mode": "bus"
+  },
+  {
+   "line": "58B",
+   "n": 68717,
+   "n_days": 88,
+   "ontime": 0.6357,
+   "median_delay_s": 54.0,
+   "late5": 0.1891,
+   "early": 0.0846,
+   "spread_s": 651.0,
+   "kmh": 18.0657,
+   "vs_plan": 1.0591,
+   "gain_s": 24.0,
+   "mode": "bus"
+  },
+  {
+   "line": "59",
+   "n": 187172,
+   "n_days": 88,
+   "ontime": 0.6127,
+   "median_delay_s": 80.0,
+   "late5": 0.2175,
+   "early": 0.0617,
+   "spread_s": 664.9,
+   "kmh": 14.6624,
+   "vs_plan": 1.0533,
+   "gain_s": 28.0,
+   "mode": "bus"
+  },
+  {
+   "line": "6",
+   "n": 307543,
+   "n_days": 88,
+   "ontime": 0.6225,
+   "median_delay_s": 79.0,
+   "late5": 0.1609,
+   "early": 0.0775,
+   "spread_s": 449.0,
+   "kmh": 15.4452,
+   "vs_plan": 1.0718,
+   "gain_s": 145.0,
+   "mode": "tram"
+  },
+  {
+   "line": "60A",
+   "n": 84948,
+   "n_days": 88,
+   "ontime": 0.6782,
+   "median_delay_s": 83.0,
+   "late5": 0.1324,
+   "early": 0.0435,
+   "spread_s": 385.0,
+   "kmh": 23.4873,
+   "vs_plan": 1.0753,
+   "gain_s": 30.0,
+   "mode": "bus"
+  },
+  {
+   "line": "60B",
+   "n": 20271,
+   "n_days": 88,
+   "ontime": 0.6631,
+   "median_delay_s": 60.0,
+   "late5": 0.1522,
+   "early": 0.0696,
+   "spread_s": 451.0,
+   "kmh": 24.4837,
+   "vs_plan": 1.0363,
+   "gain_s": -10.0,
+   "mode": "bus"
+  },
+  {
+   "line": "60C",
+   "n": 43453,
+   "n_days": 88,
+   "ontime": 0.5649,
+   "median_delay_s": 122.0,
+   "late5": 0.2339,
+   "early": 0.0447,
+   "spread_s": 566.0,
+   "kmh": 24.7975,
+   "vs_plan": 1.0768,
+   "gain_s": 72.0,
+   "mode": "bus"
+  },
+  {
+   "line": "60D",
+   "n": 43402,
+   "n_days": 88,
+   "ontime": 0.6552,
+   "median_delay_s": 79.0,
+   "late5": 0.1454,
+   "early": 0.0604,
+   "spread_s": 422.0,
+   "kmh": 19.3937,
+   "vs_plan": 1.0789,
+   "gain_s": 39.0,
+   "mode": "bus"
+  },
+  {
+   "line": "62",
+   "n": 129969,
+   "n_days": 88,
+   "ontime": 0.8085,
+   "median_delay_s": 48.0,
+   "late5": 0.0514,
+   "early": 0.0485,
+   "spread_s": 261.0,
+   "kmh": 20.9854,
+   "vs_plan": 1.0411,
+   "gain_s": 38.0,
+   "mode": "bus"
+  },
+  {
+   "line": "63",
+   "n": 144504,
+   "n_days": 88,
+   "ontime": 0.7296,
+   "median_delay_s": 66.0,
+   "late5": 0.1038,
+   "early": 0.0578,
+   "spread_s": 354.0,
+   "kmh": 18.4126,
+   "vs_plan": 1.027,
+   "gain_s": 17.0,
+   "mode": "bus"
+  },
+  {
+   "line": "64A",
+   "n": 62559,
+   "n_days": 88,
+   "ontime": 0.6335,
+   "median_delay_s": 90.0,
+   "late5": 0.1914,
+   "early": 0.0457,
+   "spread_s": 516.0,
+   "kmh": 17.1695,
+   "vs_plan": 1.0666,
+   "gain_s": 98.0,
+   "mode": "bus"
+  },
+  {
+   "line": "64B",
+   "n": 179746,
+   "n_days": 88,
+   "ontime": 0.6423,
+   "median_delay_s": 100.0,
+   "late5": 0.1819,
+   "early": 0.0372,
+   "spread_s": 492.0,
+   "kmh": 18.1227,
+   "vs_plan": 1.0648,
+   "gain_s": 82.0,
+   "mode": "bus"
+  },
+  {
+   "line": "65A",
+   "n": 349633,
+   "n_days": 88,
+   "ontime": 0.6289,
+   "median_delay_s": 80.0,
+   "late5": 0.2014,
+   "early": 0.0623,
+   "spread_s": 636.0,
+   "kmh": 16.3883,
+   "vs_plan": 1.0476,
+   "gain_s": 74.0,
+   "mode": "bus"
+  },
+  {
+   "line": "65B",
+   "n": 33357,
+   "n_days": 88,
+   "ontime": 0.6585,
+   "median_delay_s": 66.0,
+   "late5": 0.1866,
+   "early": 0.0632,
+   "spread_s": 638.0,
+   "kmh": 16.7176,
+   "vs_plan": 1.0461,
+   "gain_s": 68.5,
+   "mode": "bus"
+  },
+  {
+   "line": "66",
+   "n": 53747,
+   "n_days": 87,
+   "ontime": 0.904,
+   "median_delay_s": 18.0,
+   "late5": 0.0106,
+   "early": 0.0537,
+   "spread_s": 166.0,
+   "kmh": 29.485,
+   "vs_plan": 0.9938,
+   "gain_s": -14.0,
+   "mode": "bus"
+  },
+  {
+   "line": "68",
+   "n": 156715,
+   "n_days": 88,
+   "ontime": 0.6134,
+   "median_delay_s": 110.0,
+   "late5": 0.2088,
+   "early": 0.0286,
+   "spread_s": 496.0,
+   "kmh": 22.5704,
+   "vs_plan": 1.0894,
+   "gain_s": 169.0,
+   "mode": "bus"
+  },
+  {
+   "line": "69A",
+   "n": 353120,
+   "n_days": 88,
+   "ontime": 0.6622,
+   "median_delay_s": 70.0,
+   "late5": 0.1686,
+   "early": 0.0573,
+   "spread_s": 493.0,
+   "kmh": 18.0715,
+   "vs_plan": 1.042,
+   "gain_s": 66.0,
+   "mode": "bus"
+  },
+  {
+   "line": "69B",
+   "n": 195032,
+   "n_days": 88,
+   "ontime": 0.7409,
+   "median_delay_s": 45.0,
+   "late5": 0.0967,
+   "early": 0.0707,
+   "spread_s": 345.0,
+   "kmh": 18.3544,
+   "vs_plan": 1.0015,
+   "gain_s": -8.0,
+   "mode": "bus"
+  },
+  {
+   "line": "7",
+   "n": 208998,
+   "n_days": 88,
+   "ontime": 0.7072,
+   "median_delay_s": 48.0,
+   "late5": 0.1026,
+   "early": 0.0747,
+   "spread_s": 359.0,
+   "kmh": 14.267,
+   "vs_plan": 1.0673,
+   "gain_s": 65.0,
+   "mode": "tram"
+  },
+  {
+   "line": "70",
+   "n": 356666,
+   "n_days": 88,
+   "ontime": 0.5038,
+   "median_delay_s": 162.0,
+   "late5": 0.3057,
+   "early": 0.0282,
+   "spread_s": 643.0,
+   "kmh": 15.7303,
+   "vs_plan": 1.0908,
+   "gain_s": 188.0,
+   "mode": "bus"
+  },
+  {
+   "line": "71A",
+   "n": 39395,
+   "n_days": 88,
+   "ontime": 0.6875,
+   "median_delay_s": 59.0,
+   "late5": 0.1501,
+   "early": 0.0609,
+   "spread_s": 482.0,
+   "kmh": 21.5508,
+   "vs_plan": 1.0604,
+   "gain_s": 30.0,
+   "mode": "bus"
+  },
+  {
+   "line": "71B",
+   "n": 95673,
+   "n_days": 88,
+   "ontime": 0.694,
+   "median_delay_s": 59.0,
+   "late5": 0.1327,
+   "early": 0.0621,
+   "spread_s": 420.0,
+   "kmh": 20.8931,
+   "vs_plan": 1.0566,
+   "gain_s": 42.0,
+   "mode": "bus"
+  },
+  {
+   "line": "72A",
+   "n": 396827,
+   "n_days": 88,
+   "ontime": 0.5882,
+   "median_delay_s": 98.0,
+   "late5": 0.2445,
+   "early": 0.0452,
+   "spread_s": 635.0,
+   "kmh": 17.7113,
+   "vs_plan": 1.0392,
+   "gain_s": 82.0,
+   "mode": "bus"
+  },
+  {
+   "line": "72B",
+   "n": 77598,
+   "n_days": 88,
+   "ontime": 0.5454,
+   "median_delay_s": 114.0,
+   "late5": 0.2844,
+   "early": 0.0507,
+   "spread_s": 798.0,
+   "kmh": 18.1784,
+   "vs_plan": 1.0664,
+   "gain_s": 160.0,
+   "mode": "bus"
+  },
+  {
+   "line": "73",
+   "n": 127669,
+   "n_days": 88,
+   "ontime": 0.4466,
+   "median_delay_s": 202.0,
+   "late5": 0.3809,
+   "early": 0.0232,
+   "spread_s": 882.0,
+   "kmh": 15.0603,
+   "vs_plan": 1.1234,
+   "gain_s": 103.0,
+   "mode": "bus"
+  },
+  {
+   "line": "75A",
+   "n": 194025,
+   "n_days": 88,
+   "ontime": 0.5519,
+   "median_delay_s": 106.0,
+   "late5": 0.2878,
+   "early": 0.0537,
+   "spread_s": 784.0,
+   "kmh": 18.4017,
+   "vs_plan": 1.0745,
+   "gain_s": 154.0,
+   "mode": "bus"
+  },
+  {
+   "line": "75B",
+   "n": 185200,
+   "n_days": 88,
+   "ontime": 0.5504,
+   "median_delay_s": 122.0,
+   "late5": 0.2924,
+   "early": 0.0417,
+   "spread_s": 783.0,
+   "kmh": 18.3249,
+   "vs_plan": 1.0783,
+   "gain_s": 158.0,
+   "mode": "bus"
+  },
+  {
+   "line": "76",
+   "n": 227377,
+   "n_days": 88,
+   "ontime": 0.5986,
+   "median_delay_s": 122.0,
+   "late5": 0.224,
+   "early": 0.0185,
+   "spread_s": 533.0,
+   "kmh": 19.7402,
+   "vs_plan": 1.106,
+   "gain_s": 150.0,
+   "mode": "bus"
+  },
+  {
+   "line": "77",
+   "n": 91751,
+   "n_days": 87,
+   "ontime": 0.6286,
+   "median_delay_s": 80.0,
+   "late5": 0.1989,
+   "early": 0.0526,
+   "spread_s": 591.0,
+   "kmh": 15.3755,
+   "vs_plan": 1.0397,
+   "gain_s": 10.0,
+   "mode": "bus"
+  },
+  {
+   "line": "78",
+   "n": 174498,
+   "n_days": 88,
+   "ontime": 0.6753,
+   "median_delay_s": 84.0,
+   "late5": 0.159,
+   "early": 0.0319,
+   "spread_s": 436.0,
+   "kmh": 20.0302,
+   "vs_plan": 1.0394,
+   "gain_s": 35.0,
+   "mode": "bus"
+  },
+  {
+   "line": "8",
+   "n": 316422,
+   "n_days": 88,
+   "ontime": 0.6619,
+   "median_delay_s": 83.0,
+   "late5": 0.1276,
+   "early": 0.054,
+   "spread_s": 377.0,
+   "kmh": 17.9476,
+   "vs_plan": 1.0534,
+   "gain_s": 134.0,
+   "mode": "tram"
+  },
+  {
+   "line": "80",
+   "n": 273001,
+   "n_days": 56,
+   "ontime": 0.586,
+   "median_delay_s": 100.0,
+   "late5": 0.2338,
+   "early": 0.051,
+   "spread_s": 595.0,
+   "kmh": 16.9553,
+   "vs_plan": 1.0746,
+   "gain_s": 181.0,
+   "mode": "bus"
+  },
+  {
+   "line": "81A",
+   "n": 345893,
+   "n_days": 88,
+   "ontime": 0.6163,
+   "median_delay_s": 97.0,
+   "late5": 0.2186,
+   "early": 0.0349,
+   "spread_s": 556.0,
+   "kmh": 18.0453,
+   "vs_plan": 1.0699,
+   "gain_s": 111.0,
+   "mode": "bus"
+  },
+  {
+   "line": "82A",
+   "n": 104200,
+   "n_days": 88,
+   "ontime": 0.6934,
+   "median_delay_s": 75.0,
+   "late5": 0.1554,
+   "early": 0.0453,
+   "spread_s": 472.0,
+   "kmh": 22.106,
+   "vs_plan": 1.0429,
+   "gain_s": 26.0,
+   "mode": "bus"
+  },
+  {
+   "line": "82B",
+   "n": 118944,
+   "n_days": 88,
+   "ontime": 0.733,
+   "median_delay_s": 56.0,
+   "late5": 0.1112,
+   "early": 0.0611,
+   "spread_s": 371.0,
+   "kmh": 23.1499,
+   "vs_plan": 1.0308,
+   "gain_s": 26.0,
+   "mode": "bus"
+  },
+  {
+   "line": "83",
+   "n": 274704,
+   "n_days": 88,
+   "ontime": 0.6274,
+   "median_delay_s": 102.0,
+   "late5": 0.1824,
+   "early": 0.0435,
+   "spread_s": 466.0,
+   "kmh": 15.6255,
+   "vs_plan": 1.0695,
+   "gain_s": 104.0,
+   "mode": "bus"
+  },
+  {
+   "line": "84A",
+   "n": 27191,
+   "n_days": 84,
+   "ontime": 0.8262,
+   "median_delay_s": 25.0,
+   "late5": 0.0291,
+   "early": 0.0783,
+   "spread_s": 229.0,
+   "kmh": 21.839,
+   "vs_plan": 0.9561,
+   "gain_s": -75.0,
+   "mode": "bus"
+  },
+  {
+   "line": "84B",
+   "n": 25783,
+   "n_days": 86,
+   "ontime": 0.7641,
+   "median_delay_s": 52.0,
+   "late5": 0.0795,
+   "early": 0.0617,
+   "spread_s": 310.0,
+   "kmh": 23.5671,
+   "vs_plan": 0.9915,
+   "gain_s": -38.0,
+   "mode": "bus"
+  },
+  {
+   "line": "85B",
+   "n": 120647,
+   "n_days": 88,
+   "ontime": 0.6683,
+   "median_delay_s": 79.0,
+   "late5": 0.1365,
+   "early": 0.0419,
+   "spread_s": 384.4,
+   "kmh": 16.4513,
+   "vs_plan": 1.0811,
+   "gain_s": 82.0,
+   "mode": "bus"
+  },
+  {
+   "line": "86",
+   "n": 281986,
+   "n_days": 88,
+   "ontime": 0.5816,
+   "median_delay_s": 109.0,
+   "late5": 0.2431,
+   "early": 0.0441,
+   "spread_s": 686.0,
+   "kmh": 14.287,
+   "vs_plan": 1.0861,
+   "gain_s": 132.0,
+   "mode": "bus"
+  },
+  {
+   "line": "87A",
+   "n": 100347,
+   "n_days": 88,
+   "ontime": 0.5768,
+   "median_delay_s": 98.0,
+   "late5": 0.2569,
+   "early": 0.0545,
+   "spread_s": 749.0,
+   "kmh": 13.127,
+   "vs_plan": 1.0998,
+   "gain_s": 107.0,
+   "mode": "bus"
+  },
+  {
+   "line": "87B",
+   "n": 102397,
+   "n_days": 87,
+   "ontime": 0.6024,
+   "median_delay_s": 80.0,
+   "late5": 0.2316,
+   "early": 0.0582,
+   "spread_s": 696.0,
+   "kmh": 13.7703,
+   "vs_plan": 1.0974,
+   "gain_s": 111.0,
+   "mode": "bus"
+  },
+  {
+   "line": "88A",
+   "n": 75436,
+   "n_days": 88,
+   "ontime": 0.6418,
+   "median_delay_s": 104.0,
+   "late5": 0.1779,
+   "early": 0.0371,
+   "spread_s": 455.0,
+   "kmh": 18.4154,
+   "vs_plan": 1.0776,
+   "gain_s": 62.0,
+   "mode": "bus"
+  },
+  {
+   "line": "88B",
+   "n": 48869,
+   "n_days": 88,
+   "ontime": 0.5803,
+   "median_delay_s": 106.0,
+   "late5": 0.2323,
+   "early": 0.0497,
+   "spread_s": 574.0,
+   "kmh": 22.3762,
+   "vs_plan": 1.0933,
+   "gain_s": 102.5,
+   "mode": "bus"
+  },
+  {
+   "line": "88C",
+   "n": 49944,
+   "n_days": 88,
+   "ontime": 0.5867,
+   "median_delay_s": 111.0,
+   "late5": 0.2381,
+   "early": 0.0345,
+   "spread_s": 580.0,
+   "kmh": 22.8717,
+   "vs_plan": 1.0588,
+   "gain_s": 122.0,
+   "mode": "bus"
+  },
+  {
+   "line": "89",
+   "n": 132364,
+   "n_days": 88,
+   "ontime": 0.777,
+   "median_delay_s": 30.0,
+   "late5": 0.056,
+   "early": 0.084,
+   "spread_s": 279.0,
+   "kmh": 21.2625,
+   "vs_plan": 0.9984,
+   "gain_s": -17.0,
+   "mode": "bus"
+  },
+  {
+   "line": "9",
+   "n": 192948,
+   "n_days": 88,
+   "ontime": 0.661,
+   "median_delay_s": 48.0,
+   "late5": 0.16,
+   "early": 0.0739,
+   "spread_s": 472.0,
+   "kmh": 20.4189,
+   "vs_plan": 1.0417,
+   "gain_s": 64.0,
+   "mode": "tram"
+  },
+  {
+   "line": "90",
+   "n": 41315,
+   "n_days": 83,
+   "ontime": 0.7263,
+   "median_delay_s": 24.0,
+   "late5": 0.1028,
+   "early": 0.0817,
+   "spread_s": 362.0,
+   "kmh": 22.4718,
+   "vs_plan": 1.0736,
+   "gain_s": 18.0,
+   "mode": "bus"
+  },
+  {
+   "line": "91A",
+   "n": 41809,
+   "n_days": 88,
+   "ontime": 0.6504,
+   "median_delay_s": 54.0,
+   "late5": 0.1737,
+   "early": 0.0841,
+   "spread_s": 538.0,
+   "kmh": 22.3568,
+   "vs_plan": 1.0738,
+   "gain_s": 47.0,
+   "mode": "bus"
+  },
+  {
+   "line": "91B",
+   "n": 21392,
+   "n_days": 88,
+   "ontime": 0.6923,
+   "median_delay_s": 32.0,
+   "late5": 0.1207,
+   "early": 0.0947,
+   "spread_s": 403.0,
+   "kmh": 23.8557,
+   "vs_plan": 1.0286,
+   "gain_s": 13.0,
+   "mode": "bus"
+  },
+  {
+   "line": "91C",
+   "n": 44522,
+   "n_days": 88,
+   "ontime": 0.6947,
+   "median_delay_s": 51.0,
+   "late5": 0.1474,
+   "early": 0.0786,
+   "spread_s": 467.0,
+   "kmh": 25.6991,
+   "vs_plan": 1.0094,
+   "gain_s": -9.0,
+   "mode": "bus"
+  },
+  {
+   "line": "92A",
+   "n": 129842,
+   "n_days": 88,
+   "ontime": 0.7052,
+   "median_delay_s": 65.0,
+   "late5": 0.1262,
+   "early": 0.047,
+   "spread_s": 389.0,
+   "kmh": 21.1769,
+   "vs_plan": 1.0742,
+   "gain_s": 88.0,
+   "mode": "bus"
+  },
+  {
+   "line": "92B",
+   "n": 20980,
+   "n_days": 88,
+   "ontime": 0.7035,
+   "median_delay_s": 63.0,
+   "late5": 0.1276,
+   "early": 0.0536,
+   "spread_s": 390.0,
+   "kmh": 21.4692,
+   "vs_plan": 1.0532,
+   "gain_s": 105.0,
+   "mode": "bus"
+  },
+  {
+   "line": "93",
+   "n": 68842,
+   "n_days": 88,
+   "ontime": 0.7646,
+   "median_delay_s": 64.0,
+   "late5": 0.0733,
+   "early": 0.0575,
+   "spread_s": 297.0,
+   "kmh": 20.9979,
+   "vs_plan": 1.0571,
+   "gain_s": 51.0,
+   "mode": "bus"
+  },
+  {
+   "line": "94",
+   "n": 81994,
+   "n_days": 87,
+   "ontime": 0.7383,
+   "median_delay_s": 75.0,
+   "late5": 0.1137,
+   "early": 0.0288,
+   "spread_s": 352.0,
+   "kmh": 27.5904,
+   "vs_plan": 1.0355,
+   "gain_s": 26.0,
+   "mode": "bus"
+  },
+  {
+   "line": "96",
+   "n": 708377,
+   "n_days": 88,
+   "ontime": 0.5645,
+   "median_delay_s": 117.0,
+   "late5": 0.2654,
+   "early": 0.0414,
+   "spread_s": 747.0,
+   "kmh": 15.9719,
+   "vs_plan": 1.0624,
+   "gain_s": 142.0,
+   "mode": "bus"
+  },
+  {
+   "line": "97A",
+   "n": 88772,
+   "n_days": 88,
+   "ontime": 0.6945,
+   "median_delay_s": 64.0,
+   "late5": 0.1513,
+   "early": 0.0539,
+   "spread_s": 455.0,
+   "kmh": 23.2865,
+   "vs_plan": 1.0381,
+   "gain_s": 49.0,
+   "mode": "bus"
+  },
+  {
+   "line": "97B",
+   "n": 61954,
+   "n_days": 88,
+   "ontime": 0.7364,
+   "median_delay_s": 45.0,
+   "late5": 0.1007,
+   "early": 0.0737,
+   "spread_s": 355.0,
+   "kmh": 22.7988,
+   "vs_plan": 1.0179,
+   "gain_s": -16.0,
+   "mode": "bus"
+  },
+  {
+   "line": "99",
+   "n": 322261,
+   "n_days": 88,
+   "ontime": 0.4416,
+   "median_delay_s": 207.0,
+   "late5": 0.3821,
+   "early": 0.0198,
+   "spread_s": 890.0,
+   "kmh": 16.314,
+   "vs_plan": 1.1315,
+   "gain_s": 287.0,
+   "mode": "bus"
+  },
+  {
+   "line": "F1",
+   "n": 23815,
+   "n_days": 88,
+   "ontime": 0.7678,
+   "median_delay_s": 46.0,
+   "late5": 0.081,
+   "early": 0.0717,
+   "spread_s": 312.0,
+   "kmh": 20.5876,
+   "vs_plan": 1.0429,
+   "gain_s": -3.5,
+   "mode": "bus"
+  },
+  {
+   "line": "G1",
+   "n": 54487,
+   "n_days": 88,
+   "ontime": 0.8258,
+   "median_delay_s": 50.0,
+   "late5": 0.088,
+   "early": 0.0095,
+   "spread_s": 292.0,
+   "kmh": 21.1163,
+   "vs_plan": 1.1681,
+   "gain_s": -8.0,
+   "mode": "bus"
+  },
+  {
+   "line": "G2",
+   "n": 30025,
+   "n_days": 88,
+   "ontime": 0.7733,
+   "median_delay_s": 57.0,
+   "late5": 0.0957,
+   "early": 0.0296,
+   "spread_s": 321.0,
+   "kmh": 21.2318,
+   "vs_plan": 1.1244,
+   "gain_s": 23.0,
+   "mode": "bus"
+  },
+  {
+   "line": "W",
+   "n": 133681,
+   "n_days": 88,
+   "ontime": 0.8089,
+   "median_delay_s": 47.0,
+   "late5": 0.0486,
+   "early": 0.0472,
+   "spread_s": 259.0,
+   "kmh": 23.5285,
+   "vs_plan": 1.023,
+   "gain_s": 18.0,
+   "mode": "bus"
+  },
+  {
+   "line": "Z1",
+   "n": 140758,
+   "n_days": 88,
+   "ontime": 0.7506,
+   "median_delay_s": 56.0,
+   "late5": 0.0869,
+   "early": 0.0544,
+   "spread_s": 318.0,
+   "kmh": 14.5253,
+   "vs_plan": 1.095,
+   "gain_s": 101.0,
+   "mode": "tram"
+  },
+  {
+   "line": "Z13",
+   "n": 165850,
+   "n_days": 88,
+   "ontime": 0.6501,
+   "median_delay_s": 97.0,
+   "late5": 0.1598,
+   "early": 0.0432,
+   "spread_s": 434.0,
+   "kmh": 13.1909,
+   "vs_plan": 1.0585,
+   "gain_s": 64.0,
+   "mode": "bus"
+  },
+  {
+   "line": "Z3",
+   "n": 40576,
+   "n_days": 88,
+   "ontime": 0.9031,
+   "median_delay_s": 27.0,
+   "late5": 0.0136,
+   "early": 0.0371,
+   "spread_s": 173.0,
+   "kmh": 25.202,
+   "vs_plan": 0.9275,
+   "gain_s": null,
+   "mode": "bus"
+  },
+  {
+   "line": "Z6",
+   "n": 98389,
+   "n_days": 88,
+   "ontime": 0.7191,
+   "median_delay_s": 63.0,
+   "late5": 0.1056,
+   "early": 0.0618,
+   "spread_s": 355.0,
+   "kmh": 16.0818,
+   "vs_plan": 1.0297,
+   "gain_s": 15.0,
+   "mode": "bus"
+  }
+ ]
+}
