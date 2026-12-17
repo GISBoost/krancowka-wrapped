@@ -87,7 +87,7 @@ a{color:inherit}
 .tap{position:absolute;z-index:3;top:60px;bottom:80px}
 .tap-l{left:0;width:30%} .tap-r{right:0;width:70%}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:max(44px,calc(env(safe-area-inset-top) + 34px)) clamp(20px,7cqw,40px) max(18px,env(safe-area-inset-bottom));visibility:hidden}
-.slide.on{visibility:visible}.slide.leaving{pointer-events:none}.slide.entering{z-index:1} /* z-index only while entering: the settled slide's calendar and buttons must stay above the tap zones */
+.slide.on{visibility:visible}.slide.leaving{pointer-events:none;z-index:0}.slide.entering{z-index:1} /* leaving z0 keeps its raised calendar/buttons inside it, under the entering slide; the settled slide's calendar and buttons must stay above the tap zones */
 .slide .anim{opacity:0;transform:translateY(4cqh)}
 .slide.on .anim{opacity:1;transform:none;transition:opacity .7s var(--out),transform .95s var(--out);transition-delay:.45s}
 .slide.on .anim.d1{transition-delay:.6s}.slide.on .anim.d2{transition-delay:.78s}.slide.on .anim.d3{transition-delay:.96s}.slide.on .anim.d4{transition-delay:1.15s}
@@ -191,9 +191,8 @@ a{color:inherit}
 .slide.on .stamp{opacity:1;transform:rotate(-2deg);transition:opacity .4s .45s,transform 1s var(--pop) .45s}
 
 /* picker: circle burst from the tapped choice, staggered list */
-.burst{position:absolute;inset:0;z-index:30;pointer-events:none;animation:burst .85s var(--grow) both}
-.burst.out{opacity:0;transition:opacity .45s ease}
-@keyframes burst{from{clip-path:circle(0 at var(--ox) var(--oy))}to{clip-path:circle(150% at var(--ox) var(--oy))}}
+.burst{position:absolute;inset:0;z-index:30;pointer-events:none;animation:burst .7s var(--out) both}
+@keyframes burst{from{clip-path:circle(0 at var(--ox) var(--oy));opacity:.9}55%{opacity:.55}to{clip-path:circle(150% at var(--ox) var(--oy));opacity:0}}
 .choices.enter>*{animation:rise .6s var(--out) both;animation-delay:calc(var(--i,0)*30ms + .12s)}
 #pick-title.enter,#pick-step.enter{animation:rise .7s var(--out) both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}

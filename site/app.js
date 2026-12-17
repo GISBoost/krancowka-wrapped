@@ -15,18 +15,16 @@ const sel = { l: null, legs: [], k: 0 };
 const show = (id) => ["home", "pick", "stories"].forEach((s) => ($(s).hidden = s !== id));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// a circle in `color` grows from the tapped point over the screen, `fn` swaps the content, the circle fades
-let busy = false;
+// the next step renders at once; a circle in `color` ripples out from the tapped point over it and fades
 function burst(ev, color, fn) {
-  if (reduced || !ev?.clientX || busy) return busy ? undefined : fn();
-  busy = true;
-  const ph = $("phone"), r = ph.getBoundingClientRect(), o = document.createElement("div");
-  o.className = "burst"; o.style.background = color;
-  o.style.setProperty("--ox", `${ev.clientX - r.left}px`); o.style.setProperty("--oy", `${ev.clientY - r.top}px`);
-  ph.append(o);
-  o.addEventListener("animationend", async () => {
-    try { await fn(); } finally { busy = false; o.classList.add("out"); setTimeout(() => o.remove(), 500); }
-  }, { once: true });
+  if (!reduced && ev?.clientX) {
+    const ph = $("phone"), r = ph.getBoundingClientRect(), o = document.createElement("div");
+    o.className = "burst"; o.style.background = color;
+    o.style.setProperty("--ox", `${ev.clientX - r.left}px`); o.style.setProperty("--oy", `${ev.clientY - r.top}px`);
+    o.addEventListener("animationend", () => o.remove(), { once: true });
+    ph.append(o);
+  }
+  return fn();
 }
 
 // staggered entrance of the picker list and title (not on filter typing)
