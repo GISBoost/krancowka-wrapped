@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krańcówka Wrapped 2026 · Łódź</title>
+<meta name="description" content="Twój rok w komunikacji miejskiej w Łodzi: wybierz linię, przystanek i godzinę i zobacz, jak naprawdę jeździł Twój kurs. Dane z nagrań GTFS-RT.">
+<meta property="og:title" content="Krańcówka Wrapped 2026 · Łódź">
+<meta property="og:description" content="Jaki rok miał Twój tramwaj albo autobus? Sprawdź w prawdziwych danych.">
+<meta name="robots" content="noindex"><!-- test phase: unlisted; remove on launch -->
+<meta property="og:url" content="https://gisboost.github.io/krancowka-wrapped/">
+<meta property="og:image" content="https://gisboost.github.io/krancowka-wrapped/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121827">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23D2382F'/%3E%3Cpath d='M4 9h14a7 7 0 0 1 0 14H4' fill='none' stroke='%23EFE8D8' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/hanken-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main class="phone" id="phone">
+
+  <!-- home -->
+  <section class="screen t-red" id="home">
+    <div class="kicker">Łódź · 2026</div>
+    <svg class="loop" viewBox="0 0 400 240" aria-hidden="true">
+      <path d="M-10 30H280a90 90 0 0 1 0 180H-10" stroke="#EFE8D8"/>
+      <path d="M-10 62H280a58 58 0 0 1 0 116H-10" stroke="#EAB141"/>
+      <path d="M-10 94H280a26 26 0 0 1 0 52H-10" stroke="#1E1D26"/>
+    </svg>
+    <h1 class="brand">Krańcówka<br>Wrapped<br><span>2026</span></h1>
+    <p class="sub">Twój rok w komunikacji miejskiej. Wybierz linię, przystanek i godzinę, a zobaczysz, jak naprawdę jeździł Twój kurs.</p>
+    <div class="cta">
+      <button class="btn btn-light" id="go" disabled>Wczytuję dane…</button>
+      <button class="btn btn-ghost" id="last" hidden></button>
+    </div>
+    <p class="fine" id="home-range"></p>
+    <footer class="sfoot"><a href="metodyka.html">Jak to liczymy</a><span>Projekt nieoficjalny · GISBoost</span></footer>
+  </section>
+
+  <!-- picker: line -> direction -> stop -> time -->
+  <section class="screen t-paper" id="pick" hidden>
+    <header class="pickhead">
+      <button class="back" id="back" aria-label="Wstecz">←</button>
+      <div><div class="kicker" id="pick-step"></div><h2 id="pick-title"></h2></div>
+    </header>
+    <input class="filter" id="filter" type="search" autocomplete="off" hidden>
+    <div class="choices" id="choices"></div>
+    <p class="fine pick-note" id="pick-note"></p>
+  </section>
+
+  <!-- stories -->
+  <section class="screen" id="stories" hidden>
+    <div class="bars" id="bars"></div>
+    <button class="close" id="close" aria-label="Zamknij i wybierz inny kurs">✕</button>
+    <div class="deck" id="deck" aria-live="polite"></div>
+    <div class="tap tap-l" id="tap-l" aria-hidden="true"></div>
+    <div class="tap tap-r" id="tap-r" aria-hidden="true"></div>
+  </section>
+
+  <!-- share fallback for in-app browsers -->
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-in">
+      <img id="sheet-img" alt="Karta Krańcówka Wrapped z Twoim wynikiem">
+      <p><b>Przytrzymaj obrazek, żeby go zapisać.</b><br>Jeśli to nie działa, otwórz stronę w zwykłej przeglądarce (menu ⋯ → „Otwórz w przeglądarce”).</p>
+      <button class="btn btn-dark" id="sheet-close">Zamknij</button>
+    </div>
+  </div>
+</main>
+<noscript>Ta strona potrzebuje JavaScriptu.</noscript>
+</body>
+</html>

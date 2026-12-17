@@ -1,0 +1,17 @@
+tidy/
+out/
+*.duckdb
+*.duckdb.wal
+.venv/
+manifest.json
+shots/
+__pycache__/
+site/data
+.claude/
+build.log
+inv.duckdb
+# local-only: launch drafts, agent prompt, mockups, result CSV
+PROMPT.md
+SOCIAL.md
+design/
+docs/suspect_slots.csv

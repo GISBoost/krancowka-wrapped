@@ -1,0 +1,51 @@
+{
+ "until": "2026-12-15",
+ "city": {
+  "first": "2026-07-14",
+  "last": "2026-12-15",
+  "n_days": 124,
+  "n_obs": 20150731,
+  "ontime": 0.6678,
+  "speed_kmh": 17.66,
+  "worst_day": [
+   "2026-10-30",
+   0.5247,
+   178623
+  ],
+  "best_day": [
+   "2026-09-06",
+   0.8163,
+   118124
+  ]
+ },
+ "example": {
+  "line": "12",
+  "dir": 1,
+  "stop_id": "744",
+  "time": "07:55",
+  "n": 84,
+  "ontime": 0.3929,
+  "early": 0.0238,
+  "median_s": 202.5,
+  "p90_s": 513,
+  "p10_s": 31,
+  "worst_s": 961,
+  "waited_min": 341.9,
+  "persona": "stoik",
+  "suspect": false
+ },
+ "counts": {
+  "files": 14247,
+  "slots": 905968,
+  "shown": 307772,
+  "suspect": 1285
+ },
+ "personas": {
+  "stoik": 77206,
+  "realista": 105863,
+  "hazardzista": 17153,
+  "sprinter": 32683,
+  "wybraniec": 74867
+ },
+ "data_gz_mb": 53.4
+}

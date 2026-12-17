@@ -1,0 +1,48 @@
+# Build the data from easy-GTFS-RT tidy tables and deploy site/ to GitHub Pages. Data is never committed.
+name: build-and-deploy
+on:
+  workflow_dispatch:
+    inputs:
+      until: {description: "last service date (YYYY-MM-DD)", required: true, default: "2026-12-15"}
+  repository_dispatch:
+    types: [rebuild]   # client_payload: {"until": "YYYY-MM-DD"}
+permissions: {contents: read, pages: write, id-token: write}
+concurrency: {group: pages, cancel-in-progress: false}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      UNTIL: ${{ github.event.inputs.until || github.event.client_payload.until }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: test -n "$UNTIL" && pip install duckdb==2.0.1
+      - uses: actions/cache@v4
+        with: {path: tidy, key: "tidy-${{ env.UNTIL }}", restore-keys: "tidy-"}
+      - run: curl -sSfo manifest.json https://gisboost.github.io/gtfs-dashboard/manifest.json
+      - run: python reference/build_data.py fetch --manifest manifest.json --tidy tidy --until "$UNTIL"
+      - run: python reference/build_data.py build --manifest manifest.json --tidy tidy --out out --until "$UNTIL"
+      - name: verify suspect slots (shown only if the delay builds up en route)
+        run: python tools/investigate_suspect.py --tidy tidy --out out --db inv.duckdb --emit out/verified.json
+      - run: python tools/ui_index.py --manifest manifest.json --out out
+      - name: golden test (only for the frozen reference window)
+        if: env.UNTIL == '2026-12-15'
+        run: node site/test_stats.mjs out --all
+      - run: |
+          mkdir -p site/data
+          cp out/meta.json out/city.json out/ui.json out/verified.json site/data/
+          cp -r out/s site/data/
+          rm site/test_stats.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

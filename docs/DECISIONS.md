@@ -1,0 +1,32 @@
+# Decyzje
+
+## 2026-12-17: nazwa „Krańcówka Wrapped”
+- Decyzja Michała. SPEC (sekcja 2) proponował „Pętla” i odradzał „Wrapped” (znak towarowy Spotify WRAPPED, USA nr 7763897) oraz „MPK” (nazwa przewoźnika).
+- Alternatywy: „Krańcówka 2026”, „Pętla 2026”, „MPK Łódź Wrapped”.
+- Ryzyko znaku towarowego przyjęte świadomie. Bez „MPK” w nazwie, bez logo MPK i wyglądu Spotify. Adres strony do ustalenia przy M5.
+
+## 2026-12-17: zakres sesji M0–M4 lokalnie
+- Bez commitów, bez publikacji. Sloty podejrzane ukryte regułą SPEC (p10 > 600 s). Linia 86 tylko opisana w `RAPORT_M0.md`; decyzja M1 należy do Michała.
+- Środowisko: `.venv` w repo (duckdb, playwright), nic globalnie.
+
+## 2026-12-17: drobne wybory implementacyjne (do zmiany jednym zdaniem)
+- Nie łączę godzin różniących się o ≤ 2 min (SPEC sekcja 5, opcjonalne). Skrypt wzorcowy też tego nie robi.
+- Lista godzin: „Aktualny rozkład” (≥ 4 obserwacje w ostatnich 7 dniach) i osobno „Wcześniejsze godziny”.
+- Kalendarz i karta kończą się na ostatniej obserwacji slotu (godzina wycofana z rozkładu nie ma potem „braku danych”).
+- Dzień roboczy odrzucony z całego okna (niepełne nagranie) pokazuję jako „brak danych”, nie ukrywam.
+- Typ pojazdu (tramwaj/autobus) nie jest w danych, więc slajdy mówią „linia”, nie „tramwaj”.
+
+## 2026-12-17: wybór kursu v2 (po uwagach Michała)
+- Linie podzielone na tramwaje i autobusy (`route_type` ze statycznego GTFS: najnowszy + sprzed 5.10; 80A/80B bez typu → autobus).
+- Przystanki łączone po nazwie (jedna pozycja zamiast kilku słupków); każda godzina z słupka z największą liczbą dni. Lista tylko z przystankami, które mają godziny do wyboru; kolejność z głównego wariantu trasy z ostatnich 14 dni; stare przystanki na końcu.
+- Zjazdy do zajezdni (headsign „DO ZAJEZDNI”/„ZJAZD”) mają ten sam `direction_id` co trasa, ale jadą w drugą stronę: ich przystanki wypadają z listy (heurystyka po nazwie).
+- „W obie strony”: dwa kursy liczone jako przejazdy (pula obserwacji z obu kursów; dzień z dwoma przejazdami waży podwójnie). Kalendarz: gorszy kurs dnia, po tapnięciu oba. Alternatywa odrzucona: dzień „o czasie” tylko gdy oba kursy o czasie (zaniża wynik i gubi dni z jednym pomiarem).
+
+## 2026-12-17: sloty podejrzane pokazywane po sprawdzeniu (prośba Michała: „sprawdź, możliwe że dużo się spóźnia”)
+- Pokazuję slot podejrzany (p10 > 10 min), gdy opóźnienie narasta po drodze: mediana na starcie ≤ 10 min i czas jazdy ≥ 1,15 × rozkład. Ukrywam 151 ze spóźnionym startem. Uzasadnienie i liczby: `RAPORT_M0.md` sekcja 5. Odchodzi od SPEC sekcja 5 („nie pokazuj”).
+- Alternatywy: ukryć wszystkie (SPEC) albo pokazać wszystkie. Cofnięcie: usunąć `out/verified.json` i krok w workflow.
+
+## 2026-12-17: publikacja testowa
+- Osobne repo `GISBoost/krancowka-wrapped`, strona `gisboost.github.io/krancowka-wrapped/` (nowa ścieżka, nie rusza istniejących). Dane budowane w Actions, nie w gicie.
+- Niewylistowana: brak linków z moich stron, `noindex` na obu stronach. Lokalnie zostają: `PROMPT.md`, `SOCIAL.md`, `design/`, `docs/suspect_slots.csv`.
+- Alternatywy: wewnątrz `transit-index` (inny build, Astro) albo artefakt Claude (za mały limit na 80 MB danych).

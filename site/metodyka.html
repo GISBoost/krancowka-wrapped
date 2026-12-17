@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jak to liczymy · Krańcówka Wrapped 2026</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body{background:var(--paper);display:block}
+  .doc{max-width:680px;margin:0 auto;padding:32px 20px 60px}
+  .doc h1{font-weight:800;font-size:40px;line-height:1;letter-spacing:-.03em;margin:.3em 0 .6em}
+  .doc h2{font-weight:800;font-size:22px;margin:1.6em 0 .4em}
+  .doc li{margin:.3em 0}
+  .doc .kicker{color:var(--red)}
+  .doc a.btn{display:inline-block;text-decoration:none;margin-top:8px}
+</style>
+</head>
+<body>
+<article class="doc">
+  <div class="kicker">Krańcówka Wrapped 2026 · Łódź</div>
+  <h1>Jak to liczymy</h1>
+  <p>Każda liczba pochodzi z nagrań pozycji pojazdów (GTFS-RT) Urzędu Miasta Łodzi, dopasowanych do rozkładu jazdy przez otwarte narzędzie <a href="https://github.com/GISBoost/easy-GTFS-RT">easy-GTFS-RT</a>. Każdy slajd podaje liczbę dni i zakres dat, z których powstał.</p>
+
+  <h2 id="jak">Jak korzystać</h2>
+  <ol>
+    <li>Wybierz linię, którą jeździsz najczęściej (tramwaje i autobusy osobno).</li>
+    <li>Wybierz kierunek. Jeśli jeździsz tam i z powrotem, wybierz „W obie strony”: wskażesz dwa kursy, a policzymy je razem.</li>
+    <li>Wybierz przystanek, na którym wsiadasz, i godzinę odjazdu z rozkładu.</li>
+    <li>Oglądaj slajdy: tapnij z prawej, żeby iść dalej, z lewej, żeby wrócić, przytrzymaj, żeby zatrzymać. Na końcu udostępnij kartę.</li>
+  </ol>
+  <p><b>W obie strony</b> liczymy jako przejazdy: każdy zarejestrowany przejazd liczy się raz, więc dzień z dwoma przejazdami waży podwójnie. Kalendarz pokazuje gorszy z dwóch kursów danego dnia, a po tapnięciu oba.</p>
+
+  <h2 id="brak">Dlaczego nie widzę swojej godziny albo przystanku?</h2>
+  <ul>
+    <li><b>Za mało danych.</b> Pokazujemy godzinę dopiero od 20 dni roboczych z pomiarem. Nowa sieć działa od 5 października, a nagrania mają przerwy, więc część godzin jeszcze tego progu nie ma.</li>
+    <li><b>Zmienił się rozkład.</b> Godziny sprzed zmian są w osobnej sekcji „Wcześniejsze godziny”. Jeśli odjazd przesunął się o minutę, to dla danych jest to inny kurs.</li>
+    <li><b>Wynik jest podejrzany i nie dał się sprawdzić.</b> Gdy w 90% dni kurs miał ponad 10 min spóźnienia, sprawdzamy, skąd się to bierze. Jeśli opóźnienie narasta w trakcie jazdy, a pojazdy jadą wolniej, niż zakłada rozkład, pokazujemy kurs z dopiskiem. Jeśli kurs jest spóźniony już na pierwszych przystankach, ukrywamy go: bez numeru pojazdu nie odróżnimy spóźnionego poprzedniego kursu od błędu dopasowania. Ukrytych jest 151 z 1285 takich godzin (12%).</li>
+    <li><b>Tylko dni robocze.</b> Kursy jeżdżące wyłącznie w weekendy i święta nie trafiają na listę.</li>
+    <li><b>Godziny 6:00–22:00.</b> Poza nimi nagrań nie ma.</li>
+    <li><b>Pierwszy przystanek kursu.</b> Na przystanku początkowym opóźnienie nic nie mówi, więc go pomijamy. Wybierz następny.</li>
+    <li><b>Zjazdy do zajezdni</b> pomijamy na liście przystanków.</li>
+  </ul>
+
+  <h2>Definicje</h2>
+  <ul>
+    <li><b>Opóźnienie</b>: różnica między przyjazdem a rozkładem na wybranym przystanku. Gdy jednego dnia jest kilka pomiarów dla tej samej godziny, bierzemy medianę.</li>
+    <li><b>O czasie</b>: od 1 min przed do 3 min po rozkładzie, włącznie.</li>
+    <li><b>Twój kurs</b>: linia, kierunek, przystanek i godzina z rozkładu. Liczymy tylko <b>dni robocze</b>; święta liczymy jak niedziele.</li>
+    <li><b>Mediana</b>: środkowa wartość (przy parzystej liczbie dni: średnia dwóch środkowych). <b>Co dziesiąty dzień</b> (p90): wartość, której nie przekracza 90% dni.</li>
+    <li><b>Czekanie ponad rozkład</b>: suma opóźnień z dni, gdy kurs był po czasie. Przyjazdy przed czasem liczymy jako 0.</li>
+    <li><b>Ranking linii</b>: udział przyjazdów o czasie na wszystkich przystankach i we wszystkie dni, tylko linie z co najmniej 50 000 pomiarów.</li>
+  </ul>
+
+  <h2>Typy pasażera</h2>
+  <p>Reguły sprawdzane po kolei; pierwsza spełniona wygrywa:</p>
+  <ol>
+    <li><b>Sprinter</b>: co najmniej 15% dni ponad minutę przed czasem.</li>
+    <li><b>Wybraniec</b>: co najmniej 85% dni o czasie.</li>
+    <li><b>Stoik</b>: mniej niż 50% dni o czasie.</li>
+    <li><b>Hazardzista</b>: co dziesiąty dzień co najmniej 5 min gorzej niż typowo (p90 − mediana ≥ 5 min).</li>
+    <li><b>Realista</b>: wszystkie pozostałe.</li>
+  </ol>
+
+  <h2>Co odrzucamy</h2>
+  <ul>
+    <li>Pierwszy przystanek kursu (tam opóźnienie nic nie mówi), opóźnienia ≥ 60 min w jedną lub drugą stronę i puste pomiary.</li>
+    <li>Dni z niepełnym nagraniem (mniej niż 100 000 pomiarów w całym mieście).</li>
+    <li>Godziny z mniej niż 20 dniami roboczymi z danymi.</li>
+    <li>Godziny, w których 90% dni kurs był spóźniony o ponad 10 min, a opóźnienie było już na starcie kursu (151 godzin). Te, w których opóźnienie narasta po drodze (1134), pokazujemy: to prawdziwa, wolniejsza od rozkładu jazda, głównie autobusów w popołudniowym szczycie.</li>
+  </ul>
+
+  <h2>Ograniczenia</h2>
+  <ul>
+    <li><b>Brak danych to nie odwołany kurs.</b> Nagranie mogło się przerwać albo pojazd nie wysłał pozycji.</li>
+    <li>Nagrania obejmują godziny 6:00–22:00. Kursów nocnych i porannych przed 6:00 tu nie ma.</li>
+    <li>Od 5 października 2026 obowiązuje nowa sieć, więc wiele godzin ma dane dopiero od października. Godziny ze starego rozkładu są na liście osobno.</li>
+    <li>Dopasowanie pojazdu do kursu jest automatyczne i może się mylić, szczególnie w szczycie popołudniowym.</li>
+    <li>Nie wiemy, dlaczego kurs się spóźniał. Te dane tego nie mówią.</li>
+  </ul>
+
+  <h2>Prywatność</h2>
+  <p>Wszystko liczy Twoja przeglądarka. Nic o Tobie nie wychodzi z tej strony, nie ma analityki ani kont. Ostatni wybór zapamiętujemy tylko w Twojej przeglądarce.</p>
+
+  <h2>Źródło i atrybucja</h2>
+  <p>Źródło danych: Urząd Miasta Łodzi, <a href="https://otwarte.miasto.lodz.pl">otwarte.miasto.lodz.pl</a>. Przetworzone przez GISBoost. Projekt nieoficjalny, niezwiązany z MPK ani ZDiT.</p>
+  <p>Krój pisma: Hanken Grotesk (SIL Open Font License, <a href="fonts/OFL.txt">licencja</a>).</p>
+  <a class="btn btn-dark" href="./">← Sprawdź swój kurs</a>
+</article>
+</body>
+</html>
