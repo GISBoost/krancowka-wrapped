@@ -33,7 +33,7 @@ function slides(c) {
   const kmh = (v) => `${nf1.format(v)} km/h`;
   const out = [];
 
-  out.push({ theme: "t-red", html: `
+  out.push({ theme: "t-red", cls: "cover", html: `
     <div class="kicker anim">Krańcówka Wrapped · Miasto</div>${loopSvg("cover-loop anim d1")}
     <h1 class="cover-brand anim d2">Łódź <span>2026</span></h1>
     <p class="lead anim d3">Rok całej komunikacji miejskiej: tramwaje i autobusy, ${nf0.format(c.n_ranked_lines)} ${plural(c.n_ranked_lines, "linia", "linie", "linii")} w rankingach.</p>
@@ -107,11 +107,11 @@ function slides(c) {
     <div class="vs anim d3 vs-paper"><div><b>${pct(w.ontime)}</b><span>${longDate(w.date)}, ${nf0.format(w.n)} przyjazdów</span></div><div><b>${pct(b.ontime)}</b><span>${longDate(b.date)}, ${nf0.format(b.n)} przyjazdów</span></div></div>
     <p class="fine" style="margin-top:auto">Udział przyjazdów o czasie w całym mieście. Wszystkie dni (${c.n_days}), ${range}.</p>${foot}` });
 
-  out.push({ theme: "t-red", hold: Infinity, html: `
+  out.push({ theme: "t-red", cls: "slide-card", hold: Infinity, html: `
     <div class="kicker">Karta miasta</div>
     <div class="card-prev" id="card-prev"></div>
     <div class="actions"><button class="btn btn-light" id="share">Udostępnij kartę</button><a class="btn btn-ghost" href="rankingi.html">Wszystkie rankingi</a><a class="btn btn-ghost" href="../">Sprawdź swój kurs</a></div>
-    <p class="fine" style="font-size:14px">Źródło danych: Urząd Miasta Łodzi, otwarte.miasto.lodz.pl. Przetworzone przez GISBoost. Projekt nieoficjalny, niezwiązany z MPK ani ZDiT. <a href="../metodyka.html#miasto">Jak to liczymy</a></p>` });
+    <p class="fine links" style="font-size:14px">Źródło danych: Urząd Miasta Łodzi, otwarte.miasto.lodz.pl. Przetworzone przez GISBoost. Projekt nieoficjalny, niezwiązany z MPK ani ZDiT. <a href="../metodyka.html#miasto">Jak to liczymy</a></p>` });
   return out;
 }
 

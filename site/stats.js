@@ -84,10 +84,18 @@ export function weekdayMedians(obs, minN = 5) {
   return b.map((x) => ({ n: x.length, median_s: median([...x].sort((p, q) => p - q)) }));
 }
 
-// calendar class: 0 <=1 min, 1 1-3, 2 3-6, 3 6-10, 4 >10
+// calendar class: 5 more than 1 min early, 0 -1..1 min, 1 1-3, 2 3-6, 3 6-10, 4 >10
 export function delayClass(s) {
   const m = s / 60;
-  return m <= 1 ? 0 : m <= 3 ? 1 : m <= 6 ? 2 : m <= 10 ? 3 : 4;
+  return m < -1 ? 5 : m <= 1 ? 0 : m <= 3 ? 1 : m <= 6 ? 2 : m <= 10 ? 3 : 4;
+}
+
+// weekday slide: best/worst = typical delay closest to / furthest from the timetable (early counts too);
+// days within 30 s of each other are "similar" and not ranked
+export function bestWorst(medians, flat = 30) {
+  const a = medians.map(Math.abs), lo = Math.min(...a), hi = Math.max(...a);
+  if (hi - lo < flat) return null;
+  return { best: a.flatMap((x, k) => (x === lo ? [k] : [])), worst: a.flatMap((x, k) => (x === hi ? [k] : [])) };
 }
 
 // line rank, 1 = most punctual; city.lines is sorted ascending by ontime

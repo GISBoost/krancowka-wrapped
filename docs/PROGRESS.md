@@ -13,8 +13,11 @@ Stan: 2026-12-17.
 - Animacje slajdów (wipe, słowa nagłówka, pętla z pojazdem, pop liczby, puls najgorszego dnia, ranking, stempel typu).
 - **M5 (test):** repo `GISBoost/krancowka-wrapped`, workflow `.github/workflows/deploy.yml` (fetch → build → verified → ui_index → test → Pages). Strona niewylistowana, `noindex`.
 
+- **Audyt przed premierą** (`AUDYT.md`, 2026-12-17): B1–B7, W1–W10, D1–D16 poprawione. Sprawdzone w mobilnym Chromium z dotykiem: `tools/interact.py` (dotyk przez CDP, cofanie, brak sieci, systemowe „Wstecz”/„Naprzód”, złe linki, szukanie bez polskich znaków), `tools/layout.py` (6 rozmiarów telefonu, poziomo, desktop), `tools/shots.py`, `test_stats.mjs --all`.
+
 ## W toku / następny krok
-- Test na prawdziwym telefonie (Michał), także w przeglądarkach FB, Instagram i TikTok.
+- Test na prawdziwym Androidzie i iPhonie (Michał), także w przeglądarkach FB, Instagram i TikTok; na iPhonie przytrzymanie, szybkie dotknięcia, udostępnianie.
+- Decyzja Michała: B6 (kryterium najlepszego dnia) i wiarygodność linii 86.
 - Ręczne porównanie 10 slotów z surową tabelą (SPEC 5.3), gdy będą niepuste surowe zrzuty z Łodzi.
 - M6: zdjęcie `noindex`, wylistowanie, posty.
 

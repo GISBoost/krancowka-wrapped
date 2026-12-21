@@ -3,7 +3,7 @@ import { pct, mins, hours, PERSONAS } from "./stories.js";
 import { delayClass } from "./stats.js";
 
 const W = 1080, H = 1920, X = 90;
-const C = { paper: "#EFE8D8", ink: "#1E1D26", red: "#D2382F", mustard: "#EAB141", night: "#121827", cls: ["#2E5E6F", "#4A8BB0", "#EAB141", "#F28A1E", "#E4412F"] };
+const C = { paper: "#EFE8D8", ink: "#1E1D26", red: "#D2382F", mustard: "#EAB141", night: "#121827", cls: ["#2E5E6F", "#4A8BB0", "#EAB141", "#F28A1E", "#E4412F", "#8A6BB8"] };
 const F = (w, px) => `${w} ${px}px "Hanken Grotesk", Helvetica, Arial, sans-serif`;
 
 const siteUrl = () => /^(localhost|127\.)/.test(location.hostname)
