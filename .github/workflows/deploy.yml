@@ -28,13 +28,17 @@ jobs:
       - run: python reference/build_data.py build --manifest manifest.json --tidy tidy --out out --until "$UNTIL"
       - name: verify suspect slots (shown only if the delay builds up en route)
         run: python tools/investigate_suspect.py --tidy tidy --out out --db inv.duckdb --emit out/verified.json
+      - name: city edition (rankings from workdays, same rules and hidden departures as the passenger app)
+        run: python reference/build_city.py --manifest manifest.json --tidy tidy --verified out/verified.json --out out/city_stories.json --db city.duckdb --until "$UNTIL"
       - run: python tools/ui_index.py --manifest manifest.json --out out
       - name: golden test (only for the frozen reference window)
         if: env.UNTIL == '2026-12-15'
-        run: node site/test_stats.mjs out --all
+        run: |
+          node site/test_stats.mjs out --all
+          python -c "import json,sys; a,b=(json.load(open(p,encoding='utf-8')) for p in sys.argv[1:]); sys.exit(a!=b and 'city_stories.json differs from golden_miasto.json')" out/city_stories.json reference/golden_miasto.json
       - run: |
           mkdir -p site/data
-          cp out/meta.json out/city.json out/ui.json out/verified.json site/data/
+          cp out/meta.json out/city.json out/ui.json out/verified.json out/city_stories.json site/data/
           cp -r out/s site/data/
           rm site/test_stats.mjs
       - uses: actions/upload-pages-artifact@v3

@@ -6,17 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Jak to liczymy · Krańcówka Wrapped 2026</title>
 <link rel="stylesheet" href="style.css">
-<style>
-  body{background:var(--paper);display:block}
-  .doc{max-width:680px;margin:0 auto;padding:32px 20px 60px}
-  .doc h1{font-weight:800;font-size:40px;line-height:1;letter-spacing:-.03em;margin:.3em 0 .6em}
-  .doc h2{font-weight:800;font-size:22px;margin:1.6em 0 .4em}
-  .doc li{margin:.3em 0}
-  .doc .kicker{color:var(--red)}
-  .doc a.btn{display:inline-block;text-decoration:none;margin-top:8px}
-</style>
 </head>
-<body>
+<body class="doc-body">
 <article class="doc">
   <div class="kicker">Krańcówka Wrapped 2026 · Łódź</div>
   <h1>Jak to liczymy</h1>
@@ -51,7 +42,7 @@
     <li><b>Czekanie ponad rozkład</b>: suma opóźnień z dni, gdy kurs był po czasie. Przyjazdy przed czasem liczymy jako 0.</li>
     <li><b>Kalendarz</b>: kolor to opóźnienie danego dnia. Osobny kolor ma przyjazd ponad minutę przed czasem. Święta w dni powszednie są zaznaczone osobno.</li>
     <li><b>Dzień tygodnia</b>: mediana opóźnienia w każdy dzień. Najlepszy jest dzień z medianą najbliżej rozkładu, najgorszy najdalej od niego, także gdy przed czasem. Gdy wszystkie dni różnią się o mniej niż 30 s, piszemy, że są do siebie podobne.</li>
-    <li><b>Ranking linii</b>: udział przyjazdów o czasie na wszystkich przystankach i we wszystkie dni, tylko linie z co najmniej 50 000 pomiarów.</li>
+    <li><b>Ranking linii</b>: udział przyjazdów o czasie na wszystkich przystankach w dni robocze, tylko linie z co najmniej 50 000 pomiarów. To ta sama liczba, z którą porównujemy Twój kurs.</li>
   </ul>
 
   <h2>Typy pasażera</h2>
@@ -72,8 +63,24 @@
     <li>Godziny, w których 90% dni kurs był spóźniony o ponad 10 min, a opóźnienie było już na starcie kursu (151 godzin). Te, w których opóźnienie narasta po drodze (1134), pokazujemy: to prawdziwa, wolniejsza od rozkładu jazda, głównie autobusów w popołudniowym szczycie.</li>
   </ul>
 
+  <h2 id="miasto">Wyniki całego miasta</h2>
+  <p>Stories <a href="miasto/">„Miasto”</a> i <a href="miasto/rankingi.html">wszystkie rankingi</a> liczymy z tych samych nagrań i według tych samych reguł co Twój kurs. Rankingi linii, przystanków i odcinków biorą tylko <b>dni robocze</b>; skala miasta i najgorszy oraz najlepszy dzień biorą wszystkie dni. Każdy slajd podaje liczbę dni i zakres dat.</p>
+  <ul>
+    <li><b>Linie w rankingach</b>: co najmniej 20 000 przyjazdów, obecne w co najmniej 60% dni roboczych i kursujące w ostatnich 10 dniach roboczych okna.</li>
+    <li><b>Prędkość</b>: suma odległości przez sumę czasu między przystankami, z postojami, tylko odcinki z poprawnym pomiarem.</li>
+    <li><b>Mediana opóźnienia</b>, <b>o czasie</b>, <b>ponad 5 min spóźnienia</b>: jak przy Twoim kursie, na wszystkich przystankach poza pierwszym.</li>
+    <li><b>Pospieszne</b>: udział przyjazdów ponad minutę przed rozkładem, bez ostatniego przystanku kursu (przyjazd przed czasem na pętlę nikomu nie szkodzi).</li>
+    <li><b>Rozrzut</b> (loteria, jak w zegarku): opóźnienie, którego nie przekracza 90% przyjazdów, minus to, którego nie przekracza 10%.</li>
+    <li><b>Rozkład optymista</b>: czas jazdy między przystankami rzeczywisty przez rozkładowy.</li>
+    <li><b>Gubią po drodze / nadrabiają</b>: mediana po kursach z co najmniej 10 przystankami: opóźnienie na ostatnim minus na pierwszym obserwowanym przystanku.</li>
+    <li><b>Przystanki</b>: łączone po nazwie, od 3000 przyjazdów. Przystanek, którego wynik o ponad 10 punktów procentowych przewyższa oba sąsiednie przystanki na tych samych kursach, pomijamy jako możliwy błąd położenia słupka. Pomijamy też trzy przystanki na Legionów (Cmentarna, Żeligowskiego, Artyleryjska) obsługiwane przez 65A i 65B we wrześniu i październiku: pojazdy jechały wtedy inną trasą niż w rozkładzie, a pomiar zaliczał kilka przystanków naraz.</li>
+    <li><b>Odcinki</b>: mediana czasu przejazdu między dwoma przystankami, odjazdy 15:00–16:59 i 20:00–21:59, co najmniej 500 przejazdów w każdym paśmie. Pominęliśmy odcinek na Obywatelskiej, gdzie popołudniowy szczyt był tylko w październiku.</li>
+    <li><b>Linia 43</b> wypada wysoko w „loterii” i w „nadrabiają”, bo od października po południu część kursów rusza już spóźniona, a potem trzyma to opóźnienie albo trochę nadrabia.</li>
+    <li>Kursy, które przy Twoim kursie ukrywamy jako niewiarygodne, nie wchodzą do miar opóźnienia; do prędkości i odcinków tak.</li>
+  </ul>
   <h2>Ograniczenia</h2>
   <ul>
+    <li><b>Piotrkowska Centrum → Piłsudskiego-Sienkiewicza</b>: rozkład daje na ten odcinek 1 minutę, a tramwaje jadą typowo 3 minuty, o każdej porze dnia. Część tego czasu wracają na następnym odcinku. Na Piłsudskiego-Sienkiewicza opóźnienie jest więc zwykle o 1–2 min wyższe niż przystanek wcześniej i dalej. Nie wiemy, czy to rozkład, czy położenie punktu przystanku.</li>
     <li><b>Brak danych to nie odwołany kurs.</b> Nagranie mogło się przerwać albo pojazd nie wysłał pozycji.</li>
     <li>Nagrania obejmują godziny 6:00–22:00. Kursów nocnych i porannych przed 6:00 tu nie ma.</li>
     <li>Od 5 października 2026 obowiązuje nowa sieć, więc wiele godzin ma dane dopiero od października. Godziny ze starego rozkładu są na liście osobno.</li>
@@ -87,7 +94,7 @@
   <h2>Źródło i atrybucja</h2>
   <p>Źródło danych: Urząd Miasta Łodzi, <a href="https://otwarte.miasto.lodz.pl">otwarte.miasto.lodz.pl</a>. Przetworzone przez GISBoost. Projekt nieoficjalny, niezwiązany z MPK ani ZDiT.</p>
   <p>Krój pisma: Hanken Grotesk (SIL Open Font License, <a href="fonts/OFL.txt">licencja</a>).</p>
-  <a class="btn btn-dark" href="./">← Sprawdź swój kurs</a>
+  <a class="btn btn-dark" href="./">← Sprawdź swój kurs</a> <a class="btn btn-ghost" href="miasto/">Wyniki całego miasta</a>
 </article>
 </body>
 </html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krańcówka Wrapped 2026 · Miasto · Łódź</title>
+<meta name="description" content="Rok komunikacji miejskiej w Łodzi: najszybsze i najwolniejsze linie, punktualność o każdej godzinie, odcinki, na których ginie popołudnie. Dane z nagrań GTFS-RT.">
+<meta property="og:title" content="Krańcówka Wrapped 2026 · Łódź, całe miasto">
+<meta property="og:description" content="Która linia jest najszybsza, a która najbardziej spóźniona? Rok łódzkiej komunikacji w prawdziwych danych.">
+<meta name="robots" content="noindex"><!-- test phase: unlisted; remove on launch -->
+<meta property="og:url" content="https://gisboost.github.io/krancowka-wrapped/miasto/">
+<meta property="og:image" content="https://gisboost.github.io/krancowka-wrapped/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121827">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23D2382F'/%3E%3Cpath d='M4 9h14a7 7 0 0 1 0 14H4' fill='none' stroke='%23EFE8D8' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/hanken-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="miasto.js"></script>
+</head>
+<body>
+<main class="phone" id="phone">
+  <section class="screen" id="stories">
+    <div class="bars" id="bars"></div>
+    <button class="close" id="close" aria-label="Zamknij i przejdź do wszystkich rankingów">✕</button>
+    <div class="deck" id="deck" aria-live="polite"></div>
+    <div class="tap tap-l" id="tap-l" aria-hidden="true"></div>
+    <div class="tap tap-r" id="tap-r" aria-hidden="true"></div>
+  </section>
+
+  <!-- share fallback for in-app browsers -->
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-in">
+      <img id="sheet-img" alt="Karta Krańcówka Wrapped z wynikami Łodzi">
+      <p><b>Przytrzymaj obrazek, żeby go zapisać.</b><br>Jeśli to nie działa, otwórz stronę w zwykłej przeglądarce (menu ⋯ → „Otwórz w przeglądarce”).</p>
+      <button class="btn btn-dark" id="sheet-close">Zamknij</button>
+    </div>
+  </div>
+</main>
+<div class="rotate" aria-live="polite">Obróć telefon pionowo albo powiększ okno.</div>
+<noscript>Ta strona potrzebuje JavaScriptu.</noscript>
+</body>
+</html>

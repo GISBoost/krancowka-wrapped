@@ -43,3 +43,23 @@
 - Slajdy: treść na ok. 1/3 wysokości (wolne miejsce 1:2 nad i pod treścią; bez kalendarza i karty), większe nagłówki slajdów, pojazd na okładce rusza od razu, bez dopisku „pauza” w kalendarzu.
 - Teksty: czekanie = „czekania ponad rozkład, zsumowane z N dni roboczych”; ranking linii opisany wprost (wszystkie kursy i przystanki, cały dzień); podpis 16:00/21:00 nad kafelkami; na starcie informacja, że nie zbieramy danych o użytkowniku.
 - Analityka: wspólne konto GoatCounter GISBoost (`gisboostgithub`, jak reszta gisboost.github.io), bez liczenia wejść (`no_onload`), tylko zdarzenie `krancowka-wrapped/linia-X` przy wyborze linii. Teksty o prywatności na starcie i w metodyce to opisują.
+
+## 2026-12-17: Miasto, przystanki Legionów wykluczone ręcznie
+- Decyzja Michała. Legionów-Cmentarna, -Żeligowskiego, -Artyleryjska NŻ (65A/65B, wrzesień–październik) to artefakt objazdu (`RAPORT_MIASTO_M1.md`, bramka 5). Wypadają z rankingów przystanków i trafiają do `stops_to_check` (`MANUAL_EXCLUDE` w `reference/build_city.py`).
+- Alternatywa odrzucona: filtr `seg_status = 'ok'` na odcinku dojazdowym (zmienia definicję dla wszystkich przystanków).
+
+## 2026-12-17: Miasto, golden zaktualizowany
+- Decyzja Michała. `reference/golden_miasto.json` = wynik `build_city.py` z obecnym `out/verified.json` (151 ukrytych slotów, jak apka pasażera) i `MANUAL_EXCLUDE`. Różnice względem golden z paczki: linia 99 (104 przyjazdy), `stops.latest`, `stops_to_check`.
+- Alternatywa odrzucona: odtworzyć starą wersję `verified.json` (153).
+
+## 2026-12-17: Miasto, decyzje po M1 (Michał)
+- Piotrkowska Centrum → Piłsudskiego-Sienkiewicza (60 s w rozkładzie, 176 s mediana, płasko o każdej porze): bez zmian w danych, dopisek w `metodyka.html`.
+- Linia 43 zostaje w „loterii” i „nadrabia”, z dopiskiem „od października, popołudnia”.
+- Odcinek Obywatelska-Cieszkowskiego → Obywatelska-Jana Pawła II pominięty (`SECTION_EXCLUDE`). Na 5. miejsce wchodzi Radwańska-Wólczańska → Politechniki-Radwańska (55A/B/C, 77; szczyt 281 s we wrześniu, 373–432 s od października, wieczór 128–157 s). Golden zaktualizowany.
+- Stories mają 13 slajdów (sekcja 2 SPEC_MIASTO).
+
+## 2026-12-17: Miasto, frontend
+- Wspólny odtwarzacz `site/player.js` (gesty, paski, animacje, formaty liczb); `stories.js` i `miasto/miasto.js` dają tylko slajdy. `shareCard(canvas, {name, text})` zamiast obiektu kursu.
+- Stories miasta otwierają się od razu (bez ekranu startowego); ✕ prowadzi do rankingów.
+- Dopiski do linii (43) są w `NOTES` w `site/miasto/miasto.js`, pokazywane przy „loterii” i „gubią/nadrabiają”.
+- Style `.doc` przeniesione z `metodyka.html` do `style.css` (używa ich też strona rankingów).

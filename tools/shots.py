@@ -86,6 +86,14 @@ def main():
                 page.click(f'#choices button[data-v="{pm[0]}"]')
                 print(vp, line, names[k], pm[0], slides(page, out, line), "slides")
             page.goto(base + "metodyka.html"); page.screenshot(path=out / "metodyka.png", full_page=True)
+
+            # city edition: every slide, then the rankings page with line 43 opened
+            page.goto(base + "miasto/")
+            print(vp, "miasto:", slides(page, out, "miasto"), "slides")
+            page.goto(base + "miasto/rankingi.html"); page.wait_for_selector("#rk-list li")
+            page.screenshot(path=out / "rankingi.png", full_page=True)
+            page.select_option("#rk-metric", "spread_s"); page.check("#rk-rev")
+            page.locator("#rk-list summary").first.click(); page.screenshot(path=out / "rankingi_loteria.png")
             ctx.close()
 
         # Open Graph image 1200x630

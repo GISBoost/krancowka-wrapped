@@ -24,3 +24,12 @@ Stan: 2026-12-17.
 ## Otwarte pytania
 - Licencja feedu GTFS-RT: potwierdzić mailem z UMŁ (SPEC sekcja 9).
 - Teksty typów pasażera (SPEC: do decyzji).
+
+## Miasto (druga część, `SPEC_MIASTO.md`)
+- **M0:** `reference/build_city.py` działa (2 min), wynik = golden poza 151/153 ukrytymi slotami (linia 99, inna wersja `verified.json`).
+- **M1:** bramki 2–5 w `docs/RAPORT_MIASTO_M1.md`. Legionów (65A/B, wrzesień–październik) to artefakt objazdu, nie spóźnienie.
+- **M2:** `site/miasto/index.html` + `miasto.js`, 13 slajdów z `city_stories.json`. Odtwarzacz wydzielony do `site/player.js` (wspólny z apką pasażera).
+- **M3:** `site/miasto/rankingi.html` + `rankingi.js`: 94 linie, 8 rankingów, filtr tramwaj/autobus, wszystkie wyniki linii po dotknięciu, przystanki, odcinki, definicje.
+- **M4:** karta miasta (`drawCityCard` w `card.js`), linki stories ↔ rankingi ↔ apka pasażera, sekcja `#miasto` w `metodyka.html`, krok `build_city.py` + test golden w workflow (niesprawdzony na GitHub).
+- Poprawka sekcji 8: slajd 6 apki pasażera liczy ranking z dni roboczych (`ontime_workdays`).
+- Następny krok (M5): test na telefonie, publikacja po zgodzie.

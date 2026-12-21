@@ -19,6 +19,17 @@ function wrap(g, text, maxW) {
   return [...lines, cur];
 }
 
+// loop decoration and brand line (top safe zone, decorative only)
+function deco(g, label = "KRAŃCÓWKA WRAPPED · ŁÓDŹ 2026") {
+  g.lineWidth = 24; g.lineCap = "butt";
+  [[C.paper, 96], [C.mustard, 62], [C.red, 28]].forEach(([col, r]) => {
+    g.strokeStyle = col; g.beginPath(); g.moveTo(W + 10, 130 - r); g.lineTo(880, 130 - r);
+    g.arc(880, 130, r, -Math.PI / 2, Math.PI / 2, true); g.lineTo(W + 10, 130 + r); g.stroke();
+  });
+  g.fillStyle = C.mustard; g.font = F(700, 30); g.letterSpacing = "5px";
+  g.fillText(label, X, 150); g.letterSpacing = "0px";
+}
+
 export async function drawCard(info) {
   await Promise.all([F(800, 100), F(700, 40), F(400, 40)].map((f) => document.fonts.load(f, "ąęłńóśźż")));
   const { s, all: obs, line, legs, two } = info; // info = prep() from stories.js
@@ -27,14 +38,7 @@ export async function drawCard(info) {
   const g = c.getContext("2d");
   g.fillStyle = C.night; g.fillRect(0, 0, W, H);
 
-  // loop decoration (top safe zone, decorative only)
-  g.lineWidth = 24; g.lineCap = "butt";
-  [[C.paper, 96], [C.mustard, 62], [C.red, 28]].forEach(([col, r]) => {
-    g.strokeStyle = col; g.beginPath(); g.moveTo(W + 10, 130 - r); g.lineTo(880, 130 - r);
-    g.arc(880, 130, r, -Math.PI / 2, Math.PI / 2, true); g.lineTo(W + 10, 130 + r); g.stroke();
-  });
-  g.fillStyle = C.mustard; g.font = F(700, 30); g.letterSpacing = "5px";
-  g.fillText("KRAŃCÓWKA WRAPPED · ŁÓDŹ 2026", X, 150); g.letterSpacing = "0px";
+  deco(g);
 
   // who
   g.font = F(800, 76); const bw = Math.max(150, g.measureText(line).width + 60);
@@ -93,15 +97,57 @@ export async function drawCard(info) {
   return c;
 }
 
+// city edition card; c = city_stories.json
+export async function drawCityCard(c) {
+  await Promise.all([F(800, 100), F(700, 40), F(400, 40)].map((f) => document.fonts.load(f, "ąęłńóśźż")));
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H; cv.setAttribute("role", "img");
+  const g = cv.getContext("2d"), R = c.rankings, n1 = (x) => x.toLocaleString("pl-PL", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  g.fillStyle = C.night; g.fillRect(0, 0, W, H);
+  deco(g, "KRAŃCÓWKA WRAPPED · MIASTO");
+
+  g.fillStyle = C.paper; g.font = F(800, 120); g.letterSpacing = "-4px"; g.fillText("Łódź 2026", X, 380); g.letterSpacing = "0px";
+  g.font = F(700, 44); g.fillText(`${n1(c.total_all_days.n / 1e6)} mln przyjazdów, o czasie`, X, 480);
+  g.fillStyle = C.mustard; g.font = F(800, 330); g.letterSpacing = "-12px"; g.fillText(pct(c.total_all_days.ontime), X - 12, 770); g.letterSpacing = "0px";
+
+  // clock: worst and best hour on workdays
+  const hs = c.hours_workdays, lo = hs.reduce((a, b) => (b.ontime < a.ontime ? b : a)), hi = hs.reduce((a, b) => (b.ontime > a.ontime ? b : a));
+  const col = (x, big, small) => { g.font = F(800, 96); g.fillStyle = C.paper; g.fillText(big, x, 930); g.font = F(400, 36); g.globalAlpha = .85; g.fillText(small, x, 980); g.globalAlpha = 1; };
+  col(X, pct(lo.ontime), `o czasie o ${lo.hour}:00`);
+  col(560, pct(hi.ontime), `o czasie o ${hi.hour}:00`);
+
+  // four ranking rows
+  const rows = [["Najszybszy tramwaj", R.fastest_tram[0], `${n1(R.fastest_tram[0].value)} km/h`],
+    ["Najszybszy autobus", R.fastest_bus[0], `${n1(R.fastest_bus[0].value)} km/h`],
+    ["Najpunktualniejsza", R.most_on_time[0], pct(R.most_on_time[0].value)],
+    ["Najbardziej spóźniona", R.most_delayed[0], mins(R.most_delayed[0].value)]];
+  rows.forEach(([label, x, v], k) => {
+    const y = 1070 + k * 120;
+    g.fillStyle = x.mode === "tram" ? C.red : "#2E5E6F"; g.beginPath(); g.roundRect(X, y, 150, 96, 18); g.fill();
+    g.fillStyle = C.paper; g.font = F(800, 56); g.textAlign = "center"; g.fillText(x.line, X + 75, y + 68); g.textAlign = "left";
+    g.font = F(700, 40); g.fillText(label, X + 180, y + 60);
+    g.font = F(800, 48); g.fillStyle = C.mustard; g.textAlign = "right"; g.fillText(v, W - X, y + 64); g.textAlign = "left";
+  });
+
+  const range = `${c.first.slice(8, 10)}.${c.first.slice(5, 7)}–${c.last.slice(8, 10)}.${c.last.slice(5, 7)}.${c.last.slice(0, 4)}`;
+  g.fillStyle = C.paper; g.font = F(800, 36); g.fillText(siteUrl(), X, 1620);
+  g.globalAlpha = .8; g.font = F(400, 28);
+  g.fillText(`${c.n_days} dni z danymi, ${range}. Rankingi: ${c.n_workdays} dni roboczych.`, X, 1662);
+  g.fillText("„O czasie” = od 1 min przed do 3 min po rozkładzie.", X, 1700);
+  g.fillText("Dane: Otwarte Dane Łódź (GTFS-RT), przetworzone przez GISBoost.", X, 1738);
+  g.globalAlpha = 1;
+  cv.setAttribute("aria-label", `Karta miasta: Łódź 2026, o czasie ${pct(c.total_all_days.ontime)} przyjazdów`);
+  return cv;
+}
+
 const inApp = () => /FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Bytedance|Line\//i.test(navigator.userAgent);
 
-export async function shareCard(canvas, info) {
+// what = {name: file name, text: share text; the site address is appended}
+export async function shareCard(canvas, { name, text }) {
   const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
-  const name = `krancowka-wrapped-${info.line}-${info.legs.map((l) => l.time.replace(":", "")).join("-")}.png`;
   const file = new File([blob], name, { type: "image/png" });
   if (inApp()) return sheet(blob);
   if (navigator.canShare?.({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: "Krańcówka Wrapped 2026", text: `Mój kurs ${info.line} o ${info.legs.map((l) => l.time).join(" i ")}. Sprawdź swój: https://${siteUrl()}` }); return; }
+    try { await navigator.share({ files: [file], title: "Krańcówka Wrapped 2026", text: `${text} https://${siteUrl()}` }); return; }
     catch (e) { if (e.name === "AbortError") return; }
   }
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
