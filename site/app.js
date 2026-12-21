@@ -168,6 +168,8 @@ function choose(v) {
   if (!v) return;
   if (step === "line") {
     sel.l = v; sel.k = 0;
+    // the only analytics: which line was tapped on the first picker screen (GoatCounter event, no cookies)
+    window.goatcounter?.count?.({ path: `krancowka-wrapped/linia-${v}`, title: `Krańcówka: linia ${v}`, event: true });
     const ds = Object.keys(ui[v].dirs);
     if (ds.length === 1) { sel.legs = [{ d: ds[0] }]; go("stop"); } else go("dir");
   } else if (step === "dir") {

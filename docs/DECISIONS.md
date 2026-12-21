@@ -42,4 +42,4 @@
 - Wybór kursu i ekran startowy: zamiast koła i schodkowego wjazdu listy przejście w bok (nowy ekran odsłania się od prawej, przy cofaniu od lewej, jak cofanie w slajdach).
 - Slajdy: treść na ok. 1/3 wysokości (wolne miejsce 1:2 nad i pod treścią; bez kalendarza i karty), większe nagłówki slajdów, pojazd na okładce rusza od razu, bez dopisku „pauza” w kalendarzu.
 - Teksty: czekanie = „czekania ponad rozkład, zsumowane z N dni roboczych”; ranking linii opisany wprost (wszystkie kursy i przystanki, cały dzień); podpis 16:00/21:00 nad kafelkami; na starcie informacja, że nie zbieramy danych o użytkowniku.
-- Analityka wyborów linii: do decyzji (usługa), na razie brak; tekst o prywatności mówi prawdę dla stanu bez analityki.
+- Analityka: wspólne konto GoatCounter GISBoost (`gisboostgithub`, jak reszta gisboost.github.io), bez liczenia wejść (`no_onload`), tylko zdarzenie `krancowka-wrapped/linia-X` przy wyborze linii. Teksty o prywatności na starcie i w metodyce to opisują.

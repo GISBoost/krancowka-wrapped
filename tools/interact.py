@@ -34,6 +34,7 @@ swipe = lambda pg, x0, x1, y=420: touch(pg, [(x0 + (x1 - x0) * k / 8, y) for k i
 with sync_playwright() as p:
     b = p.chromium.launch(); ctx = b.new_context(**PHONE, accept_downloads=True)
     pg = ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+    ctx.route("**/gc.zgo.at/**", lambda r: r.abort())  # tests never reach the real counter
     pg.goto(base + GOLD); pg.wait_for_selector(".slide.on")
     assert idx(pg) == 0
     tap(pg, 300, 400); assert idx(pg) == 1, "tap right -> next"
@@ -76,8 +77,10 @@ with sync_playwright() as p:
     assert pg.is_visible("#pick") and "linią" in title(pg), "D15 space on 'Sprawdź inny kurs'"
 
     # B5 / W2: system Back walks the picker steps, Forward reopens the stories
-    pg.goto(base); pg.wait_for_selector("#go:not([disabled])"); pg.click("#go")
+    pg.goto(base); pg.wait_for_selector("#go:not([disabled])")
+    pg.evaluate("window.__gc = []; window.goatcounter = { count: (o) => __gc.push(o) }"); pg.click("#go")
     pg.click('#choices button[data-v="12"]'); pg.wait_for_function("document.getElementById('pick-title').textContent.startsWith('W którą')")
+    gc = pg.evaluate("__gc"); assert gc == [{"path": "krancowka-wrapped/linia-12", "title": "Krańcówka: linia 12", "event": True}], gc
     pg.click('#choices button[data-v="1"]'); pg.wait_for_function("document.getElementById('pick-title').textContent.startsWith('Gdzie')")
     # B7: search without Polish letters
     pg.fill("#filter", "pilsudskiego"); n1 = pg.locator("#choices button[data-v]").count()
