@@ -37,3 +37,9 @@
 - Tło slajdów `t-red` ciemniejsze (`#BA2F28` zamiast `#D2382F`) dla kontrastu: tekst 4,9:1, musztarda 3,1:1. Kolor marki w innych miejscach bez zmian.
 - Ucięte w GTFS (40 znaków) nazwy przystanków uzupełniane w `ui_index.py`, tylko gdy uzupełnienie ostatniego słowa jest jednoznaczne.
 - Historia przeglądarki: jeden wpis na krok wyboru i jeden na slajdy; ✕ wraca do wyboru godziny.
+
+## 2026-12-21: uwagi Michała po audycie
+- Wybór kursu i ekran startowy: zamiast koła i schodkowego wjazdu listy przejście w bok (nowy ekran odsłania się od prawej, przy cofaniu od lewej, jak cofanie w slajdach).
+- Slajdy: treść na ok. 1/3 wysokości (wolne miejsce 1:2 nad i pod treścią; bez kalendarza i karty), większe nagłówki slajdów, pojazd na okładce rusza od razu, bez dopisku „pauza” w kalendarzu.
+- Teksty: czekanie = „czekania ponad rozkład, zsumowane z N dni roboczych”; ranking linii opisany wprost (wszystkie kursy i przystanki, cały dzień); podpis 16:00/21:00 nad kafelkami; na starcie informacja, że nie zbieramy danych o użytkowniku.
+- Analityka wyborów linii: do decyzji (usługa), na razie brak; tekst o prywatności mówi prawdę dla stanu bez analityki.

@@ -41,6 +41,7 @@ a{color:inherit}
 .t-ink{background:var(--ink);color:var(--paper)}
 
 .kicker{font-weight:700;font-size:max(14px,2.6cqw);letter-spacing:.14em;text-transform:uppercase}
+.slide .kicker{font-weight:800;font-size:max(17px,4.6cqw);letter-spacing:.1em;line-height:1.2}
 .t-night .kicker{color:var(--mustard)} .t-paper .kicker{color:var(--red)}
 .fine{font-size:max(14px,2.9cqw);opacity:.78;margin:.4em 0 0;line-height:1.4}
 .sfoot{margin-top:auto;display:flex;justify-content:space-between;gap:12px;white-space:nowrap;font-weight:700;font-size:clamp(12px,3.6cqw,14px);opacity:.9;padding-top:10px}
@@ -96,7 +97,9 @@ a{color:inherit}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:max(44px,calc(env(safe-area-inset-top) + 34px)) clamp(20px,7cqw,40px) max(18px,env(safe-area-inset-bottom));visibility:hidden}
 .slide.on{visibility:visible}.slide.leaving{pointer-events:none;z-index:0}.slide.entering{z-index:1} /* leaving z0 keeps its raised calendar/buttons inside it, under the entering slide; the settled slide's calendar and buttons must stay above the tap zones */
 .slide{--d0:.45s}.slide.now{--d0:.05s}
-.slide:not(.cover)>.kicker+*{margin-top:auto}
+.slide:not(.cover):not(.slide-cal):not(.slide-card)>.kicker{flex-grow:1}
+.slide:not(.cover):not(.slide-cal):not(.slide-card)::after{content:"";flex-grow:2;order:1}
+.slide .sfoot{order:2}
 .slide .anim{opacity:0;transform:translateY(4cqh)}
 .slide.on .anim{opacity:1;transform:none;transition:opacity .7s var(--out),transform .95s var(--out);transition-delay:var(--d0)}
 .slide.on .anim.d1{transition-delay:calc(var(--d0) + .15s)}.slide.on .anim.d2{transition-delay:calc(var(--d0) + .33s)}.slide.on .anim.d3{transition-delay:calc(var(--d0) + .51s)}.slide.on .anim.d4{transition-delay:calc(var(--d0) + .7s)}
@@ -202,17 +205,16 @@ a{color:inherit}
 .slide .stamp{opacity:0;transform:scale(1.8) rotate(-8deg)}
 .slide.on .stamp{opacity:1;transform:rotate(-2deg);transition:opacity .4s .45s,transform 1s var(--pop) .45s}
 
-/* picker: circle burst from the tapped choice, staggered list */
-.burst{position:absolute;inset:0;z-index:30;pointer-events:none;animation:burst .5s var(--out) both}
-@keyframes burst{from{clip-path:circle(0 at var(--ox) var(--oy));opacity:.5}40%{opacity:.25}to{clip-path:circle(150% at var(--ox) var(--oy));opacity:0}}
-.choices.enter>*{animation:rise .6s var(--out) both;animation-delay:calc(var(--i,0)*30ms + .12s)}
-#pick-title.enter,#pick-step.enter{animation:rise .7s var(--out) both}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+/* picker and home: next screen revealed from the right over a still copy of the old one; back from the left */
+.ghost{pointer-events:none}
+.wipe-fwd{animation:wipe-fwd .6s var(--grow) both}
+.wipe-rev{animation:wipe-back .6s var(--grow) both}
+@keyframes wipe-fwd{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
 .choice{transition:transform .18s var(--out),box-shadow .2s}
 .choice:active{transform:scale(.96)}
 
 @media (prefers-reduced-motion:reduce){
-  .slide.entering,.cover-loop,.burst,.choices.enter>*,#pick-title.enter,#pick-step.enter{animation:none!important}
+  .slide.entering,.cover-loop,.wipe-fwd,.wipe-rev{animation:none!important}
   .h .w>span,.rank div,.vs div,.stamp,.slide .big.anim{opacity:1!important;transform:none!important}
   .cover-loop path{stroke-dashoffset:0!important}
 }
@@ -230,7 +232,7 @@ a{color:inherit}
   .legend{font-size:12px;gap:2px 8px;margin-top:4px}
   .cal-info{font-size:13px;margin-top:2px}
   .slide-cal .h{font-size:max(19px,min(7cqw,4.2cqh))}
-  .slide-cal .kicker{font-size:12px}
+  .slide-cal .kicker{font-size:14px}
   .slide-cal .cal-wrap{margin:.8cqh 0 0}
   .slide-cal .cal{gap:1px 3px}
   .slide-cal .fine{margin-top:.2em}

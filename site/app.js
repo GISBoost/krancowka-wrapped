@@ -15,23 +15,23 @@ const sel = { l: null, legs: [], k: 0 };
 const show = (id) => ["home", "pick", "stories"].forEach((s) => ($(s).hidden = s !== id));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// the next step renders at once; a circle in `color` ripples out from the tapped point over it and fades
-function burst(ev, color, fn) {
-  if (!reduced && ev?.clientX) {
-    const ph = $("phone"), r = ph.getBoundingClientRect(), o = document.createElement("div");
-    o.className = "burst"; o.style.background = color;
-    o.style.setProperty("--ox", `${ev.clientX - r.left}px`); o.style.setProperty("--oy", `${ev.clientY - r.top}px`);
-    o.addEventListener("animationend", () => o.remove(), { once: true });
-    ph.append(o);
-  }
-  return fn();
-}
-
-// staggered entrance of the picker list and title (not on filter typing)
-function enter() {
-  const ch = $("choices");
-  [...ch.children].forEach((c, i) => c.style.setProperty("--i", Math.min(i, 24)));
-  for (const el of [ch, $("pick-title"), $("pick-step")]) { el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); }
+// screen change: the new screen is revealed from the right edge over a still copy of the old one
+// (from the left when going back), the same wipe as going back in the stories
+function swap(fn, rev = false) {
+  const ph = $("phone"), screens = () => ["home", "pick"].map($).find((x) => !x.hidden);
+  ph.querySelectorAll(".ghost").forEach((g) => g.remove());
+  const cur = screens();
+  if (reduced || !cur) return fn();
+  const ghost = cur.cloneNode(true), list = cur.querySelector(".choices");
+  ghost.removeAttribute("id"); ghost.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+  ghost.classList.add("ghost"); ghost.inert = true;
+  cur.before(ghost);
+  if (list) ghost.querySelector(".choices").scrollTop = list.scrollTop;
+  fn();
+  const now = screens(); if (!now) return ghost.remove();
+  now.classList.remove("wipe-fwd", "wipe-rev"); void now.offsetWidth; now.classList.add(rev ? "wipe-rev" : "wipe-fwd");
+  const end = () => { ghost.remove(); now.classList.remove("wipe-fwd", "wipe-rev"); };
+  now.addEventListener("animationend", (e) => e.target === now && end(), { once: true }); setTimeout(end, 900);
 }
 
 async function getJSON(path) {
@@ -130,7 +130,6 @@ function render() {
       if (!times.length) ch.innerHTML = `<p class="fine">Na tym przystanku żadna godzina nie ma jeszcze 20 dni roboczych z danymi. Spróbuj sąsiedniego przystanku.</p>`;
       if (cur.length) ch.insertAdjacentHTML("beforeend", `<div class="sect">Aktualny rozkład, dni robocze</div>` + cur.map(btn).join(""));
       if (old.length) ch.insertAdjacentHTML("beforeend", `<div class="sect">Rzadziej w ostatnich danych</div>` + old.map(btn).join(""));
-      enter();
       note.innerHTML = `Tylko godziny z co najmniej 20 dniami roboczymi z danymi (${fmtRange(meta.days[0], meta.days.at(-1))}). <a href="metodyka.html#brak">Nie ma Twojej godziny?</a>`;
     }).catch((e) => { if (step === "time" && leg() === want) offline(e, render); });
   }
@@ -138,16 +137,18 @@ function render() {
 
 // history: one entry per picker step and one for the stories, so the system Back walks back through the steps.
 // state.n counts our own entries above the first one (0 = the next Back leaves the site).
+let lastN = 0; // n of the entry on screen: popstate to a lower n is Back
 function nav(st, url, how) {
   if (how === "none") return;
   const n = history.state?.n ?? 0;
   how === "push" ? history.pushState({ ...st, n: n + 1 }, "", url) : history.replaceState({ ...st, n }, "", url);
+  lastN = history.state.n;
 }
-function go(s, how = "push") {
-  step = s; $("filter").value = ""; show("pick"); render(); $("choices").scrollTop = 0; enter();
+function go(s, how = "push", rev = false) {
+  swap(() => { step = s; $("filter").value = ""; show("pick"); render(); $("choices").scrollTop = 0; }, rev);
   nav({ step: s, k: sel.k }, location.pathname, how);
 }
-const goHome = (how) => { show("home"); nav({}, location.pathname, how); };
+const goHome = (how) => { swap(() => show("home"), true); nav({}, location.pathname, how); };
 
 // no network: message and retry on the screen the user is on
 function offline(e, retry) {
@@ -161,8 +162,7 @@ function offline(e, retry) {
 $("choices").addEventListener("click", (ev) => {
   const b = ev.target.closest("button[data-v]"); if (!b) return;
   const v = b.dataset.v;
-  const col = step === "time" ? "var(--red)" : ui[sel.l && step !== "line" ? sel.l : v]?.type === "tram" ? "var(--red)" : "var(--petrol)";
-  burst(ev, col, () => choose(v));
+  choose(v);
 });
 function choose(v) {
   if (!v) return;
@@ -186,10 +186,10 @@ $("filter").addEventListener("input", render);
 $("back").addEventListener("click", () => {
   if ((history.state?.n ?? 0) > 0) return history.back(); // popstate renders the previous step
   // first entry (opened from a link): step back without leaving the site
-  if (step === "time") return go("stop", "replace");
-  if (step === "stop" && sel.k > 0) { sel.k--; return go("time", "replace"); }
-  if (step === "stop") return Object.keys(ui[sel.l].dirs).length > 1 ? go("dir", "replace") : go("line", "replace");
-  if (step === "dir") return go("line", "replace");
+  if (step === "time") return go("stop", "replace", true);
+  if (step === "stop" && sel.k > 0) { sel.k--; return go("time", "replace", true); }
+  if (step === "stop") return Object.keys(ui[sel.l].dirs).length > 1 ? go("dir", "replace", true) : go("line", "replace", true);
+  if (step === "dir") return go("line", "replace", true);
   goHome("replace");
 });
 
@@ -223,11 +223,12 @@ async function start(how) {
   openStories({ legs, meta, city }, { onClose, onAgain: () => { sel.k = 0; go("line"); } });
 }
 addEventListener("popstate", (e) => {
-  const st = e.state, p = new URLSearchParams(location.search);
+  const st = e.state, p = new URLSearchParams(location.search), rev = (st?.n ?? 0) < lastN;
+  lastN = st?.n ?? 0;
   if (p.has("l")) { if ($("stories").hidden) fromQuery(p, "none"); return; } // Forward into the stories
   closeStories();
   const g = sel.legs[st?.k ?? 0], ok = st?.step === "line" || (sel.l && (st?.step === "dir" || (st?.step === "stop" && g) || (st?.step === "time" && g?.ids)));
-  if (ok) { sel.k = st.k ?? 0; go(st.step, "none"); } else show("home");
+  if (ok) { sel.k = st.k ?? 0; go(st.step, "none", rev); } else swap(() => show("home"), rev);
 });
 
 // a shared link; anything it does not name exactly is said, not silently replaced by another screen
@@ -261,8 +262,8 @@ function fail(e) {
 async function init() {
   [ui, meta, city, verified] = await Promise.all(["ui.json", "meta.json", "city.json", "verified.json"].map(getJSON));
   $("go").disabled = false; $("go").textContent = "Sprawdź swój kurs →";
-  $("go").addEventListener("click", (e) => burst(e, "var(--paper)", () => go("line")));
-  history.replaceState({ n: history.state?.n ?? 0 }, "", location.href); // a reload keeps the old state; this page starts at home
+  $("go").addEventListener("click", () => go("line"));
+  history.replaceState({ n: history.state?.n ?? 0 }, "", location.href); lastN = history.state.n; // a reload keeps the old state; this page starts at home
   $("home-range").textContent = `Dane z nagrań GTFS-RT: ${city.n_days} dni, ${fmtRange(city.first, city.last)}.`;
   let last = null;
   try { last = JSON.parse(localStorage.getItem(LS)); } catch {}

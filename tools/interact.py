@@ -53,7 +53,7 @@ with sync_playwright() as p:
     swipe(pg, 60, 330); pg.wait_for_timeout(2500)
     day = pg.locator("#cal button[data-v]").first.bounding_box()
     tap(pg, day["x"] + day["width"] / 2, day["y"] + day["height"] / 2)
-    assert "min" in pg.inner_text("#cal-info") and "pauza" in pg.inner_text("#cal-info"), "W1 calendar tap says it is paused"
+    assert "min" in pg.inner_text("#cal-info"), "W1 calendar tap shows the day"
     pg.wait_for_timeout(11000); assert idx(pg) == 2, "reading the calendar holds the slide"
     # hold pauses, long press does not navigate
     swipe(pg, 330, 60); i0 = idx(pg)

@@ -46,7 +46,7 @@ const WD_IN = ["w poniedziałki", "we wtorki", "w środy", "w czwartki", "w pią
 
 const foot = `<footer class="sfoot"><span>KRAŃCÓWKA WRAPPED</span><span>Otwarte Dane Łódź</span></footer>`;
 const OUTER = "M-10 30H280a90 90 0 0 1 0 180H-10";
-const loopSvg = (cls) => `<svg class="${cls}" viewBox="0 0 400 240" aria-hidden="true"><path pathLength="1" d="${OUTER}" stroke="#EFE8D8"/><path pathLength="1" d="M-10 62H280a58 58 0 0 1 0 116H-10" stroke="#EAB141"/><path pathLength="1" d="M-10 94H280a26 26 0 0 1 0 52H-10" stroke="#1E1D26"/>${reduced ? "" : `<rect class="veh" x="-16" y="-9" width="32" height="18" rx="5" visibility="hidden"><set attributeName="visibility" to="visible" begin="2s"/><animateMotion dur="9s" begin="2s" repeatCount="indefinite" rotate="auto" path="${OUTER}"/></rect>`}</svg>`;
+const loopSvg = (cls) => `<svg class="${cls}" viewBox="0 0 400 240" aria-hidden="true"><path pathLength="1" d="${OUTER}" stroke="#EFE8D8"/><path pathLength="1" d="M-10 62H280a58 58 0 0 1 0 116H-10" stroke="#EAB141"/><path pathLength="1" d="M-10 94H280a26 26 0 0 1 0 52H-10" stroke="#1E1D26"/>${reduced ? "" : `<rect class="veh" x="-16" y="-9" width="32" height="18" rx="5"><animateMotion dur="9s" begin="0s" repeatCount="indefinite" rotate="auto" path="${OUTER}"/></rect>`}</svg>`;
 
 function calendar(P) {
   const { all: obs, meta } = P;
@@ -118,7 +118,7 @@ function slides(P) {
   if (s.waited_min >= 10) out.push({ theme: "t-mustard", html: `
     <div class="kicker anim">Czekanie</div>
     <div class="mid anim d1" data-count="${s.waited_min}" data-fmt="hours">${hours(s.waited_min)}</div>
-    <p class="lead anim d2">${two ? `ponad rozkład łącznie w ${nf0.format(s.n)} przejazdach tymi dwoma kursami.` : `ponad rozkład, gdyby każdy z tych ${nf0.format(s.n)} dni roboczych zaczynał się od tego kursu.`}</p>
+    <p class="lead anim d2">${two ? `czekania ponad rozkład, zsumowane z ${nf0.format(s.n)} przejazdów.` : `czekania ponad rozkład, zsumowane z ${nf0.format(s.n)} dni roboczych.`}</p>
     <div class="mid anim d3" style="margin-top:4cqh">${mins(s.median_s)}</div><p class="lead anim d3">typowe opóźnienie (mediana)</p>
     <p class="txt anim d4">Co dziesiąty ${two ? "przejazd" : "dzień"}: <b>${mins(s.p90_s)}</b> albo więcej.</p>
     <p class="fine anim d4">${src} Suma opóźnień; przyjazdy przed czasem liczone jako 0.</p>${foot}` });
@@ -145,13 +145,13 @@ function slides(P) {
     out.push({ theme: "t-paper", html: `
       <div class="kicker anim">Twoja linia</div>
       <h2 class="h anim d1">Linia ${esc(line)}: <span class="acc">${r.rank}. miejsce</span> na ${r.of}</h2>
-      <p class="lead anim d2" style="font-weight:400">pod względem punktualności w całej Łodzi.</p>
+      <p class="lead anim d2" style="font-weight:400">wśród linii Łodzi: odsetek przyjazdów o czasie, wszystkie kursy i przystanki, cały dzień.</p>
       <div class="rank anim d3">${rows}</div>
       <p class="fine anim d4" style="margin-top:auto">Udział przyjazdów o czasie, wszystkie przystanki i dni (${city.n_days}, ${cityRange}). Linie z co najmniej 50 000 obserwacji.</p>${foot}` });
   }
 
   const hw = new Map(city.hours_workdays);
-  const vs = hw.has(16) && hw.has(21) ? `<div class="vs anim d3"><div><b>${pct(hw.get(16))}</b><span>o czasie o 16:00</span></div><div><b>${pct(hw.get(21))}</b><span>o czasie o 21:00</span></div></div><p class="fine anim d3">Dni robocze, wszystkie linie, godzina odjazdu z rozkładu.</p>` : "";
+  const vs = hw.has(16) && hw.has(21) ? `<p class="fine anim d3" style="margin-top:2.5cqh">Dni robocze, wszystkie linie, według godziny z rozkładu:</p><div class="vs anim d3" style="margin-top:1cqh"><div><b>${pct(hw.get(16))}</b><span>o czasie o 16:00</span></div><div><b>${pct(hw.get(21))}</b><span>o czasie o 21:00</span></div></div>` : "";
   out.push({ theme: "t-night", html: `
     <div class="kicker anim">Twoja Łódź</div>
     <h2 class="h anim d1">Najgorszy dzień miasta: <span class="acc">${longDate(city.worst_day[0])}</span></h2>
@@ -169,7 +169,7 @@ function slides(P) {
     <p class="fine anim d4" style="margin-top:3cqh">Typy: Sprinter, Wybraniec, Stoik, Hazardzista, Realista. Reguły sprawdzane po kolei, opisane w „Jak to liczymy”.</p>
     <p class="fine anim d4">${src}</p>${foot}` });
 
-  out.push({ theme: "t-red", hold: Infinity, html: `
+  out.push({ theme: "t-red", cls: "slide-card", hold: Infinity, html: `
     <div class="kicker">Twoja karta</div>
     <div class="card-prev" id="card-prev"></div>
     <div class="actions"><button class="btn btn-light" id="share">Udostępnij kartę</button><button class="btn btn-ghost" id="again">Sprawdź inny kurs</button></div>
@@ -287,7 +287,6 @@ export function openStories(raw, { onClose, onAgain }) {
     cal.querySelectorAll(".sel").forEach((x) => x.classList.remove("sel")); b.classList.add("sel");
     const d = new Intl.DateTimeFormat("pl-PL", { weekday: "short", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(b.dataset.d + "T00:00:00Z"));
     deck.querySelector("#cal-info").textContent = b.dataset.h ? `${d}: święto, inny rozkład` : b.dataset.v === undefined ? `${d}: brak danych` : `${d}: ${b.dataset.x || mins(+b.dataset.v)}`;
-    deck.querySelector("#cal-info").textContent += " · pauza";
     state.held = true; // stay on this slide while reading
   });
   deck.querySelector("#share").addEventListener("click", async () => { if (state.canvas) await shareCard(state.canvas, info); });
