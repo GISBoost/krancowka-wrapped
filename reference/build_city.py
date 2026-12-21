@@ -26,6 +26,8 @@ MAX_SPIKE = 0.10          # stop share above both neighbours by more than this -
 # Checked by hand and left out of the stop rankings (docs/RAPORT_MIASTO_M1.md, gate 5): 65A/65B detour
 # Sep-Oct 2026, five scheduled stops unobserved before them and 0 s run times after them -> delays are an artefact.
 MANUAL_EXCLUDE = ("Legionów-Cmentarna", "Legionów-Żeligowskiego", "Legionów-Artyleryjska NŻ")
+# Sections left out by decision (gate 4): the afternoon peak shows up in October only.
+SECTION_EXCLUDE = (("Obywatelska-Cieszkowskiego NŻ", "Obywatelska-Jana Pawła II"),)
 
 
 def load(con, a):
@@ -152,6 +154,7 @@ def main():
                                         ORDER BY 2 DESC, 1""")
 
     # where afternoons cost the most: median run time 15:00-16:59 against 20:00-21:59, by scheduled departure
+    sec_excl = ", ".join("('" + a.replace("'", "''") + "', '" + z.replace("'", "''") + "')" for a, z in SECTION_EXCLUDE)
     sections = table(f"""WITH s AS (SELECT from_stop_name a, stop_name z,
           median(st) FILTER (WHERE left(t, 2) IN ('15', '16')) peak_s,
           median(st) FILTER (WHERE left(t, 2) IN ('20', '21')) evening_s, median(sd) metres,
@@ -159,7 +162,7 @@ def main():
           count(*) FILTER (WHERE left(t, 2) IN ('20', '21')) n_evening
         FROM obs JOIN wd USING (d) WHERE seg_status = 'ok' AND from_stop_name IS NOT NULL GROUP BY 1, 2)
       SELECT a AS "from", z AS "to", peak_s, evening_s, metres, n_peak, n_evening FROM s
-      WHERE n_peak >= {MIN_SEG_OBS} AND n_evening >= {MIN_SEG_OBS} ORDER BY peak_s - evening_s DESC, 1, 2 LIMIT {TOP}""")
+      WHERE n_peak >= {MIN_SEG_OBS} AND n_evening >= {MIN_SEG_OBS} AND (a, z) NOT IN ({sec_excl}) ORDER BY peak_s - evening_s DESC, 1, 2 LIMIT {TOP}""")
 
     share = f"avg(({on})::INT)"
     total_all = table(f"""SELECT count(*) n, {share} ontime FROM obs JOIN good USING (d)

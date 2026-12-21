@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><!-- test phase: unlisted; remove on launch -->
+<title>Wszystkie rankingi · Krańcówka Wrapped 2026 · Łódź</title>
+<meta name="description" content="Wszystkie linie Łodzi w rankingach: punktualność, opóźnienie, prędkość, rozrzut. Do tego przystanki i odcinki. Dane z nagrań GTFS-RT.">
+<meta name="theme-color" content="#EFE8D8">
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="rankingi.js"></script>
+</head>
+<body class="doc-body">
+<article class="doc rk">
+  <div class="kicker">Krańcówka Wrapped 2026 · Miasto</div>
+  <h1>Wszystkie rankingi</h1>
+  <p class="fine" id="rk-src">Wczytuję dane…</p>
+
+  <h2 id="linie">Linie</h2>
+  <div class="rk-ctl">
+    <label>Ranking <select id="rk-metric"></select></label>
+    <div class="rk-seg" role="group" aria-label="Typ pojazdu">
+      <button data-mode="" aria-pressed="true">Wszystkie</button><button data-mode="tram" aria-pressed="false">Tramwaje</button><button data-mode="bus" aria-pressed="false">Autobusy</button>
+    </div>
+    <input id="rk-find" type="search" placeholder="Znajdź linię, np. 12" autocomplete="off" aria-label="Znajdź linię">
+  </div>
+  <p class="fine" id="rk-def"></p>
+  <ol class="rk-list" id="rk-list"></ol>
+
+  <h2 id="przystanki">Przystanki</h2>
+  <div class="rk-two">
+    <div><h3>Najczęściej ponad 5 min spóźnienia</h3><ol class="rk-plain" id="rk-late"></ol></div>
+    <div><h3>Najczęściej ponad minutę przed czasem</h3><ol class="rk-plain" id="rk-early"></ol></div>
+  </div>
+  <p class="fine">Przystanki łączone po nazwie, od 3000 przyjazdów w dni robocze. „Najbardziej spóźniony przystanek” to miejsce, na które pojazdy przyjeżdżają spóźnione, a nie to, gdzie spóźnienie powstaje. Przed czasem: bez ostatniego przystanku kursu. Przystanki, na których wynik wygląda na błąd pomiaru, pomijamy (szczegóły w „Jak to liczymy”).</p>
+
+  <h2 id="odcinki">Odcinki: gdzie ginie popołudnie</h2>
+  <ol class="rk-plain" id="rk-sections"></ol>
+  <p class="fine">Mediana czasu przejazdu między dwoma przystankami: odjazdy 15:00–16:59 i 20:00–21:59, dni robocze, co najmniej 500 przejazdów w każdym paśmie. Dane nie mówią, dlaczego tak jest.</p>
+
+  <h2 id="jak">Jak to liczymy</h2>
+  <ul id="rk-defs"></ul>
+  <p>Pełny opis: <a href="../metodyka.html#miasto">Jak to liczymy</a>. Brak danych to nie odwołany kurs.</p>
+  <p class="fine">Źródło danych: Urząd Miasta Łodzi, otwarte.miasto.lodz.pl. Przetworzone przez GISBoost. Projekt nieoficjalny, niezwiązany z MPK ani ZDiT.</p>
+  <p class="rk-nav"><a class="btn btn-dark" href="./">← Stories miasta</a> <a class="btn btn-ghost" href="../">Sprawdź swój kurs</a></p>
+</article>
+</body>
+</html>

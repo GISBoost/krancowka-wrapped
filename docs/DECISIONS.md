@@ -38,3 +38,15 @@
 ## 2026-12-17: Miasto, golden zaktualizowany
 - Decyzja Michała. `reference/golden_miasto.json` = wynik `build_city.py` z obecnym `out/verified.json` (151 ukrytych slotów, jak apka pasażera) i `MANUAL_EXCLUDE`. Różnice względem golden z paczki: linia 99 (104 przyjazdy), `stops.latest`, `stops_to_check`.
 - Alternatywa odrzucona: odtworzyć starą wersję `verified.json` (153).
+
+## 2026-12-17: Miasto, decyzje po M1 (Michał)
+- Piotrkowska Centrum → Piłsudskiego-Sienkiewicza (60 s w rozkładzie, 176 s mediana, płasko o każdej porze): bez zmian w danych, dopisek w `metodyka.html`.
+- Linia 43 zostaje w „loterii” i „nadrabia”, z dopiskiem „od października, popołudnia”.
+- Odcinek Obywatelska-Cieszkowskiego → Obywatelska-Jana Pawła II pominięty (`SECTION_EXCLUDE`). Na 5. miejsce wchodzi Radwańska-Wólczańska → Politechniki-Radwańska (55A/B/C, 77; szczyt 281 s we wrześniu, 373–432 s od października, wieczór 128–157 s). Golden zaktualizowany.
+- Stories mają 13 slajdów (sekcja 2 SPEC_MIASTO).
+
+## 2026-12-17: Miasto, frontend
+- Wspólny odtwarzacz `site/player.js` (gesty, paski, animacje, formaty liczb); `stories.js` i `miasto/miasto.js` dają tylko slajdy. `shareCard(canvas, {name, text})` zamiast obiektu kursu.
+- Stories miasta otwierają się od razu (bez ekranu startowego); ✕ prowadzi do rankingów.
+- Dopiski do linii (43) są w `NOTES` w `site/miasto/miasto.js`, pokazywane przy „loterii” i „gubią/nadrabiają”.
+- Style `.doc` przeniesione z `metodyka.html` do `style.css` (używa ich też strona rankingów).

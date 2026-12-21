@@ -882,13 +882,13 @@
    "n_evening": 1830
   },
   {
-   "from": "Obywatelska-Cieszkowskiego NŻ",
-   "to": "Obywatelska-Jana Pawła II",
-   "peak_s": 298.0515,
-   "evening_s": 106.1311,
-   "metres": 405.5892,
-   "n_peak": 1185,
-   "n_evening": 868
+   "from": "Radwańska-Wólczańska",
+   "to": "Politechniki-Radwańska (kampus PŁ)",
+   "peak_s": 328.993,
+   "evening_s": 138.8058,
+   "metres": 529.7011,
+   "n_peak": 854,
+   "n_evening": 719
   }
  ],
  "lines": [
