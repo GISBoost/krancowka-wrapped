@@ -321,3 +321,6 @@ body.doc-body{background:var(--paper);display:block;height:auto}
 .rk-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:2em}
 .rk-nav .btn{text-align:center;color:inherit}
 .rk-nav .btn-dark{color:var(--paper)}
+
+/* SEO heading readable by screen readers and search engines, not shown */
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
