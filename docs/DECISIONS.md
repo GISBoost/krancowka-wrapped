@@ -63,3 +63,10 @@
 - Stories miasta otwierają się od razu (bez ekranu startowego); ✕ prowadzi do rankingów.
 - Dopiski do linii (43) są w `NOTES` w `site/miasto/miasto.js`, pokazywane przy „loterii” i „gubią/nadrabiają”.
 - Style `.doc` przeniesione z `metodyka.html` do `style.css` (używa ich też strona rankingów).
+
+## 2026-12-22: start z dwoma wejściami, jeden ranking linii, teksty przed premierą
+- Ekran startowy: „Sprawdź swój kurs” i „Zobacz całą Łódź” (link do `miasto/`). Wcześniej miasto było dostępne tylko z ostatniego slajdu kursu. Krótsze teksty, żeby wszystko mieściło się od 320×568.
+- Slajd „Twoja linia” bierze ranking z `city_stories.json` (94 linie, te same zasady co `miasto/rankingi.html`). Wcześniej osobny ranking 87 linii (≥ 50 000 pomiarów) dawał linii 12 inne miejsce (27.) niż strona rankingów (30.).
+- Dzień tygodnia: dni porównywane tak, jak są pokazane (0,1 min); równe wartości to remis („we wtorki, w środy i w piątki”).
+- Polska typografia w slajdach (`tie()` w `player.js`): jednoliterowe słowa i „na/do/od/po” przed liczbą nie zostają na końcu linii, liczba zostaje z jednostką.
+- Teksty miasta: rodzaj zgodny z „linie” (Najszybsze, Najbardziej spóźnione…), nagłówki z numerem linii i typem pojazdu, odmiana „przyjazd/przyjazdy/przyjazdów”, „nawet N razy dłużej” liczone z danych zamiast „kilka razy”.

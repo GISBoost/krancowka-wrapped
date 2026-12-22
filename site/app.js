@@ -9,7 +9,7 @@ const natural = (a, b) => a.localeCompare(b, "pl", { numeric: true });
 const safe = (s) => s.replace(/[^A-Za-z0-9_-]/g, "_"); // same as build_data.safe
 const LS = "krancowka-last-v2";
 
-let ui, meta, city, verified;
+let ui, meta, city, verified, ranked;
 // sel.legs[k] = {d, name, ids, s, t}; one leg = one direction
 const sel = { l: null, legs: [], k: 0 };
 const show = (id) => ["home", "pick", "stories"].forEach((s) => ($(s).hidden = s !== id));
@@ -222,7 +222,7 @@ async function start(how) {
     if (history.state?.from === "pick") return history.back();
     sel.k = sel.legs.length - 1; go("time", "replace");
   };
-  openStories({ legs, meta, city }, { onClose, onAgain: () => { sel.k = 0; go("line"); } });
+  openStories({ legs, meta, city, ranked }, { onClose, onAgain: () => { sel.k = 0; go("line"); } });
 }
 addEventListener("popstate", (e) => {
   const st = e.state, p = new URLSearchParams(location.search), rev = (st?.n ?? 0) < lastN;
@@ -262,15 +262,16 @@ function fail(e) {
 }
 
 async function init() {
-  [ui, meta, city, verified] = await Promise.all(["ui.json", "meta.json", "city.json", "verified.json"].map(getJSON));
+  [ui, meta, city, verified, ranked] = await Promise.all(["ui.json", "meta.json", "city.json", "verified.json", "city_stories.json"].map(getJSON));
+  ranked = ranked.lines; // the 94-line ranking of the city edition, so "your line" has the same place in both
   $("go").disabled = false; $("go").textContent = "Sprawdź swój kurs →";
   $("go").addEventListener("click", () => go("line"));
   history.replaceState({ n: history.state?.n ?? 0 }, "", location.href); lastN = history.state.n; // a reload keeps the old state; this page starts at home
-  $("home-range").textContent = `Dane z nagrań GTFS-RT: ${city.n_days} dni, ${fmtRange(city.first, city.last)}.`;
+  $("home-range").textContent = `Dane z ${city.n_days} dni, ${fmtRange(city.first, city.last)}.`;
   let last = null;
   try { last = JSON.parse(localStorage.getItem(LS)); } catch {}
   if (last?.q) {
-    $("last").hidden = false; $("last").textContent = `Twój ostatni: ${last.label}`;
+    $("last").hidden = false; $("last").textContent = `Twój ostatni kurs: ${last.label}`;
     $("last").addEventListener("click", () => fromQuery(new URLSearchParams(last.q), "push"));
   }
   fromQuery(new URLSearchParams(location.search));

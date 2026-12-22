@@ -30,7 +30,7 @@ function renderLines() {
     if (q && !x.line.toUpperCase().startsWith(q)) return "";
     const note = NOTES[x.line];
     return `<li><details><summary><span class="rk-n">${x[m.k] == null ? "–" : i + 1}.</span>${bullet(x)}<span class="rk-m">${modeName(x)}${note?.keys.includes(m.k) ? `<small>${note.text}</small>` : ""}</span><b>${x[m.k] == null ? "brak" : m.fmt(x[m.k])}</b></summary>
-      <dl>${M.map((y) => `<dt>${y.short}</dt><dd>${x[y.k] == null ? "brak" : y.fmt(x[y.k])}</dd>`).join("")}<dt>dane</dt><dd>${nf0.format(x.n)} przyjazdów, ${workdays(x.n_days)}</dd></dl>
+      <dl>${M.map((y) => `<dt>${y.short}</dt><dd>${x[y.k] == null ? "brak" : y.fmt(x[y.k])}</dd>`).join("")}<dt>dane</dt><dd>${nf0.format(x.n)} ${plural(x.n, "przyjazd", "przyjazdy", "przyjazdów")}, ${workdays(x.n_days)}</dd></dl>
       ${note ? `<p class="fine">Linia ${esc(x.line)}: ${note.text}.</p>` : ""}</details></li>`;
   }).join("");
 }
@@ -40,10 +40,10 @@ function render() {
   $("rk-src").textContent = `Dni robocze: ${C.n_workdays}, ${range}. ${C.n_ranked_lines} ${plural(C.n_ranked_lines, "linia", "linie", "linii")}: od 20 000 przyjazdów, obecne w co najmniej 60% dni roboczych i kursujące w ostatnich 10. Dotknij linii, żeby zobaczyć wszystkie jej wyniki.`;
   $("rk-metric").innerHTML = M.map((m) => `<option value="${m.k}">${m.label}</option>`).join("") + "";
   $("rk-metric").insertAdjacentHTML("afterend", ` <label class="rk-rev"><input type="checkbox" id="rk-rev"> od końca</label>`);
-  const stop = (s) => `<li><span>${esc(s.name)}</span><b>${pct(s.value)}</b><small>${nf0.format(s.n)} przyjazdów</small></li>`;
+  const stop = (s) => `<li><span>${esc(s.name)}</span><b>${pct(s.value)}</b><small>${nf0.format(s.n)} ${plural(s.n, "przyjazd", "przyjazdy", "przyjazdów")}</small></li>`;
   $("rk-late").innerHTML = C.stops.latest.map(stop).join("");
   $("rk-early").innerHTML = C.stops.earliest.map(stop).join("");
-  $("rk-sections").innerHTML = C.sections.map((s) => `<li><span>${esc(s.from)} → ${esc(s.to)}</span><b>${minutes(s.peak_s)}</b><small>o 15–17, a o 20–22 ${minutes(s.evening_s)} · ${nf0.format(Math.round(s.metres))} m · ${nf0.format(s.n_peak)} i ${nf0.format(s.n_evening)} przejazdów</small></li>`).join("");
+  $("rk-sections").innerHTML = C.sections.map((s) => `<li><span>${esc(s.from)} → ${esc(s.to)}</span><b>${minutes(s.peak_s)}</b><small>o 15–17, a o 20–22 ${minutes(s.evening_s)} · ${nf0.format(Math.round(s.metres))} m · ${nf0.format(s.n_peak)} i ${nf0.format(s.n_evening)} ${plural(s.n_evening, "przejazd", "przejazdy", "przejazdów")}</small></li>`).join("");
   $("rk-defs").innerHTML = M.map((m) => `<li><b>${m.label}</b>: ${m.def}</li>`).join("")
     + `<li>Kursy, które apka pasażera ukrywa jako niewiarygodne (${nf0.format(C.hidden_departures)} godzin odjazdu), nie wchodzą do miar opóźnienia; do prędkości i odcinków tak.</li>`;
   renderLines();

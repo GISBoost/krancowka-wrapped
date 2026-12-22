@@ -15,6 +15,8 @@ Stan: 2026-12-17.
 
 - **Audyt przed premierą** (`AUDYT.md`, 2026-12-17): B1–B7, W1–W10, D1–D16 poprawione. Sprawdzone w mobilnym Chromium z dotykiem: `tools/interact.py` (dotyk przez CDP, cofanie, brak sieci, systemowe „Wstecz”/„Naprzód”, złe linki, szukanie bez polskich znaków), `tools/layout.py` (6 rozmiarów telefonu, poziomo, desktop), `tools/shots.py`, `test_stats.mjs --all`.
 
+- **2026-12-22, test przed premierą:** przycisk „Zobacz całą Łódź” na starcie, ranking linii wspólny z miastem, poprawki polszczyzny. `interact.py`, `layout.py`, `test_stats.mjs --all` i układ 13 slajdów miasta na 5 rozmiarach telefonu bez błędów.
+
 ## W toku / następny krok
 - Test na prawdziwym Androidzie i iPhonie (Michał), także w przeglądarkach FB, Instagram i TikTok; na iPhonie przytrzymanie, szybkie dotknięcia, udostępnianie.
 - Decyzja Michała: B6 (kryterium najlepszego dnia) i wiarygodność linii 86.
