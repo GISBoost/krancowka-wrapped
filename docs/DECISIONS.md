@@ -28,7 +28,7 @@
 
 ## 2026-12-17: publikacja testowa
 - Osobne repo `GISBoost/krancowka-wrapped`, strona `gisboost.github.io/krancowka-wrapped/` (nowa ścieżka, nie rusza istniejących). Dane budowane w Actions, nie w gicie.
-- Niewylistowana: brak linków z moich stron, `noindex` na obu stronach. Lokalnie zostają: `PROMPT.md`, `SOCIAL.md`, `design/`, `docs/suspect_slots.csv`.
+- (do 22.12.2026) Niewylistowana: brak linków z moich stron, `noindex` na obu stronach. Lokalnie zostają: `PROMPT.md`, `SOCIAL.md`, `design/`, `docs/suspect_slots.csv`.
 - Alternatywy: wewnątrz `transit-index` (inny build, Astro) albo artefakt Claude (za mały limit na 80 MB danych).
 
 ## 2026-12-17: poprawki po audycie przed premierą (`AUDYT.md`)
@@ -77,3 +77,4 @@
 - Sąsiednie slajdy nigdy nie mają tej samej rodziny kolorów (`t-night` i `t-ink` liczą się jako jeden ciemny). Miasto: czerwony, ciemny, papier, ciemny, papier, ciemny, musztarda, petrol, papier, ciemny, czerwony, papier, czerwony. Kurs: „Twoja Łódź” jest na papierze, jeśli przed nim stoi ciemny slajd.
 - Wykres „Tramwaj kontra autobus”: subtelna oś km/h (linie co 2 km/h) i godziny co 3 h na osi poziomej.
 - Podia w mieście czytają się jak `miasto/rankingi.html`: miejsce, numer linii, pojazd. Pod nagłówkiem „Tramwaje”/„Autobusy” pojazdu się nie powtarza; zostaje tylko „zastępcza”.
+- Premiera 22.12.2026: wszystkie cztery strony indeksowalne. Tytuły z frazami, których ludzie szukają (punktualność, tramwaje i autobusy, Łódź, ranking linii), bez słowa „MPK”, żeby nie sugerować oficjalnego projektu. Strona miasta ma ukryty `h1` dla wyszukiwarek i czytników ekranu, bo cała treść rysuje się w JS. `index.html` ma dane strukturalne `WebApplication`. Mapa strony: `sitemap.xml`, zgłoszona w `robots.txt` gisboost.github.io.

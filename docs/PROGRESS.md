@@ -21,7 +21,7 @@ Stan: 2026-12-17.
 - Test na prawdziwym Androidzie i iPhonie (Michał), także w przeglądarkach FB, Instagram i TikTok; na iPhonie przytrzymanie, szybkie dotknięcia, udostępnianie.
 - Decyzja Michała: B6 (kryterium najlepszego dnia) i wiarygodność linii 86.
 - Ręczne porównanie 10 slotów z surową tabelą (SPEC 5.3), gdy będą niepuste surowe zrzuty z Łodzi.
-- M6: zdjęcie `noindex`, wylistowanie, posty.
+- M6 (22.12.2026): `noindex` zdjęty, sitemap `site/sitemap.xml` w robots.txt gisboost.github.io, linki ze strony głównej GISBoost i mapy-analizy. Do zrobienia przez Michała: zgłoszenie sitemapy w Google Search Console, posty.
 
 ## Otwarte pytania
 - Licencja feedu GTFS-RT: potwierdzić mailem z UMŁ (SPEC sekcja 9).
