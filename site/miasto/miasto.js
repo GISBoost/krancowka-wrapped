@@ -18,8 +18,13 @@ export async function load() {
 }
 
 // three places, the first with one big number; note for lines in NOTES
-function podium(rows, fmt, key) {
-  return `<ol class="podium">${rows.slice(0, 3).map((x, k) => `<li style="--r:${k}">${bullet(x)}<span class="pn">${k + 1}. ${modeName(x)}${NOTES[x.line]?.keys.includes(key) ? `<small>${NOTES[x.line].text}</small>` : ""}</span><b class="${k ? "" : "pv"}">${fmt(x.value)}</b></li>`).join("")}</ol>`;
+// rows read like miasto/rankingi.html: place, line, then the vehicle; under a "Tramwaje"/"Autobusy" heading
+// (one=true) the vehicle is not repeated, only a replacement line says so
+function podium(rows, fmt, key, one = false) {
+  return `<ol class="podium">${rows.slice(0, 3).map((x, k) => {
+    const what = one ? (/^Z/.test(x.line) ? "zastępcza" : "") : modeName(x);
+    return `<li style="--r:${k}"><span class="pk">${k + 1}.</span>${bullet(x)}<span class="pn">${what}${NOTES[x.line]?.keys.includes(key) ? `<small>${NOTES[x.line].text}</small>` : ""}</span><b class="${k ? "" : "pv"}">${fmt(x.value)}</b></li>`;
+  }).join("")}</ol>`;
 }
 
 function slides(c) {
@@ -65,8 +70,8 @@ function slides(c) {
     <div class="kicker anim" style="color:var(--mustard)">Tramwaj kontra autobus</div>
     <h2 class="h anim d1">O ${eq.hour}:00 jadą tak samo. O ${far.hour}:00 autobus ucieka.</h2>
     <div class="vs anim d2"><div><b>${nf1.format(eq.tram)}</b><span>km/h o ${eq.hour}:00, tramwaj i autobus</span></div><div><b>${nf1.format(far.bus)}</b><span>km/h autobus o ${far.hour}:00 (tramwaj ${nf1.format(far.tram)})</span></div></div>
-    <svg class="speed anim d3" viewBox="-6 -6 312 146" aria-label="Prędkość według godziny: autobus i tramwaj"><path d="${path("bus")}" class="bus"/><path d="${path("tram")}" class="tram"/>
-      <text x="0" y="140">${pair[0].hour}:00</text><text x="300" y="140" text-anchor="end">${pair.at(-1).hour}:00</text></svg>
+    <svg class="speed anim d3" viewBox="-34 -8 340 148" aria-label="Prędkość według godziny: autobus i tramwaj">${[14, 16, 18, 20, 22].map((v) => `<line class="grid" x1="0" x2="300" y1="${ys(v)}" y2="${ys(v)}"/><text class="ax" x="-8" y="${ys(v) + 3.5}" text-anchor="end">${v}</text>`).join("")}<text class="ax" x="0" y="${ys(22) - 7}">km/h</text><path d="${path("bus")}" class="bus"/><path d="${path("tram")}" class="tram"/>
+      ${pair.filter((x) => x.hour % 3 === 0).map((x) => `<text x="${xs(x.hour)}" y="140" text-anchor="${x === pair[0] ? "start" : x === pair.at(-1) ? "end" : "middle"}">${x.hour}:00</text>`).join("")}</svg>
     <p class="fine anim d3"><span class="key bus"></span>autobus <span class="key tram"></span>tramwaj</p>
     <p class="fine" style="margin-top:auto">Średnia prędkość między przystankami, z postojami, według godziny odjazdu z rozkładu. Dni robocze (${c.n_workdays}), ${range}.</p>${foot}` });
 
@@ -74,11 +79,11 @@ function slides(c) {
   const twoPods = (theme, kicker, h, kt, kb) => ({ theme, html: `
     <div class="kicker anim">${kicker}</div>
     <h2 class="h anim d1">${h}</h2>
-    <div class="ph anim d2">Tramwaje</div>${podium(R[kt], kmh, "kmh")}
-    <div class="ph anim d3">Autobusy</div>${podium(R[kb], kmh, "kmh")}
+    <div class="ph anim d2">Tramwaje</div>${podium(R[kt], kmh, "kmh", true)}
+    <div class="ph anim d3">Autobusy</div>${podium(R[kb], kmh, "kmh", true)}
     <p class="fine" style="margin-top:auto">${speedDef} ${wsrc}</p>${foot}` });
-  out.push(twoPods("t-night", "Najszybsze", `Najszybsze: tramwaj ${esc(R.fastest_tram[0].line)} i autobus ${esc(R.fastest_bus[0].line)}`, "fastest_tram", "fastest_bus"));
-  out.push(twoPods("t-paper", "Najwolniejsze", `Najwolniejsze: tramwaj ${esc(R.slowest_tram[0].line)} i autobus ${esc(R.slowest_bus[0].line)}`, "slowest_tram", "slowest_bus"));
+  out.push(twoPods("t-paper", "Najszybsze", `Najszybsze: tramwaj ${esc(R.fastest_tram[0].line)} i autobus ${esc(R.fastest_bus[0].line)}`, "fastest_tram", "fastest_bus"));
+  out.push(twoPods("t-night", "Najwolniejsze", `Najwolniejsze: tramwaj ${esc(R.slowest_tram[0].line)} i autobus ${esc(R.slowest_bus[0].line)}`, "slowest_tram", "slowest_bus"));
 
   const md = R.most_delayed;
   out.push(rankSlide("t-mustard", "Najbardziej spóźnione", `Linia ${esc(md[0].line)} spóźnia się typowo o ${minutes(md[0].value)}`, md, mins, "median_delay_s",
@@ -93,7 +98,7 @@ function slides(c) {
   out.push(rankSlide("t-ink", "Loteria", `Na linii ${esc(mu[0].line)} dobry i zły przyjazd dzieli nawet ${minutes(mu[0].value)}`, mu, minutes, "spread_s",
     "Rozrzut: opóźnienie, którego nie przekracza 90% przyjazdów, minus to, którego nie przekracza 10% (p90 − p10)."));
 
-  out.push({ theme: "t-night", html: `
+  out.push({ theme: "t-red", html: `
     <div class="kicker anim">Gdzie ginie popołudnie</div>
     <h2 class="h anim d1">Na tych odcinkach po południu jedzie się nawet ${nf0.format(Math.floor(Math.max(...c.sections.slice(0, 3).map((s) => s.peak_s / s.evening_s))))} razy dłużej niż wieczorem</h2>
     <ol class="sections anim d2">${c.sections.slice(0, 3).map((s) => `<li><span class="st">${esc(s.from)} → ${esc(s.to)}</span><span class="sv"><b>${minutes(s.peak_s)}</b> o 15–17 · ${minutes(s.evening_s)} o 20–22 · ${nf0.format(Math.round(s.metres))} m</span></li>`).join("")}</ol>

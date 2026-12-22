@@ -20,7 +20,7 @@ const FMT = { pct, mln: (x) => nf1.format(x) };
 
 export const foot = `<footer class="sfoot"><span>KRAŃCÓWKA WRAPPED</span><span>Otwarte Dane Łódź</span></footer>`;
 const OUTER = "M-10 30H280a90 90 0 0 1 0 180H-10";
-export const loopSvg = (cls) => `<svg class="${cls}" viewBox="0 0 400 240" aria-hidden="true"><path pathLength="1" d="${OUTER}" stroke="#EFE8D8"/><path pathLength="1" d="M-10 62H280a58 58 0 0 1 0 116H-10" stroke="#EAB141"/><path pathLength="1" d="M-10 94H280a26 26 0 0 1 0 52H-10" stroke="#1E1D26"/>${reduced ? "" : `<rect class="veh" x="-16" y="-9" width="32" height="18" rx="5"><animateMotion dur="9s" begin="0s" repeatCount="indefinite" rotate="auto" path="${OUTER}"/></rect>`}</svg>`;
+export const loopSvg = (cls) => `<svg class="${cls}" viewBox="0 0 400 240" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path pathLength="1" d="${OUTER}" stroke="#EFE8D8"/><path pathLength="1" d="M-10 62H280a58 58 0 0 1 0 116H-10" stroke="#EAB141"/><path pathLength="1" d="M-10 94H280a26 26 0 0 1 0 52H-10" stroke="#1E1D26"/>${reduced ? "" : `<rect class="veh" x="-16" y="-9" width="32" height="18" rx="5"><animateMotion dur="9s" begin="0s" repeatCount="indefinite" rotate="auto" path="${OUTER}"/></rect>`}</svg>`;
 
 // Polish typography: one-letter words (i, o, w, z, a, u) never end a line, numbers stay with their unit
 const TIE = [[/(^|[\s(„])([aiouwzAIOUWZ]) /g, "$1$2\u00a0"], [/(\d) (min|h|km\/h|m|mln|dni|%)(?=[\s.,:;)]|$)/g, "$1\u00a0$2"], [/(^|\s)(na|do|od|po|we|ze) (?=\d)/g, "$1$2\u00a0"]];
