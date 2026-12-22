@@ -255,7 +255,8 @@ a.btn{display:block;text-decoration:none}
 .lb.tram{background:var(--red)}
 .ph{font-weight:700;font-size:max(14px,2.6cqw);letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:2.2cqh}
 .podium{list-style:none;margin:1.2cqh 0 0;padding:0;display:grid;gap:6px}
-.podium li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:max(15px,3.8cqw)}
+.podium li{display:grid;grid-template-columns:1.4em auto 1fr auto;align-items:center;gap:10px;font-size:max(15px,3.8cqw)}
+.podium .pk{font-weight:800;font-variant-numeric:tabular-nums}
 .podium .pn{font-weight:700;line-height:1.2}
 .podium .pn small{display:block;font-weight:400;font-size:max(13px,3cqw);opacity:.8}
 .podium b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -274,6 +275,7 @@ a.btn{display:block;text-decoration:none}
 .speed{width:100%;margin-top:2.5cqh;fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
 .speed .bus{stroke:var(--mustard)} .speed .tram{stroke:#E4412F}
 .speed text{fill:var(--paper);stroke:none;font:700 11px var(--font);opacity:.7}
+.speed .grid{stroke:var(--paper);stroke-width:1;opacity:.14} .speed text.ax{font-weight:600;font-size:10px;opacity:.55}
 .key{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin:0 6px 0 0}
 .key.bus{background:var(--mustard)} .key.tram{background:#E4412F;margin-left:10px}
 .sections{list-style:none;margin:3cqh 0 0;padding:0;display:grid;gap:14px}

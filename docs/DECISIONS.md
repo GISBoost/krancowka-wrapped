@@ -75,3 +75,5 @@
 - Pętla na starcie i na okładkach jest przypięta do lewej krawędzi (`preserveAspectRatio="xMinYMid meet"`). Wcześniej, gdy brakowało wysokości, rysunek centrował się i odsuwał od krawędzi.
 - Po wyborze godziny slajdy wjeżdżają tym samym przejściem co kroki wyboru (`swap()` obejmuje `#stories`). Z linku slajdy pokazują się od razu.
 - Sąsiednie slajdy nigdy nie mają tej samej rodziny kolorów (`t-night` i `t-ink` liczą się jako jeden ciemny). Miasto: czerwony, ciemny, papier, ciemny, papier, ciemny, musztarda, petrol, papier, ciemny, czerwony, papier, czerwony. Kurs: „Twoja Łódź” jest na papierze, jeśli przed nim stoi ciemny slajd.
+- Wykres „Tramwaj kontra autobus”: subtelna oś km/h (linie co 2 km/h) i godziny co 3 h na osi poziomej.
+- Podia w mieście czytają się jak `miasto/rankingi.html`: miejsce, numer linii, pojazd. Pod nagłówkiem „Tramwaje”/„Autobusy” pojazdu się nie powtarza; zostaje tylko „zastępcza”.
