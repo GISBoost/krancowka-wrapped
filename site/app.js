@@ -18,7 +18,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // screen change: the new screen is revealed from the right edge over a still copy of the old one
 // (from the left when going back), the same wipe as going back in the stories
 function swap(fn, rev = false) {
-  const ph = $("phone"), screens = () => ["home", "pick"].map($).find((x) => !x.hidden);
+  const ph = $("phone"), screens = () => ["home", "pick", "stories"].map($).find((x) => !x.hidden);
   ph.querySelectorAll(".ghost").forEach((g) => g.remove());
   const cur = screens();
   if (reduced || !cur) return fn();
@@ -217,12 +217,13 @@ async function start(how) {
   }).join("");
   try { localStorage.setItem(LS, JSON.stringify({ q, label: `${sel.l} · ${sel.legs.map((g) => `${g.name} ${g.t}`).join(" ⇄ ")}` })); } catch {}
   nav({ stories: 1, from: how === "push" ? "pick" : history.state?.from }, q, how);
-  show("stories");
   const onClose = () => { // ✕: back to the time step; from the picker that is simply the previous history entry
     if (history.state?.from === "pick") return history.back();
     sel.k = sel.legs.length - 1; go("time", "replace");
   };
-  openStories({ legs, meta, city, ranked }, { onClose, onAgain: () => { sel.k = 0; go("line"); } });
+  // from the picker the slides wipe in like the picker's own steps; from a link they simply appear
+  const open = () => { show("stories"); openStories({ legs, meta, city, ranked }, { onClose, onAgain: () => { sel.k = 0; go("line"); } }); };
+  how === "push" ? swap(open) : open();
 }
 addEventListener("popstate", (e) => {
   const st = e.state, p = new URLSearchParams(location.search), rev = (st?.n ?? 0) < lastN;

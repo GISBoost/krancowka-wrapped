@@ -77,8 +77,8 @@ function slides(c) {
     <div class="ph anim d2">Tramwaje</div>${podium(R[kt], kmh, "kmh")}
     <div class="ph anim d3">Autobusy</div>${podium(R[kb], kmh, "kmh")}
     <p class="fine" style="margin-top:auto">${speedDef} ${wsrc}</p>${foot}` });
-  out.push(twoPods("t-night", "Najszybsze", `Najszybsze: tramwaj ${esc(R.fastest_tram[0].line)} i autobus ${esc(R.fastest_bus[0].line)}`, "fastest_tram", "fastest_bus"));
-  out.push(twoPods("t-paper", "Najwolniejsze", `Najwolniejsze: tramwaj ${esc(R.slowest_tram[0].line)} i autobus ${esc(R.slowest_bus[0].line)}`, "slowest_tram", "slowest_bus"));
+  out.push(twoPods("t-paper", "Najszybsze", `Najszybsze: tramwaj ${esc(R.fastest_tram[0].line)} i autobus ${esc(R.fastest_bus[0].line)}`, "fastest_tram", "fastest_bus"));
+  out.push(twoPods("t-night", "Najwolniejsze", `Najwolniejsze: tramwaj ${esc(R.slowest_tram[0].line)} i autobus ${esc(R.slowest_bus[0].line)}`, "slowest_tram", "slowest_bus"));
 
   const md = R.most_delayed;
   out.push(rankSlide("t-mustard", "Najbardziej spóźnione", `Linia ${esc(md[0].line)} spóźnia się typowo o ${minutes(md[0].value)}`, md, mins, "median_delay_s",
@@ -93,7 +93,7 @@ function slides(c) {
   out.push(rankSlide("t-ink", "Loteria", `Na linii ${esc(mu[0].line)} dobry i zły przyjazd dzieli nawet ${minutes(mu[0].value)}`, mu, minutes, "spread_s",
     "Rozrzut: opóźnienie, którego nie przekracza 90% przyjazdów, minus to, którego nie przekracza 10% (p90 − p10)."));
 
-  out.push({ theme: "t-night", html: `
+  out.push({ theme: "t-red", html: `
     <div class="kicker anim">Gdzie ginie popołudnie</div>
     <h2 class="h anim d1">Na tych odcinkach po południu jedzie się nawet ${nf0.format(Math.floor(Math.max(...c.sections.slice(0, 3).map((s) => s.peak_s / s.evening_s))))} razy dłużej niż wieczorem</h2>
     <ol class="sections anim d2">${c.sections.slice(0, 3).map((s) => `<li><span class="st">${esc(s.from)} → ${esc(s.to)}</span><span class="sv"><b>${minutes(s.peak_s)}</b> o 15–17 · ${minutes(s.evening_s)} o 20–22 · ${nf0.format(Math.round(s.metres))} m</span></li>`).join("")}</ol>

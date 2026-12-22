@@ -70,3 +70,8 @@
 - Dzień tygodnia: dni porównywane tak, jak są pokazane (0,1 min); równe wartości to remis („we wtorki, w środy i w piątki”).
 - Polska typografia w slajdach (`tie()` w `player.js`): jednoliterowe słowa i „na/do/od/po” przed liczbą nie zostają na końcu linii, liczba zostaje z jednostką.
 - Teksty miasta: rodzaj zgodny z „linie” (Najszybsze, Najbardziej spóźnione…), nagłówki z numerem linii i typem pojazdu, odmiana „przyjazd/przyjazdy/przyjazdów”, „nawet N razy dłużej” liczone z danych zamiast „kilka razy”.
+
+## 2026-12-22: grafika przy krawędzi, przejście do slajdów, kolory bez powtórzeń
+- Pętla na starcie i na okładkach jest przypięta do lewej krawędzi (`preserveAspectRatio="xMinYMid meet"`). Wcześniej, gdy brakowało wysokości, rysunek centrował się i odsuwał od krawędzi.
+- Po wyborze godziny slajdy wjeżdżają tym samym przejściem co kroki wyboru (`swap()` obejmuje `#stories`). Z linku slajdy pokazują się od razu.
+- Sąsiednie slajdy nigdy nie mają tej samej rodziny kolorów (`t-night` i `t-ink` liczą się jako jeden ciemny). Miasto: czerwony, ciemny, papier, ciemny, papier, ciemny, musztarda, petrol, papier, ciemny, czerwony, papier, czerwony. Kurs: „Twoja Łódź” jest na papierze, jeśli przed nim stoi ciemny slajd.

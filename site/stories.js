@@ -139,7 +139,7 @@ function slides(P) {
 
   const hw = new Map(city.hours_workdays);
   const vs = hw.has(16) && hw.has(21) ? `<p class="fine anim d3" style="margin-top:2.5cqh">Dni robocze, wszystkie linie, według godziny z rozkładu:</p><div class="vs anim d3" style="margin-top:1cqh"><div><b>${pct(hw.get(16))}</b><span>o czasie o 16:00</span></div><div><b>${pct(hw.get(21))}</b><span>o czasie o 21:00</span></div></div>` : "";
-  out.push({ theme: "t-night", html: `
+  out.push({ theme: ["t-night", "t-ink"].includes(out.at(-1).theme) ? "t-paper" : "t-night", html: `
     <div class="kicker anim">Twoja Łódź</div>
     <h2 class="h anim d1">Najgorszy dzień miasta: <span class="acc">${longDate(city.worst_day[0])}</span></h2>
     <p class="txt anim d2">O czasie tylko <b>${pct(city.worst_day[1])}</b> przyjazdów. Najlepszy był ${longDate(city.best_day[0])}: <b>${pct(city.best_day[1])}</b>.</p>
