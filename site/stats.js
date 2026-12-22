@@ -93,7 +93,8 @@ export function delayClass(s) {
 // weekday slide: best/worst = typical delay closest to / furthest from the timetable (early counts too);
 // days within 30 s of each other are "similar" and not ranked
 export function bestWorst(medians, flat = 30) {
-  const a = medians.map(Math.abs), lo = Math.min(...a), hi = Math.max(...a);
+  // compared as shown on the slide (0,1 min): days that read the same are tied, not one picked at random
+  const a = medians.map((x) => Math.round(Math.abs(x) / 6) * 6), lo = Math.min(...a), hi = Math.max(...a);
   if (hi - lo < flat) return null;
   return { best: a.flatMap((x, k) => (x === lo ? [k] : [])), worst: a.flatMap((x, k) => (x === hi ? [k] : [])) };
 }

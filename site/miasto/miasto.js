@@ -24,7 +24,7 @@ function podium(rows, fmt, key) {
 
 function slides(c) {
   const range = fmtRange(c.first, c.last), R = c.rankings;
-  const wsrc = `${workdays(c.n_workdays)}, ${range}. Linie od 20 000 przyjazdów, kursujące do końca okna (${c.n_ranked_lines} linii).`;
+  const wsrc = `${workdays(c.n_workdays)}, ${range}. W rankingu ${c.n_ranked_lines} ${plural(c.n_ranked_lines, "linia", "linie", "linii")}: od 20 000 przyjazdów, kursujące jeszcze w grudniu.`;
   const rankSlide = (theme, kicker, h, rows, fmt, key, def) => ({ theme, html: `
     <div class="kicker anim">${kicker}</div>
     <h2 class="h anim d1">${h}</h2>
@@ -77,25 +77,25 @@ function slides(c) {
     <div class="ph anim d2">Tramwaje</div>${podium(R[kt], kmh, "kmh")}
     <div class="ph anim d3">Autobusy</div>${podium(R[kb], kmh, "kmh")}
     <p class="fine" style="margin-top:auto">${speedDef} ${wsrc}</p>${foot}` });
-  out.push(twoPods("t-night", "Najszybsi", `Najszybciej jeżdżą ${esc(R.fastest_tram[0].line)} i ${esc(R.fastest_bus[0].line)}`, "fastest_tram", "fastest_bus"));
-  out.push(twoPods("t-paper", "Najwolniejsi", `Najwolniej: ${esc(R.slowest_tram[0].line)} i ${esc(R.slowest_bus[0].line)}`, "slowest_tram", "slowest_bus"));
+  out.push(twoPods("t-night", "Najszybsze", `Najszybsze: tramwaj ${esc(R.fastest_tram[0].line)} i autobus ${esc(R.fastest_bus[0].line)}`, "fastest_tram", "fastest_bus"));
+  out.push(twoPods("t-paper", "Najwolniejsze", `Najwolniejsze: tramwaj ${esc(R.slowest_tram[0].line)} i autobus ${esc(R.slowest_bus[0].line)}`, "slowest_tram", "slowest_bus"));
 
   const md = R.most_delayed;
-  out.push(rankSlide("t-mustard", "Najbardziej spóźnieni", `Typowo spóźnione od ${minutes(md[2].value)} do ${minutes(md[0].value)}`, md, mins, "median_delay_s",
+  out.push(rankSlide("t-mustard", "Najbardziej spóźnione", `Linia ${esc(md[0].line)} spóźnia się typowo o ${minutes(md[0].value)}`, md, mins, "median_delay_s",
     "Mediana opóźnienia na wszystkich przystankach poza pierwszym."));
   const me = R.most_early;
-  out.push(rankSlide("t-petrol", "Najbardziej pospieszni", `Ok. ${pct(me[0].value)} przyjazdów ponad minutę przed czasem`, me, pct, "early",
+  out.push(rankSlide("t-petrol", "Najbardziej pospieszne", `Linia ${esc(me[0].line)}: ${pct(me[0].value)} przyjazdów ponad minutę przed czasem`, me, pct, "early",
     "Udział przyjazdów ponad minutę przed rozkładem, bez ostatniego przystanku kursu."));
   const mo = R.most_on_time;
-  out.push(rankSlide("t-paper", "Szwajcarzy", `${esc(mo[0].line)}: <span class="acc">${pct(mo[0].value)}</span> przyjazdów o czasie`, mo, pct, "ontime",
+  out.push(rankSlide("t-paper", "Jak w Szwajcarii", `Linia ${esc(mo[0].line)}: <span class="acc">${pct(mo[0].value)}</span> przyjazdów o czasie`, mo, pct, "ontime",
     "Udział przyjazdów od 1 min przed do 3 min po rozkładzie."));
   const mu = R.most_unpredictable;
-  out.push(rankSlide("t-ink", "Loteria", `${esc(mu[0].line)}: między dobrym a złym przyjazdem ${minutes(mu[0].value)}`, mu, minutes, "spread_s",
+  out.push(rankSlide("t-ink", "Loteria", `Na linii ${esc(mu[0].line)} dobry i zły przyjazd dzieli nawet ${minutes(mu[0].value)}`, mu, minutes, "spread_s",
     "Rozrzut: opóźnienie, którego nie przekracza 90% przyjazdów, minus to, którego nie przekracza 10% (p90 − p10)."));
 
   out.push({ theme: "t-night", html: `
     <div class="kicker anim">Gdzie ginie popołudnie</div>
-    <h2 class="h anim d1">Te odcinki po południu jadą kilka razy dłużej niż wieczorem</h2>
+    <h2 class="h anim d1">Na tych odcinkach po południu jedzie się nawet ${nf0.format(Math.floor(Math.max(...c.sections.slice(0, 3).map((s) => s.peak_s / s.evening_s))))} razy dłużej niż wieczorem</h2>
     <ol class="sections anim d2">${c.sections.slice(0, 3).map((s) => `<li><span class="st">${esc(s.from)} → ${esc(s.to)}</span><span class="sv"><b>${minutes(s.peak_s)}</b> o 15–17 · ${minutes(s.evening_s)} o 20–22 · ${nf0.format(Math.round(s.metres))} m</span></li>`).join("")}</ol>
     <p class="fine" style="margin-top:auto">Mediana czasu przejazdu między dwoma przystankami, odjazdy 15:00–16:59 i 20:00–21:59. Dni robocze (${c.n_workdays}), ${range}. Dane nie mówią, dlaczego.</p>${foot}` });
 
@@ -104,7 +104,7 @@ function slides(c) {
     <div class="kicker anim">Najgorszy i najlepszy dzień</div>
     <h2 class="h anim d1">${dayName(w.date).replace(/^./, (x) => x.toUpperCase())}, <span class="acc">${longDate(w.date)}</span>: o czasie tylko ${pct(w.ontime)}</h2>
     <p class="txt anim d2">Najlepiej było w ${dayName(b.date) === "niedziela" ? "niedzielę" : dayName(b.date)} ${longDate(b.date)}: <b>${pct(b.ontime)}</b>.</p>
-    <div class="vs anim d3 vs-paper"><div><b>${pct(w.ontime)}</b><span>${longDate(w.date)}, ${nf0.format(w.n)} przyjazdów</span></div><div><b>${pct(b.ontime)}</b><span>${longDate(b.date)}, ${nf0.format(b.n)} przyjazdów</span></div></div>
+    <div class="vs anim d3 vs-paper"><div><b>${pct(w.ontime)}</b><span>${longDate(w.date)}, ${nf0.format(w.n)} ${plural(w.n, "przyjazd", "przyjazdy", "przyjazdów")}</span></div><div><b>${pct(b.ontime)}</b><span>${longDate(b.date)}, ${nf0.format(b.n)} ${plural(b.n, "przyjazd", "przyjazdy", "przyjazdów")}</span></div></div>
     <p class="fine" style="margin-top:auto">Udział przyjazdów o czasie w całym mieście. Wszystkie dni (${c.n_days}), ${range}.</p>${foot}` });
 
   out.push({ theme: "t-red", cls: "slide-card", hold: Infinity, html: `

@@ -110,7 +110,7 @@ function slides(P) {
   if (wk) {
     const ms = wk.map((w) => w.median_s), bw = bestWorst(ms), best = bw?.best ?? [], worstD = bw?.worst ?? [];
     const lo = Math.min(0, ...ms), hi = Math.max(60, ...ms);
-    const days = (ks) => ks.map((k) => WD_IN[k]).join(" i ");
+    const days = (ks) => { const d = ks.map((k) => WD_IN[k]); return d.length > 1 ? `${d.slice(0, -1).join(", ")} i ${d.at(-1)}` : d[0]; };
     out.push({ theme: "t-ink", html: `
       <div class="kicker anim" style="color:var(--mustard)">Dzień tygodnia</div>
       <h2 class="h anim d1">${bw ? `Najlepiej ${days(best)}, najgorzej ${days(worstD)}` : "Dni tygodnia są do siebie podobne"}</h2>
@@ -118,20 +118,23 @@ function slides(P) {
       <p class="fine anim d3" style="margin-top:3cqh">Mediana opóźnienia${bw ? ". Najlepiej = najbliżej rozkładu, także gdy przed czasem" : ", różnice poniżej 30 s"}. Liczba ${two ? "przejazdów" : "dni"}: ${wk.map((w, k) => `${WD[k]} ${w.n}`).join(", ")}. ${range}.</p>${foot}` });
   }
 
-  const byWork = [...city.lines].sort((a, b) => a.ontime_workdays - b.ontime_workdays || (a.line < b.line ? 1 : -1)); // worst first, like city.lines
-  const r = lineRank(byWork, line);
+  // same ranking as the city edition (miasto/rankingi.html): its lines, workdays, ties by line name
+  const pool = (P.ranked || city.lines.map((x) => ({ line: x.line, ontime: x.ontime_workdays })))
+    .map((x) => ({ line: x.line, v: x.ontime }))
+    .sort((a, b) => a.v - b.v || b.line.localeCompare(a.line, "pl", { numeric: true })); // worst first
+  const r = lineRank(pool, line);
   if (r) {
     let n = 0;
-    const L = byWork, row = (i) => `<div class="${L[i].line === line ? "me" : ""}" style="--r:${n++}"><span>${L.length - i}. linia ${esc(L[i].line)}</span><span>${pct(L[i].ontime_workdays)}</span></div>`;
+    const L = pool, row = (i) => `<div class="${L[i].line === line ? "me" : ""}" style="--r:${n++}"><span>${L.length - i}. linia ${esc(L[i].line)}</span><span>${pct(L[i].v)}</span></div>`;
     const ids = [...new Set([L.length - 1, r.of - r.rank - 1, r.of - r.rank, r.of - r.rank + 1, 0])].filter((i) => i >= 0 && i < L.length).sort((a, b) => b - a);
     let rows = "", prev = null;
     for (const i of ids) { if (prev !== null && prev - i > 1) rows += `<div class="gap">⋯</div>`; rows += row(i); prev = i; }
     out.push({ theme: "t-paper", html: `
       <div class="kicker anim">Twoja linia</div>
-      <h2 class="h anim d1">Linia ${esc(line)}: <span class="acc">${r.rank}. miejsce</span> na ${r.of}</h2>
-      <p class="lead anim d2" style="font-weight:400">wśród linii Łodzi: odsetek przyjazdów o czasie, wszystkie kursy i przystanki, cały dzień, dni robocze.</p>
+      <h2 class="h anim d1">Linia ${esc(line)}: <span class="acc">${r.rank}. miejsce</span> na ${r.of}</h2>
+      <p class="lead anim d2" style="font-weight:400">w rankingu punktualności łódzkich linii.</p>
       <div class="rank anim d3">${rows}</div>
-      <p class="fine anim d4" style="margin-top:auto">Udział przyjazdów o czasie, wszystkie przystanki, ${workdays(nWork)}, ${cityRange}. Linie z co najmniej 50 000 obserwacji.</p>${foot}` });
+      <p class="fine anim d4" style="margin-top:auto">Odsetek przyjazdów o czasie na wszystkich przystankach, ${workdays(nWork)}, ${cityRange}. Ten sam ranking co w wynikach całego miasta.</p>${foot}` });
   }
 
   const hw = new Map(city.hours_workdays);

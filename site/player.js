@@ -22,6 +22,17 @@ export const foot = `<footer class="sfoot"><span>KRAŃCÓWKA WRAPPED</span><span
 const OUTER = "M-10 30H280a90 90 0 0 1 0 180H-10";
 export const loopSvg = (cls) => `<svg class="${cls}" viewBox="0 0 400 240" aria-hidden="true"><path pathLength="1" d="${OUTER}" stroke="#EFE8D8"/><path pathLength="1" d="M-10 62H280a58 58 0 0 1 0 116H-10" stroke="#EAB141"/><path pathLength="1" d="M-10 94H280a26 26 0 0 1 0 52H-10" stroke="#1E1D26"/>${reduced ? "" : `<rect class="veh" x="-16" y="-9" width="32" height="18" rx="5"><animateMotion dur="9s" begin="0s" repeatCount="indefinite" rotate="auto" path="${OUTER}"/></rect>`}</svg>`;
 
+// Polish typography: one-letter words (i, o, w, z, a, u) never end a line, numbers stay with their unit
+const TIE = [[/(^|[\s(„])([aiouwzAIOUWZ]) /g, "$1$2\u00a0"], [/(\d) (min|h|km\/h|m|mln|dni|%)(?=[\s.,:;)]|$)/g, "$1\u00a0$2"], [/(^|\s)(na|do|od|po|we|ze) (?=\d)/g, "$1$2\u00a0"]];
+export function tie(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()) {
+    let t = n.textContent;
+    for (const [re, to] of TIE) t = t.replace(re, to).replace(re, to); // twice: "a i o" chains
+    if (t !== n.textContent) n.textContent = t;
+  }
+}
+
 // wrap each word of a headline (keeping inline markup) so it can rise into place
 function splitWords(h) {
   let k = 0;
@@ -119,7 +130,7 @@ export function openPlayer(list, { onClose, onShow } = {}) {
     const el = document.createElement("article");
     el.className = `slide ${s.theme} ${s.cls || ""}`; el.innerHTML = s.html; deck.append(el); return el;
   });
-  els.forEach((el) => el.querySelectorAll(".h").forEach(splitWords));
+  els.forEach((el) => { tie(el); el.querySelectorAll(".h").forEach(splitWords); });
   state = { list, els, bars: [...$("bars").querySelectorAll("b")], i: 0, t: 0, paused: false, held: false, kpause: false, onClose, onShow };
   go(0);
   state.raf = requestAnimationFrame(loop);
